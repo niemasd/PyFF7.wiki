@@ -17,4 +17,19 @@ The file header contains two parts: (1) a fixed-size header, followed by (2) the
 * This is a 4-byte integer denoting the number of files in the archive
 
 ## Table of Contents
-There is one Table of Contents entry for each file in the archive (see 
+There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Each entry contains the following sections:
+
+### 20 bytes: Filename
+* This is a "left-aligned" string: strings shorter than 20 characters are right-padded with `<NULL>` (i.e., `0x0`)
+
+### 4 bytes: Data Start Position
+* This is a 4-byte integer denoting the position in this LGP archive where the data for this file starts
+
+### 1 byte: Check Code
+* It's unclear what this is, but it seems to be some form of a "check code" (e.g. file attribute?)
+* It normally seems to be 14, but it varies
+
+### 2 bytes: Duplicate Filename Identifier
+* This is a 2-byte short indicating something about the uniqueness of this file's name
+    * If this file's name is unique, this is 0
+    * If this file's name is *not* unique, this is assigned a value based on existing duplicates
