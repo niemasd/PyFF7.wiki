@@ -17,7 +17,7 @@ The file header contains two parts: (a) a fixed-size header, followed by (b) the
 * This is a 4-byte integer denoting the number of files in the archive
 
 ## Section 1b: Table of Contents
-There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Each entry contains the following sections:
+There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Each entry is **27 bytes** and contains the following sections:
 
 ### 20 bytes: Filename
 * This is a "left-aligned" string: strings shorter than 20 characters are right-padded with `<NULL>` (i.e., `0x0`)
@@ -40,4 +40,13 @@ This is a CRC to check for LGP archive validity. It's not clear how exactly it's
 It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.LGP`). A normally-safe approach to calculate the size of the CRC is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably the CRC. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
 
 ## Section 3: Actual Data
-TODO
+There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Each entry contains the following sections:
+
+### 20 bytes: Filename
+* This is a "left-aligned" string: strings shorter than 20 characters are right-padded with `<NULL>` (i.e., `0x0`)
+
+### 4 bytes: File Length
+* This is a 4-byte integer denoting the length of this file
+
+### *n* bytes: File Data
+* This is the actual data of this file, and its length is specified in the previous section of the entry ([File Length](#4-bytes-file-length))
