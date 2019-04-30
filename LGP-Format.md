@@ -4,10 +4,10 @@ An [LGP](http://wiki.ffrtt.ru/index.php/FF7/LGP_format) file is split into four 
 3. Actual Data
 4. File Terminator
 
-# File Header
-The file header contains two parts: (1) a fixed-size header, followed by (2) the table of contents.
+# Section 1: File Header
+The file header contains two parts: (a) a fixed-size header, followed by (b) the table of contents.
 
-## Header
+## Section 1a: Header
 ### 12 bytes: File Creator
 * This is a "right-aligned" string: strings shorter than 12 characters are left-padded with `<NULL>` (i.e., `0x0`)
 * In FF7, it's always `<NULL><NULL>SQUARESOFT`
@@ -16,7 +16,7 @@ The file header contains two parts: (1) a fixed-size header, followed by (2) the
 ### 4 bytes: Number of Files
 * This is a 4-byte integer denoting the number of files in the archive
 
-## Table of Contents
+## Section 1b: Table of Contents
 There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Each entry contains the following sections:
 
 ### 20 bytes: Filename
@@ -33,3 +33,11 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 * This is a 2-byte short indicating something about the uniqueness of this file's name
     * If this file's name is unique, this is 0
     * If this file's name is *not* unique, this is assigned a value based on existing duplicates
+
+## Section 2: CRC
+This is a CRC to check for LGP archive validity. It's not clear how exactly it's structured. It seems to be based on the number of files in the LGP archive (and possibly also filenames). The CRC only relates to the Table of Contents, so as long as the archive being replicated has the exact same number of files and filenames, the CRC section from an existing file can simply be copied.
+
+It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.LGP`). A normally-safe approach to calculate the size of the CRC is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably the CRC. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
+
+## Section 3: Actual Data
+TODO
