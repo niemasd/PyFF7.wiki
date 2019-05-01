@@ -52,4 +52,4 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 * This is the actual data of this file, and its length is specified in the previous section of the entry ([File Length](#4-bytes-file-length))
 
 ## Section 4: File Terminator
-The terminator is the remaining content following the end of the last data entry. It's a string that is terminated by `EOF` (as opposed to `NULL`). For all official LGP archives, it's `FINAL FANTASY 7`.
+The terminator is the remaining content following the end of the last data entry. It's a string that is terminated by `EOF` (as opposed to `NULL`). For all official LGP archives, it's `FINAL FANTASY7`.
