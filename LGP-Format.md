@@ -40,7 +40,7 @@ This is a CRC to check for LGP archive validity. It's not clear how exactly it's
 It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.LGP`). A normally-safe approach to calculate the size of the CRC is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably the CRC. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
 
 ## Section 3: Actual Data
-There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Each entry is **24+*n* bytes** and contains the following sections:
+There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Note that there can be dummy space between the entries, so it is safer to go directly off the positions listed in the Table of Contents instead of iteratively going byte-by-byte. Each entry is **24+*n* bytes** and contains the following sections:
 
 ### 20 bytes: Filename
 * This is a "left-aligned" string: strings shorter than 20 characters are right-padded with `<NULL>` (i.e., `0x0`)
