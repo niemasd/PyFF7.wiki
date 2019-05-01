@@ -4,6 +4,8 @@ An [LGP](http://wiki.ffrtt.ru/index.php/FF7/LGP_format) file is split into four 
 3. Actual Data
 4. File Terminator
 
+![LGP Archive Diagram](figs/lgp.svg)
+
 # Section 1: File Header
 The file header contains two parts: (a) a fixed-size header, followed by (b) the table of contents.
 
