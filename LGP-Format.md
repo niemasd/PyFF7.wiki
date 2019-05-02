@@ -32,9 +32,10 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 * It normally seems to be 14, but it varies
 
 ### 2 bytes: Duplicate Filename Identifier
-* This is a 2-byte short indicating something about the uniqueness of this file's name
+* This is a 2-byte short indicating the "number of conflicts"
     * If this file's name is unique, this is 0
     * If this file's name is *not* unique, this is assigned a value based on existing duplicates
+    * Based on [this](https://github.com/Vgr255/LGP/blob/master/lgp.py), it seems like maybe a value of *x* = 0 indicates a file and value of *x* != 0 indicates a folder containing *x* files?
 
 ## Section 2: CRC ("Conflicts Table"?)
 This is a CRC to check for LGP archive validity. It's not clear how exactly it's structured. It seems to be based on the number of files in the LGP archive (and possibly also filenames). The CRC only relates to the Table of Contents, so as long as the archive being replicated has the exact same number of files and filenames, the CRC section from an existing file can simply be copied.
