@@ -53,6 +53,15 @@ struct HashVal // HashVal is 2 (index) + 2 (count) = 4 bytes
 constexpr size_t const hashChars = 30; // hashChars (size_t) is 8(?) bytes, it's constant at value 30
 
 using HashTable = std::array<HashVal, hashChars * hashChars>; // HashTable is an array containing hashChars (30) * hashChars (30) = 900 HashVal objects, so total size is 900 * 4 = 3600 bytes
+
+util::read(stream, toc, HashTable{}); // below is the read function this is calling:
+
+    template<typename T, typename... Args>
+    std::istream& read(std::istream& stream, T&& val, Args&&... args)
+    {
+      read(stream, std::forward<T>(val));
+      return read(stream, std::forward<Args>(args)...);
+    }
 ```
 
 ## Section 3: Actual Data
