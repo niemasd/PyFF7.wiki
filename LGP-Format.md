@@ -1,4 +1,4 @@
-This information needs to be updated with what I found in [this thread](http://forums.qhimm.com/index.php?topic=8641.0).
+This information needs to be updated with what I found in [this thread](http://forums.qhimm.com/index.php?topic=8641.0) and [this script](https://github.com/Vgr255/LGP/blob/master/lgp.py).
 
 An [LGP](http://wiki.ffrtt.ru/index.php/FF7/LGP_format) file is split into four sections:
 1. File Header
