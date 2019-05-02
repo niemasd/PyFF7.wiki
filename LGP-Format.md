@@ -38,10 +38,10 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
     * If this filename is unique, the Conflict Table Index is 0, and it doesn't show up in the Conflict Table
 
 ## Section 2: Lookup and Conflict Tables
-### Section 2a: Lookup Table
-It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.LGP`). A normally-safe approach to calculate the size of the CRC is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably the CRC. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
+A normally-safe approach to calculate the size of the Lookup and Conflict Tables is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably these two tables. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
 
-According to [this](https://github.com/Vgr255/LGP/blob/master/lgp.py), the first 3,600 bytes are the lookup table and the last 2 bytes are the number of conflicts It might be called a  "Conflicts Table".
+### Section 2a: Lookup Table
+It's **3,600 bytes**. Each entry is composed of two 2-byte items (index and count), and there are 900 entries.
 
 ```python3
 # Conflicts explained, courtesy of Aali:
@@ -99,6 +99,7 @@ auto make_meta(Archive const& archive)
 ```
 
 ### Section 2b: Conflict Table
+The first **2 bytes** are the number of conflicts.
 TODO
 
 ## Section 3: Actual Data
