@@ -2,7 +2,7 @@ This information needs to be updated with what I found in [this thread](http://f
 
 An [LGP](http://wiki.ffrtt.ru/index.php/FF7/LGP_format) file is split into four sections:
 1. File Header
-2. Conflict Table
+2. Lookup and Conflict Tables
 3. Actual Data
 4. File Terminator
 
@@ -37,7 +37,8 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 * This is a 2-byte short indicating the (1-based) index in the Conflict Table that corresponds to this filename
     * If this filename is unique, the Conflict Table Index is 0, and it doesn't show up in the Conflict Table
 
-## Section 2: Conflict Table
+## Section 2: Lookup and Conflict Tables
+### Section 2a: Lookup Table
 It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.LGP`). A normally-safe approach to calculate the size of the CRC is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably the CRC. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
 
 According to [this](https://github.com/Vgr255/LGP/blob/master/lgp.py), the first 3,600 bytes are the lookup table and the last 2 bytes are the number of conflicts It might be called a  "Conflicts Table".
@@ -96,6 +97,9 @@ auto make_meta(Archive const& archive)
   return std::make_tuple(toc, table, paths);
 }
 ```
+
+### Section 2b: Conflict Table
+TODO
 
 ## Section 3: Actual Data
 There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Note that there can be dummy space between the entries, so it is safer to go directly off the positions listed in the Table of Contents instead of iteratively going byte-by-byte. Each entry is **24+*n* bytes** and contains the following sections:
