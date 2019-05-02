@@ -50,18 +50,38 @@ struct HashVal // HashVal is 2 (index) + 2 (count) = 4 bytes
   uint16_t count; // uint16_t is 2 bytes
 };
 
+
 constexpr size_t const hashChars = 30; // hashChars (size_t) is 8(?) bytes, it's constant at value 30
+
 
 using HashTable = std::array<HashVal, hashChars * hashChars>; // HashTable is an array containing hashChars (30) * hashChars (30) = 900 HashVal objects, so total size is 900 * 4 = 3600 bytes
 
-util::read(stream, toc, HashTable{}); // below is the read function this is calling:
 
-    template<typename T, typename... Args>
-    std::istream& read(std::istream& stream, T&& val, Args&&... args)
-    {
-      read(stream, std::forward<T>(val));
-      return read(stream, std::forward<Args>(args)...);
+auto make_meta(Archive const& archive)
+{
+  uint16_t index{};
+  Toc toc;
+  HashTable table{};
+  Paths paths;
+  for (Archive::size_type i = 0; i < archive.bucket_count(); ++i) {
+    std::unordered_map<string_view, std::vector<Path>> bucket_paths;
+    if (archive.bucket_size(i))
+      table[i].index = index + 1;
+    for (auto it = archive.begin(i); it != archive.end(i); ++it, ++index) {
+      ++table[i].count;
+      auto path = split_path(it->first);
+      toc.emplace_back(path.second);
+      bucket_paths[path.second].emplace_back(path.first, index);
     }
+    for (auto& path : bucket_paths)
+      if (path.second.size() > 1) {
+        for (auto const& p : path.second)
+          toc[p.index].path = static_cast<uint16_t>(paths.size() + 1);
+        paths.push_back(std::move(path.second));
+      }
+  }
+  return std::make_tuple(toc, table, paths);
+}
 ```
 
 ## Section 3: Actual Data
