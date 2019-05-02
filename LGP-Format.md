@@ -1,6 +1,6 @@
 An [LGP](http://wiki.ffrtt.ru/index.php/FF7/LGP_format) file is split into four sections:
 1. File Header
-2. CRC Code
+2. CRC Code ("Conflicts Table"?)
 3. Actual Data
 4. File Terminator
 
@@ -36,12 +36,14 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
     * If this file's name is unique, this is 0
     * If this file's name is *not* unique, this is assigned a value based on existing duplicates
 
-## Section 2: CRC
+## Section 2: CRC ("Conflicts Table"?)
 This is a CRC to check for LGP archive validity. It's not clear how exactly it's structured. It seems to be based on the number of files in the LGP archive (and possibly also filenames). The CRC only relates to the Table of Contents, so as long as the archive being replicated has the exact same number of files and filenames, the CRC section from an existing file can simply be copied.
 
 It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.LGP`). A normally-safe approach to calculate the size of the CRC is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably the CRC. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
 
 According to [this](https://github.com/Vgr255/LGP/blob/master/lgp.py), the first 3,600 bytes are the lookup table and the last 2 bytes are the number of conflicts
+
+It might be called a  "Conflicts Table".
 
 Perhaps it's the [HashTable](https://github.com/niemasd/FF7-Switch-Modding/blob/master/tools/ulgp/src/ff7/lgp.cpp#L84) object in ulgp? I will try to learn more and reimplement.
 
