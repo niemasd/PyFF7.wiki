@@ -43,6 +43,18 @@ It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.
 
 Perhaps it's the [HashTable](https://github.com/niemasd/FF7-Switch-Modding/blob/master/tools/ulgp/src/ff7/lgp.cpp#L84) object in ulgp? I will try to learn more and reimplement.
 
+```c++
+struct HashVal // HashVal is 2 (index) + 2 (count) = 4 bytes
+{
+  uint16_t index; // uint16_t is 2 bytes
+  uint16_t count; // uint16_t is 2 bytes
+};
+
+constexpr size_t const hashChars = 30; // hashChars (size_t) is 8(?) bytes, it's constant at value 30
+
+using HashTable = std::array<HashVal, hashChars * hashChars>; // HashTable is an array containing hashChars (30) * hashChars (30) = 900 HashVal objects, so total size is 900 * 4 = 3600 bytes
+```
+
 ## Section 3: Actual Data
 There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Note that there can be dummy space between the entries, so it is safer to go directly off the positions listed in the Table of Contents instead of iteratively going byte-by-byte. Each entry is **24+*n* bytes** and contains the following sections:
 
