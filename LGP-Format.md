@@ -41,6 +41,8 @@ This is a CRC to check for LGP archive validity. It's not clear how exactly it's
 
 It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.LGP`). A normally-safe approach to calculate the size of the CRC is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably the CRC. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
 
+According to [this](https://github.com/Vgr255/LGP/blob/master/lgp.py), the first 3,600 bytes are the lookup table and the last 2 bytes are the number of conflicts
+
 Perhaps it's the [HashTable](https://github.com/niemasd/FF7-Switch-Modding/blob/master/tools/ulgp/src/ff7/lgp.cpp#L84) object in ulgp? I will try to learn more and reimplement.
 
 ```c++
@@ -56,14 +58,17 @@ constexpr size_t const hashChars = 30; // hashChars (size_t) is 8(?) bytes, it's
 
 using HashTable = std::array<HashVal, hashChars * hashChars>; // HashTable is an array containing hashChars (30) * hashChars (30) = 900 HashVal objects, so total size is 900 * 4 = 3600 bytes
 
-
+// Archive is a std::unordered_map<std::string, File_p, Hasher>
+//    * One key per 
+// Hasher is a std::size_t(&)(std::string const&)
+// File_p is a std::unique_ptr<File>
 auto make_meta(Archive const& archive)
 {
   uint16_t index{};
   Toc toc;
   HashTable table{};
   Paths paths;
-  for (Archive::size_type i = 0; i < archive.bucket_count(); ++i) {
+  for (Archive::size_type i = 0; i < archive.bucket_count(); ++i) { // bucket_count() is # of slots in hash map
     std::unordered_map<string_view, std::vector<Path>> bucket_paths;
     if (archive.bucket_size(i))
       table[i].index = index + 1;
