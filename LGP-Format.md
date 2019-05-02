@@ -33,11 +33,9 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 * It's unclear what this is, but it seems to be some form of a "check code" (e.g. file attribute?)
 * It normally seems to be 14, but it varies
 
-### 2 bytes: Duplicate Filename Identifier
-* This is a 2-byte short indicating the "number of conflicts"
-    * If this file's name is unique, this is 0
-    * If this file's name is *not* unique, this is assigned a value based on existing duplicates
-    * Based on [this](https://github.com/Vgr255/LGP/blob/master/lgp.py), it seems like maybe a value of *x* = 0 indicates a file and value of *x* != 0 indicates a folder containing *x* files?
+### 2 bytes: Conflict Table Index
+* This is a 2-byte short indicating the (1-based) index in the Conflict Table that corresponds to this filename
+    * If this filename is unique, the Conflict Table Index is 0, and it doesn't show up in the Conflict Table
 
 ## Section 2: Conflict Table
 It's normally **3,602 bytes**, but one file might be different (possibly `MAGIC.LGP`). A normally-safe approach to calculate the size of the CRC is to find the end of the Table of Contents and the beginning of the first file: anything in-between is probably the CRC. Note that this works with "official" LGP archives, but it's not guaranteed to work with archives created by editors (e.g. LGP Editor), which can alter the Table of Contents to achieve extra things.
