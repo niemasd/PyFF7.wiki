@@ -1,3 +1,5 @@
+This information needs to be updated with what I found in [this thread](http://forums.qhimm.com/index.php?topic=8641.0).
+
 An [LGP](http://wiki.ffrtt.ru/index.php/FF7/LGP_format) file is split into four sections:
 1. File Header
 2. CRC Code ("Conflicts Table"?)
