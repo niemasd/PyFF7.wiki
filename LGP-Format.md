@@ -84,8 +84,8 @@ The terminator is the remaining content following the end of the last data entry
         * ...
 * **Lookup Table** (900 entries)
     * *Entry 1*
-        * 2 bytes (Index)
-        * 2 bytes (Count)
+        * 2 bytes (Table of Contents Index)
+        * 2 bytes (File Count)
     * ...
     * *Entry 900*
         * ...
