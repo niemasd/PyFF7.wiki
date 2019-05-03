@@ -119,6 +119,7 @@ The terminator is the remaining content following the end of the last data entry
 # Summary
 * **File Header**
     * 12 bytes (File Creator)
+        * Default: `<NULL><NULL>SQUARESOFT`
     * 4 bytes (Number of Files, *n*<sub>F</sub>)
 * **Table of Contents** (*n*<sub>F</sub> entries)
     * *File 1*
@@ -157,3 +158,4 @@ The terminator is the remaining content following the end of the last data entry
         * *s* bytes (File Data)
 * **File Terminator**
     * Remaining bytes until `EOF`
+    * Default: `FINAL FANTASY7`
