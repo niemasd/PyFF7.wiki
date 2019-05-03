@@ -26,7 +26,7 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 * This is a 2-byte short indicating the (1-based) index in the Conflict Table that corresponds to this filename
     * If this filename is unique, the Conflict Table Index is 0, and it doesn't show up in the Conflict Table
 
-# Section 2: Lookup Tables
+# Section 3: Lookup Tables
 It's **3,600 bytes**. Each entry is composed of two 2-byte items (index and count), and there are 900 entries. Below are some notes I took to help me figure out how to interpret it.
 
 ```python3
@@ -84,10 +84,10 @@ auto make_meta(Archive const& archive)
 }
 ```
 
-# Section 3: Conflict Table
+# Section 4: Conflict Table
 The first **2 bytes** are an integer designating the number of conflicts (i.e., the number of entries in the Conflict Table). Each entry starts with a **2 byte** integer designating the number locations this entry corresponds to (i.e., how many files have this exact filename, but in different folders). For each of these locations, we have **128 bytes** designating the full path to the corresponding folder as a "left-aligned" string (right-padded with `<NULL>`, i.e., `0x0`), followed by a **2 byte** integer designating the corresponding 0-based index in the Table of Contents.
 
-# Section 4: File Data
+# Section 5: File Data
 There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Note that there can be dummy space between the entries, so it is safer to go directly off the positions listed in the Table of Contents instead of iteratively going byte-by-byte. Each entry is **24+*n* bytes** and contains the following sections:
 
 ## 20 bytes: Filename
@@ -99,7 +99,7 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 ## *n* bytes: File Data
 * This is the actual data of this file, and its length is specified in the previous section of the entry ([File Length](#4-bytes-file-length))
 
-# Section 5: Terminator
+# Section 6: Terminator
 The terminator is the remaining content following the end of the last data entry. It's a string that is terminated by `EOF` (as opposed to `NULL`). For all official LGP archives, it's `FINAL FANTASY7`.
 
 # Summary
