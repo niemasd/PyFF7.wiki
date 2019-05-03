@@ -120,7 +120,7 @@ The terminator is the remaining content following the end of the last data entry
 * **File Header**
     * 12 bytes (File Creator)
     * 4 bytes (Number of Files, *n*<sub>F</sub>)
-* **Table of Contents**
+* **Table of Contents** (*n*<sub>F</sub> entries)
     * *File 1*
         * 20 bytes (Filename)
         * 4 bytes (Data Start Position, 0-based)
@@ -129,14 +129,14 @@ The terminator is the remaining content following the end of the last data entry
     * ...
     * *File n<sub>F</sub>*
         * ...
-* **Lookup Table**
+* **Lookup Table** (900 entries)
     * *Entry 1*
         * 2 bytes (Index)
         * 2 bytes (Count)
     * ...
     * *Entry 900*
         * ...
-* **Conflict Table**
+* **Conflict Table** (*n*<sub>C</sub> entries)
     * 2 bytes (Number of Conflicts, *n*<sub>C</sub>)
         * Nothing else in Conflict Table if *n*<sub>C</sub> = 0
     * *Conflict 1*
@@ -150,7 +150,7 @@ The terminator is the remaining content following the end of the last data entry
     * ...
     * *Conflict n<sub>C</sub>*
         * ...
-* **File Data**
+* **File Data** (*n*<sub>F</sub> entries)
     * *File 1*
         * 20 bytes (Filename)
         * 4 bytes (File Size, *s*)
