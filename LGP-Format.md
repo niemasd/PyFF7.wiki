@@ -1,5 +1,3 @@
-The Lookup Table information needs to be updated with what I found in [this thread](http://forums.qhimm.com/index.php?topic=8641.0) and [this script](https://github.com/Vgr255/LGP/blob/master/lgp.py). [This package](http://sithlord48.github.io/ff7tk/annotated.html) ([source](http://www.blackchocobo.com/ff7tk/_lgp_8cpp_source.html)) may be helpful too.
-
 # Section 1: File Header
 ## 12 bytes: File Creator
 * This is a "right-aligned" string: strings shorter than 12 characters are left-padded with `<NULL>` (i.e., `0x0`)
@@ -31,20 +29,24 @@ The Lookup Table is always **3,600 bytes**. It is a hash table with 900 entries,
 
 Given a filename `name`, the corresponding (0-based) Lookup Table index is computed as follows:
 
-```
+```python
 MAX_LOOKUP_HASH = 30
 
-hash(c): # TODO FIGURE OUT HOW TO HANDLE PERIODS
-    v = lower(c) # convert v to lower-case
-    if '0' <= v <= '9':
-        v += ('a' - '0')
-    if v == '_':
-        v = 'k'
-    else if v == '-':
-        v = 'l'
-    return ASCII value of v - 'a'
+def hash(c):
+    if c == '.':
+        return -1
+    elif c == '-':
+        return 10        # 'k' - 'a'
+    elif c == '_':
+        return 11        # 'l' - 'a'
+    elif str.isdigit(c): # '0' <= c <= '9'
+        return ord(c) - ord('0')
+    elif str.isalpha(c): # 'a' <= c <= 'z' or 'A' <= c <= 'Z'
+        return ord(c.lower()) - ord('a')
+    else:                # invalid character
+        raise ValueError
 
-index(filename):
+def index(filename): # filename does not include folders: just the actual file
     hash(filename[0]) * MAX_LOOKUP_HASH + hash(filename[1]) + 1
 ```
 
