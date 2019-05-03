@@ -50,63 +50,6 @@ def index(filename): # filename does not include folders: just the actual file
     hash(filename[0]) * MAX_LOOKUP_HASH + hash(filename[1]) + 1
 ```
 
-Below are some notes I took to help me figure out how to interpret it.
-
-```python3
-# Conflicts explained, courtesy of Aali:
-# the last 2 bytes of each ToC entry state the amount of conflicts
-# for each of those there are 2 other bytes that tell you
-# how many subdirectories there are for each conflict;
-# and THEN, we need to read a 128-byte string (the name of the subdirectory)
-# then there are two bytes that tell us the ToC index it corresponds to
-```
-
-Perhaps it's the [HashTable](https://github.com/niemasd/FF7-Switch-Modding/blob/master/tools/ulgp/src/ff7/lgp.cpp#L84) object in ulgp? I will try to learn more and reimplement.
-
-```c++
-struct HashVal // HashVal is 2 (index) + 2 (count) = 4 bytes
-{
-  uint16_t index; // uint16_t is 2 bytes
-  uint16_t count; // uint16_t is 2 bytes
-};
-
-
-constexpr size_t const hashChars = 30; // hashChars (size_t) is 8(?) bytes, it's constant at value 30
-
-
-using HashTable = std::array<HashVal, hashChars * hashChars>; // HashTable is an array containing hashChars (30) * hashChars (30) = 900 HashVal objects, so total size is 900 * 4 = 3600 bytes
-
-// Archive is a std::unordered_map<std::string, File_p, Hasher>
-//    * One key per 
-// Hasher is a std::size_t(&)(std::string const&)
-// File_p is a std::unique_ptr<File>
-auto make_meta(Archive const& archive)
-{
-  uint16_t index{};
-  Toc toc;
-  HashTable table{};
-  Paths paths;
-  for (Archive::size_type i = 0; i < archive.bucket_count(); ++i) { // bucket_count() is # of slots in hash map
-    std::unordered_map<string_view, std::vector<Path>> bucket_paths;
-    if (archive.bucket_size(i))
-      table[i].index = index + 1;
-    for (auto it = archive.begin(i); it != archive.end(i); ++it, ++index) {
-      ++table[i].count;
-      auto path = split_path(it->first);
-      toc.emplace_back(path.second);
-      bucket_paths[path.second].emplace_back(path.first, index);
-    }
-    for (auto& path : bucket_paths)
-      if (path.second.size() > 1) {
-        for (auto const& p : path.second)
-          toc[p.index].path = static_cast<uint16_t>(paths.size() + 1);
-        paths.push_back(std::move(path.second));
-      }
-  }
-  return std::make_tuple(toc, table, paths);
-}
-```
-
 # Section 4: Conflict Table
 The first **2 bytes** are an integer designating the number of conflicts (i.e., the number of entries in the Conflict Table). Each entry starts with a **2 byte** integer designating the number locations this entry corresponds to (i.e., how many files have this exact filename, but in different folders). For each of these locations, we have **128 bytes** designating the full path to the corresponding folder as a "left-aligned" string (right-padded with `<NULL>`, i.e., `0x0`), followed by a **2 byte** integer designating the corresponding 0-based index in the Table of Contents.
 
