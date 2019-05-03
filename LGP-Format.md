@@ -27,7 +27,7 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
     * If this filename is unique, the Conflict Table Index is 0, and it doesn't show up in the Conflict Table
 
 # Section 3: Lookup Tables
-It's **3,600 bytes**. Each entry is composed of two 2-byte items (index and count), and there are 900 entries. Below are some notes I took to help me figure out how to interpret it.
+It's **3,600 bytes**. Each entry is composed of two 2-byte items (ToC index and file count), and there are 900 entries. Below are some notes I took to help me figure out how to interpret it.
 
 ```python3
 # Conflicts explained, courtesy of Aali:
