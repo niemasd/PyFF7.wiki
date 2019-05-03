@@ -46,8 +46,8 @@ def hash(c):
     else:                # invalid character
         raise ValueError
 
-def index(filename): # filename does not include folders: just the actual file
-    hash(filename[0]) * MAX_LOOKUP_HASH + hash(filename[1]) + 1
+def index(name): # filename does not include folders: just the actual file
+    hash(name[0]) * MAX_LOOKUP_HASH + hash(filename[1]) + 1
 ```
 
 # Section 4: Conflict Table
