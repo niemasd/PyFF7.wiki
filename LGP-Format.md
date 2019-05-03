@@ -115,3 +115,45 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 
 ## Section 4: File Terminator
 The terminator is the remaining content following the end of the last data entry. It's a string that is terminated by `EOF` (as opposed to `NULL`). For all official LGP archives, it's `FINAL FANTASY7`.
+
+# Summary
+* **File Header**
+    * 12 bytes (File Creator)
+    * 4 bytes (Number of Files, *n*<sub>F</sub>)
+* **Table of Contents**
+    * *File 1*
+        * 20 bytes (Filename)
+        * 4 bytes (Data Start Position, 0-based)
+        * 1 byte (Check Code?)
+        * 2 bytes (Conflict Table Index)
+    * ...
+    * *File n<sub>F</sub>*
+        * ...
+* **Lookup Table**
+    * *Entry 1*
+        * 2 bytes (Index)
+        * 2 bytes (Count)
+    * ...
+    * *Entry 900*
+        * ...
+* **Conflict Table**
+    * 2 bytes (Number of Conflicts, *n*<sub>C</sub>)
+        * Nothing else in Conflict Table if *n*<sub>C</sub> = 0
+    * *Conflict 1*
+        * 2 bytes (Number of Locations, *n*<sub>L</sub>)
+        * *Location 1*
+            * 128 bytes (Full Path to Folder)
+            * 2 bytes (Table of Contents Index)
+        * ...
+        * *Location n<sub>L</sub>*
+            * ...
+    * ...
+    * *Conflict n<sub>C</sub>*
+        * ...
+* **File Data**
+    * *File 1*
+        * 20 bytes (Filename)
+        * 4 bytes (File Size, *s*)
+        * *s* bytes (File Data)
+* **File Terminator**
+    * Remaining bytes until `EOF`
