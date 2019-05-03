@@ -29,7 +29,7 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 # Section 3: Lookup Table
 The Lookup Table is always **3,600 bytes**. It is a hash table with 900 entries, where each entry is composed of two 2-byte items (ToC index followed by file count). Every filename can be hashed to a Lookup Table index using just its first two characters. For the *i*-th slot of the Lookup Table, the first 2-byte integer denotes the earliest ToC index of all files hashing to slot *i*, and the second 2-byte integer denotes the total number of files hashing to slot *i*.
 
-Given a filename `name`, the corresponding (0-based) Lookup Table index is computed as follows:
+Given a filename `name`, the corresponding (0-based) Lookup Table index is computed as follows (note that this is not correct for files with a period in the first 2 characters; need to figure it out):
 
 ```
 MAX_LOOKUP_HASH = 30
