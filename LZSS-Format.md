@@ -1,1 +1,1 @@
-TODO Fill this in (refer to [this wiki](http://wiki.ffrtt.ru/index.php/FF7/LZSS_format) for info)
+TODO Fill this in (refer to [this wiki](http://wiki.ffrtt.ru/index.php/FF7/LZSS_format) for info). Most implementations seem to stem from [this code](https://oku.edu.mie-u.ac.jp/~okumura/compression/lzss.c).
