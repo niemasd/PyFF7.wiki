@@ -59,11 +59,11 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
 ## 20 bytes: Filename
 * This is a "left-aligned" string: strings shorter than 20 characters are right-padded with `<NULL>` (i.e., `0x0`)
 
-## 4 bytes: File Length
+## 4 bytes: File Size
 * This is a 4-byte integer denoting the length of this file
 
 ## *n* bytes: File Data
-* This is the actual data of this file, and its length is specified in the previous section of the entry ([File Length](#4-bytes-file-length))
+* This is the actual data of this file, and its length is specified in the previous section of the entry ([File Size](#4-bytes-file-size))
 
 # Section 6: Terminator
 The terminator is the remaining content following the end of the last data entry. It's a string that is terminated by `EOF` (as opposed to `NULL`). For all official LGP archives, it's `FINAL FANTASY7`.
