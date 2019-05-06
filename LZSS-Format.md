@@ -1,0 +1,1 @@
+TODO Fill this in (refer to [this wiki](http://wiki.ffrtt.ru/index.php/FF7/LZSS_format) for info)
