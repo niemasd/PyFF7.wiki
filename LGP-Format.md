@@ -1,4 +1,8 @@
+LGP is an archive file format and is used in many file packages in Final Fantasy VII. Files are not compressed when they are packed into an LGP archive.
+
 # Section 1: File Header
+An LGP archive's File Header gives general information about the LGP archive.
+
 ## 12 bytes: File Creator
 * This is a "right-aligned" string: strings shorter than 12 characters are left-padded with `<NULL>` (i.e., `0x0`)
 * In FF7, it's always `<NULL><NULL>SQUARESOFT`
@@ -8,7 +12,7 @@
 * This is a 4-byte integer denoting the number of files in the archive
 
 # Section 2: Table of Contents
-There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Each entry is **27 bytes** and contains the following sections:
+The Table of Contents stores information about the files stored in the LGP archive. There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Each entry is **27 bytes** and contains the following sections:
 
 ## 20 bytes: Filename
 * This is a "left-aligned" string: strings shorter than 20 characters are right-padded with `<NULL>` (i.e., `0x0`)
@@ -51,7 +55,9 @@ def index(name): # filename does not include folders: just the actual file
 ```
 
 # Section 4: Conflict Table
-The first **2 bytes** are an integer designating the number of conflicts (i.e., the number of entries in the Conflict Table). Each entry starts with a **2 byte** integer designating the number locations this entry corresponds to (i.e., how many files have this exact filename, but in different folders). For each of these locations, we have **128 bytes** designating the full path to the corresponding folder as a "left-aligned" string (right-padded with `<NULL>`, i.e., `0x0`), followed by a **2 byte** integer designating the corresponding 0-based index in the Table of Contents.
+The Conflict Table stores directory information for files that have conflicting filenames but are in different directories. The first **2 bytes** are an integer designating the number of conflicts (i.e., the number of entries in the Conflict Table).
+
+Each entry starts with a **2 byte** integer designating the number locations this entry corresponds to (i.e., how many files have this exact filename, but in different folders). For each of these locations, we have **128 bytes** designating the full path to the corresponding folder as a "left-aligned" string (right-padded with `<NULL>`, i.e., `0x0`), followed by a **2 byte** integer designating the corresponding 0-based index in the Table of Contents.
 
 # Section 5: File Data
 There is one entry for each file in the archive (see [Number of Files](#4-bytes-number-of-files)). Note that there can be dummy space between the entries, so it is safer to go directly off the positions listed in the Table of Contents instead of iteratively going byte-by-byte. Each entry is **24+*n* bytes** and contains the following sections:
