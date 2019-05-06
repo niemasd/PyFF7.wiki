@@ -42,7 +42,7 @@ Imagine we've already written 1,000 bytes of output, and we need to read in a ne
 0xFC, 0x53, 0x12 ...
 ```
 
-First, we read in a Control Byte: `0xFC` (11111100 in binary). This tells us that our current block has 2 references (each taking up 2 bytes) followed by 6 literal data bytes (each of course taking up 1 byte). In other words, this current block consists of the 11 bytes: the Control Byte we just read followed by (2 bytes/reference)*(2 references) = 4 bytes of references followed by (1 byte/literal)*(6 literals) = 6 bytes of literal data.
+First, we read in a Control Byte: `0xFC` (11111100 in binary). This tells us that our current block has 2 references (each taking up 2 bytes) followed by 6 literal data bytes (each of course taking up 1 byte). In other words, this current block consists of the 11 bytes: the Control Byte we just read followed by (2 bytes/reference) * (2 references) = 4 bytes of references followed by (1 byte/literal) * (6 literals) = 6 bytes of literal data.
 
 To read the first reference, we read 2 bytes (`0x53, 0x12`). This yields an offset of `0x153` (`0x53` from the first byte and `0x10` from the higher nibble of the second byte) and a length of `0x2` (the lower nibble of the second byte). Note that `0x153` = 339 and `0x2` = 2, so our raw offset is 339 and our length is 2 + 3 (because we have to add 3) = 5.
 
