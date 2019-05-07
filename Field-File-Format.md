@@ -74,4 +74,21 @@ The Script Code consists of all bytes starting from right after the Entity Scrip
 * **Section 1: Field Script**
     * 4 bytes (Section Length)
     * *Section Header*
-        * **TODO**
+        * 2 bytes (unknown)
+        * 1 byte (Number of Entities, *n*<sub>E</sub>)
+        * 1 byte (Number of Models)
+        * 2 bytes (Offset to Strings)
+        * 2 bytes (Number of Akao/Tutorial Blocks, *n*<sub>A</sub>)
+        * 2 bytes (Scale of Field)
+        * 3 bytes (`<NULL>` Bytes)
+        * 8 bytes (Field Creator)
+        * 8 bytes (Field Name)
+        * *Entity Names (n<sub>E</sub> entries)*
+            * 8 bytes (Entity Name 1)
+            * ...
+            * 8 bytes (Entity Name *n*<sub>E</sub>)
+        * *Akao/Tutorial Block Offsets (n<sub>A</sub> entries)*
+            * 4 bytes (Akao/Tutorial Block Offset 1)
+            * ...
+            * 4 bytes (Akao/Tutorial Block Offset *n*<sub>A</sub>)
+        
