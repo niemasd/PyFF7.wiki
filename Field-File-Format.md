@@ -15,7 +15,7 @@ The next **4 bytes** of the File Header list the number of sections in the file.
 The first **4 bytes** are an unsigned integer representing the start position of Section 1, the next 4 bytes representing the start of Section 2, etc.
 
 # Section 1: Field Script
-The Field Script section holds the Field Script logic and Dialog data for the Field File. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1:_Dialog_and_Event_.28Halkun.2C_Lasyan.2C_Qhimm_and_Ficedula.29) is a useful reference for the Field Script section. [This code](https://github.com/myst6re/makoureactor/blob/master/core/field/FieldPC.cpp) might help too.
+The Field Script section holds the Field Script logic and Dialog data for the Field File. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1:_Dialog_and_Event_.28Halkun.2C_Lasyan.2C_Qhimm_and_Ficedula.29) is a useful reference for the Field Script section. [This code](https://github.com/niemasd/ff7tools/blob/master/ff7/field.py) might help too.
 
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
