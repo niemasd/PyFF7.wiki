@@ -20,6 +20,28 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
 
+## Section Header
+### 2 bytes: Unknown
+* It is [not known](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1_Header) what these 2 bytes mean, but they're always `0x0502`.
+
+### 1 byte: Number of Entities
+* This is a 1-byte unsigned integer denoting the number of entities
+
+### 1 byte: Number of Models
+* This is a 1-byte unsigned integer denoting the number of models
+
+### 2 bytes: Offset to Strings
+* This is a 2-byte unsigned integer denoting the offset to the strings
+
+### 2 bytes: Number of Akao or Tutorial Blocks/Offsets
+* This is a 2-byte unsigned integer denoting the number of Akao or Tutorial blocks/offsets
+
+### 2 bytes: Scale of Field
+* This is a 2-byte unsigned integer denoting the scale of the field
+* It is used in movement/talking calculations (9-bit fixed point?)
+
+### TODO CONTINUE
+
 # Summary
 * **File Header**
     * 2 bytes (`<NULL>`)
@@ -29,3 +51,4 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
     * 4 bytes (Section 9 Start Position)
 * **Section 1: Field Script**
     * 4 bytes (Section Length)
+    * *Section Header*
