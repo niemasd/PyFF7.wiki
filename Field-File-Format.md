@@ -24,8 +24,8 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 ### 2 bytes: Version
 * It is [not known](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1_Header) what these 2 bytes mean, but it seems like it's a [version](https://github.com/niemasd/ff7tools/blob/master/ff7/field.py#L107), and it's always `0x0502`.
 
-### 1 byte: Number of Entities
-* This is a 1-byte unsigned integer denoting the number of entities
+### 1 byte: Number of Actors
+* This is a 1-byte unsigned integer denoting the number of actors (characters)
 
 ### 1 byte: Number of Models
 * This is a 1-byte unsigned integer denoting the number of models
@@ -50,19 +50,19 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * This is a "left-aligned" string: strings shorter than 8 characters are right-padded with `<NULL>` (i.e., `0x0`)
 * This will likely be the same as the filename
 
-### Entity Names
-* For each entity (see [Number of Entities](#1-byte-number-of-entities)), there is an entity name that is **8 bytes**
+### Actor Names
+* For each actor (see [Number of Actor](#1-byte-number-of-actor)), there is an actor name that is **8 bytes**
     * This is a "left-aligned" string: strings shorter than 8 characters are right-padded with `<NULL>` (i.e., `0x0`)
 
 ### Akao and Tutorial Block Offsets
 * For each Akao/Tutorial Block offset (see [Number of Akao and Tutorial Blocks](#2-bytes-number-of-akao-and-tutorial-blocks)), there is a **4-byte** unsigned integer representing its offset
 
-### Entity Scripts
-* For each entity (see [Number of Entities](#1-byte-number-of-entities)), there is a list of **32** entity script pointers, each a **2-byte** unsigned integer
+### Actor Scripts
+* For each actor (see [Number of Actor](#1-byte-number-of-actor)), there is a list of **32** actor script pointers, each a **2-byte** unsigned integer
     * Each pointer refers to the first command of the current script
 
 ### Script Code
-The Script Code consists of all bytes starting from right after the Entity Scripts pointers table until just before the the [Offset to Strings](#2-bytes-offset-to-strings).
+The Script Code consists of all bytes starting from right after the Actor Scripts pointers table until just before the the [Offset to Strings](#2-bytes-offset-to-strings).
 
 # Summary
 * **File Header**
@@ -75,23 +75,23 @@ The Script Code consists of all bytes starting from right after the Entity Scrip
     * 4 bytes (Section Length)
     * *Section Header*
         * 2 bytes (unknown)
-        * 1 byte (Number of Entities, *n*<sub>E</sub>)
+        * 1 byte (Number of Actors, *n*<sub>A</sub>)
         * 1 byte (Number of Models)
         * 2 bytes (Offset to Strings)
-        * 2 bytes (Number of Akao/Tutorial Blocks, *n*<sub>A</sub>)
+        * 2 bytes (Number of Akao/Tutorial Blocks, *n*<sub>B</sub>)
         * 2 bytes (Scale of Field)
         * 3 bytes (`<NULL>` Bytes)
         * 8 bytes (Field Creator)
         * 8 bytes (Field Name)
-        * *Entity Names (n<sub>E</sub> entries)*
-            * 8 bytes (Entity Name 1)
+        * *Actor Names (n<sub>A</sub> entries)*
+            * 8 bytes (Actor Name 1)
             * ...
-        * *Akao/Tutorial Block Offsets (n<sub>A</sub> entries)*
+        * *Akao/Tutorial Block Offsets (n<sub>B</sub> entries)*
             * 4 bytes (Akao/Tutorial Block Offset 1)
             * ...
-        * *Entity Scripts (n<sub>E</sub> entries)*
-            * *Scripts for Entity 1 (32 entries)*
-                * 2 bytes (Entity 1 Script 1)
+        * *Actor Scripts (n<sub>A</sub> entries)*
+            * *Scripts for Actor 1 (32 entries)*
+                * 2 bytes (Actor 1 Script 1)
                 * ...
             * ...
             
