@@ -30,8 +30,8 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 ### 1 byte: Number of Models
 * This is a 1-byte unsigned integer denoting the number of models
 
-### 2 bytes: Offset to Strings
-* This is a 2-byte unsigned integer denoting the offset to the strings
+### 2 bytes: String Table Offset
+* This is a 2-byte unsigned integer denoting the offset of the string table
 
 ### 2 bytes: Number of Akao and Tutorial Blocks
 * This is a 2-byte unsigned integer denoting the number of Akao or Tutorial blocks/offsets
@@ -77,7 +77,7 @@ The Script Code consists of all bytes starting from right after the Actor Script
         * 2 bytes (unknown)
         * 1 byte (Number of Actors, *n*<sub>A</sub>)
         * 1 byte (Number of Models)
-        * 2 bytes (Offset to Strings)
+        * 2 bytes (String Table Offset)
         * 2 bytes (Number of Akao/Tutorial Blocks, *n*<sub>B</sub>)
         * 2 bytes (Scale of Field)
         * 3 bytes (`<NULL>` Bytes)
