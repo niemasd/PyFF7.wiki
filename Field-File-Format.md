@@ -86,9 +86,12 @@ The Script Code consists of all bytes starting from right after the Entity Scrip
         * *Entity Names (n<sub>E</sub> entries)*
             * 8 bytes (Entity Name 1)
             * ...
-            * 8 bytes (Entity Name *n*<sub>E</sub>)
         * *Akao/Tutorial Block Offsets (n<sub>A</sub> entries)*
             * 4 bytes (Akao/Tutorial Block Offset 1)
             * ...
-            * 4 bytes (Akao/Tutorial Block Offset *n*<sub>A</sub>)
-        
+        * *Entity Scripts (n<sub>E</sub> entries)*
+            * *Scripts for Entity 1 (32 entries)*
+                * 2 bytes (Entity 1 Script 1)
+                * ...
+            * ...
+            
