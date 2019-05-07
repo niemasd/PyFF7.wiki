@@ -1,6 +1,6 @@
-TODO TALK ABOUT FF7 [FIELD FILES](http://wiki.ffrtt.ru/index.php/FF7/Field_Module#Field_Format_.28PC.29)
-
 The Field Files in Final Fantasy VII are found in the `FLEVEL.LGP` file, and they are always [LZSS-compressed](LZSS-Format). You must first decompress an LZSS-compressed Field File (e.g. using [lzss_decompress.py](../blob/master/lzss_decompress.py)) before you can play with it.
+
+[This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module#Field_Format_.28PC.29) is a useful reference for the general structure of the Field File.
 
 # File Header
 A Field File's File Header is essentially just a table storing information about where the other sections are located in the file.
@@ -15,7 +15,7 @@ The next **4 bytes** of the File Header list the number of sections in the file.
 The first **4 bytes** are an unsigned integer representing the start position of Section 1, the next 4 bytes representing the start of Section 2, etc.
 
 # Section 1: Field Script
-The Field Script section holds the Field Script logic and Dialog data for the Field File.
+The Field Script section holds the Field Script logic and Dialog data for the Field File. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1:_Dialog_and_Event_.28Halkun.2C_Lasyan.2C_Qhimm_and_Ficedula.29) is a useful reference for the Field Script section.
 
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
