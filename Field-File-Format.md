@@ -61,6 +61,9 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * For each entity (see [Number of Entities](#1-byte-number-of-entities)), there is a list of **32** entity script pointers, each a **2-byte** unsigned integer
     * Each pointer refers to the first command of the current script
 
+### Script Code
+The Script Code consists of all bytes starting from right after the Entity Scripts pointers table until just before the the [Offset to Strings](#2-bytes-offset-to-strings).
+
 # Summary
 * **File Header**
     * 2 bytes (`<NULL>`)
