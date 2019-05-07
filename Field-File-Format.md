@@ -55,7 +55,10 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
     * This is a "left-aligned" string: strings shorter than 8 characters are right-padded with `<NULL>` (i.e., `0x0`)
 
 ### Akao and Tutorial Block Offsets
-For each Akao/Tutorial Block offset (see [Number of Akao and Tutorial Blocks](#2-bytes-number-of-akao-and-tutorial-blocks)), there is a **4-byte** unsigned integer representing its offset
+* For each Akao/Tutorial Block offset (see [Number of Akao and Tutorial Blocks](#2-bytes-number-of-akao-and-tutorial-blocks)), there is a **4-byte** unsigned integer representing its offset
+
+### Entity Scripts
+For each entity (see [Number of Entities](#1-byte-number-of-entities)), there is a list of **32** entity script pointers, each a **2-byte** unsigned integer.
 
 # Summary
 * **File Header**
