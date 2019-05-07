@@ -40,7 +40,13 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * This is a 2-byte unsigned integer denoting the scale of the field
 * It is used in movement/talking calculations (9-bit fixed point?)
 
-### TODO CONTINUE
+### 3 bytes: `<NULL>` Bytes
+* Just 3 bytes of `<NULL>` (i.e., `0x0`)
+
+### 8 bytes: Field Creator (never shown)
+* This is an 8-byte string padded with `<NULL>`
+* It's not necessarily left- or right-padded
+    * I found a file with this: `<NULL><NULL><NULL>oka<NULL><NULL>'`
 
 # Summary
 * **File Header**
@@ -52,3 +58,4 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * **Section 1: Field Script**
     * 4 bytes (Section Length)
     * *Section Header*
+        * **TODO**
