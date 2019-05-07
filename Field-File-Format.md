@@ -21,8 +21,8 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
 
 ## Section Header
-### 2 bytes: Unknown
-* It is [not known](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1_Header) what these 2 bytes mean, but they're always `0x0502`.
+### 2 bytes: Version
+* It is [not known](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1_Header) what these 2 bytes mean, but it seems like it's a [version](https://github.com/niemasd/ff7tools/blob/master/ff7/field.py#L107), and it's always `0x0502`.
 
 ### 1 byte: Number of Entities
 * This is a 1-byte unsigned integer denoting the number of entities
