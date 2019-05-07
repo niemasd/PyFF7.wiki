@@ -11,6 +11,13 @@ The first **2 bytes** of the File Header are just `<NULL>` (i.e., `0x0`).
 ## 4 bytes: Number of Sections
 The next **4 bytes** of the File Header list the number of sections in the file. It should be **9**.
 
+## 36 bytes: Section Start Positions
+The first **4 bytes** are an unsigned integer representing the start position of Section 1, the next 4 bytes representing the start of Section 2, etc.
+
 # Summary
 * **File Header**
     * 2 bytes (`<NULL>`)
+    * 4 bytes (Number of Sections = 9)
+    * 4 bytes (Section 1 Start Position)
+    * ...
+    * 4 bytes (Section 9 Start Position)
