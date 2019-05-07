@@ -5,8 +5,11 @@ The Field Files in Final Fantasy VII are found in the `FLEVEL.LGP` file, and the
 # Section 1: File Header
 A Field File's File Header is essentially just a table storing information about where the other sections are located in the file.
 
-## 2 bytes: NULL Bytes
+## 2 bytes: `<NULL>` Bytes
 The first **2 bytes** of the File Header are just `<NULL>` (i.e., `0x0`).
+
+## 4 bytes: Number of Sections
+The next **4 bytes** of the File Header list the number of sections in the file. It should be **9**.
 
 # Summary
 * **File Header**
