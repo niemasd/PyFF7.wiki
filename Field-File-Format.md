@@ -10,4 +10,4 @@ The first **2 bytes** of the File Header are just `<NULL>` (i.e., `0x0`).
 
 # Summary
 * **File Header**
-    2 bytes (`<NULL>`)
+    * 2 bytes (`<NULL>`)
