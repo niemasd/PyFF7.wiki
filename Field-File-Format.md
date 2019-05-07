@@ -15,7 +15,7 @@ The next **4 bytes** of the File Header list the number of sections in the file.
 The first **4 bytes** are an unsigned integer representing the start position of Section 1, the next 4 bytes representing the start of Section 2, etc.
 
 # Section 1: Field Script
-The Field Script section holds the Field Script logic and Dialog data for the Field File. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1:_Dialog_and_Event_.28Halkun.2C_Lasyan.2C_Qhimm_and_Ficedula.29) is a useful reference for the Field Script section.
+The Field Script section holds the Field Script logic and Dialog data for the Field File. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1:_Dialog_and_Event_.28Halkun.2C_Lasyan.2C_Qhimm_and_Ficedula.29) is a useful reference for the Field Script section. [This code](https://github.com/myst6re/makoureactor/blob/master/core/field/FieldPC.cpp) might help too.
 
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
@@ -58,7 +58,8 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * For each Akao/Tutorial Block offset (see [Number of Akao and Tutorial Blocks](#2-bytes-number-of-akao-and-tutorial-blocks)), there is a **4-byte** unsigned integer representing its offset
 
 ### Entity Scripts
-For each entity (see [Number of Entities](#1-byte-number-of-entities)), there is a list of **32** entity script pointers, each a **2-byte** unsigned integer.
+* For each entity (see [Number of Entities](#1-byte-number-of-entities)), there is a list of **32** entity script pointers, each a **2-byte** unsigned integer
+    * Each pointer refers to the first command of the current script
 
 # Summary
 * **File Header**
