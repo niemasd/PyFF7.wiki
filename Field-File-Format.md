@@ -44,12 +44,15 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * Just 3 bytes of `<NULL>` (i.e., `0x0`)
 
 ### 8 bytes: Field Creator (never shown)
-* This is a string padded with `<NULL>`
-* It's not necessarily left- or right-padded
-    * I found a file with this: `<NULL><NULL><NULL>oka<NULL><NULL>'`
+* This is a "left-aligned" string: strings shorter than 8 characters are right-padded with `<NULL>` (i.e., `0x0`)
 
 ### 8 bytes: Field Name (never shown)
-* This is a "right-aligned" string: strings shorter than 8 characters are left-padded with `<NULL>` (i.e., `0x0`)
+* This is a "left-aligned" string: strings shorter than 8 characters are right-padded with `<NULL>` (i.e., `0x0`)
+* This will likely be the same as the filename
+
+### Entity Names
+* For each entity (see [Number of Entities](#1-byte-number-of-entities)), there is an entity name that is **8 bytes**
+    * This is a "left-aligned" string: strings shorter than 8 characters are right-padded with `<NULL>` (i.e., `0x0`)
 
 # Summary
 * **File Header**
