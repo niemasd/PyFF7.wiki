@@ -33,7 +33,7 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 ### 2 bytes: Offset to Strings
 * This is a 2-byte unsigned integer denoting the offset to the strings
 
-### 2 bytes: Number of Akao or Tutorial Blocks/Offsets
+### 2 bytes: Number of Akao and Tutorial Blocks
 * This is a 2-byte unsigned integer denoting the number of Akao or Tutorial blocks/offsets
 
 ### 2 bytes: Scale of Field
@@ -53,6 +53,8 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 ### Entity Names
 * For each entity (see [Number of Entities](#1-byte-number-of-entities)), there is an entity name that is **8 bytes**
     * This is a "left-aligned" string: strings shorter than 8 characters are right-padded with `<NULL>` (i.e., `0x0`)
+
+### For each Akao/Tutorial Block offset (see [Number of Akao and Tutorial Blocks](#2-bytes-number-of-akao-and-tutorial-blocks]), there is a **4-byte** unsigned integer representing its offset
 
 # Summary
 * **File Header**
