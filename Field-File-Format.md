@@ -67,6 +67,7 @@ The Script Code consists of all bytes starting from right after the Actor Script
 ## String Table
 * The String Table starts at the [String Table Offset](#2-bytes-string-table-offset)
 * The first **2 bytes** are an unsigned integer denoting the total number of strings
+    * For each of these strings, there are **2 bytes** representing an unsigned integer denoting the offset of the string
 
 # Summary
 * **File Header**
