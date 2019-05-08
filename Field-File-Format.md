@@ -69,6 +69,13 @@ The Script Code consists of all bytes starting from right after the Actor Script
 * The first **2 bytes** are an unsigned integer denoting the total number of strings
     * For each of these strings, there are **2 bytes** representing an unsigned integer denoting the offset of the string
 
+## Strings
+* For each of the offsets in the String Table, read all bytes from the offset until the first `0xFF`
+
+## Akao and Tutorial Block
+* The data between each of the offsets in the Akao and Tutorial Block Offsets list is an Akao or Tutorial Block
+    * The last one is from the last offset until the end of Section 1
+
 # Summary
 * **File Header**
     * 2 bytes (`<NULL>`)
@@ -103,4 +110,10 @@ The Script Code consists of all bytes starting from right after the Actor Script
         * 2 bytes (Number of Strings, *n*<sub>S</sub>)
         * *String Offsets (n<sub>S</sub> entries)*
             * 2 bytes (String 1 Offset)
-            ...
+            * ...
+        * *Strings (n<sub>S</sub> entries)*
+            * ? bytes (String 1) (start at String 1 offset, end at first `0xFF`)
+            * ...
+        * *Akao/Tutorial Blocks (n<sub>B</sub> entries)
+            * ? bytes (Akao/Tutorial Block 1) (start at Block Offset 1, end at Block Offset 2)
+            * ...
