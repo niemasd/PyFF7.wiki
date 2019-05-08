@@ -100,6 +100,15 @@ According to [this wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Camera_Matrix)
 ## *z*-Axis Vector Dimension 3 Duplicate
 This is a duplicate of the third dimension (i.e., value) of the *z*-axis vector. I'm not sure what it's for (padding? just a sanity check?).
 
+## Camera Space Positions
+There is a **4-byte** unsigned integer for each of the three axes (*x*, *y*, and *z*) representing the position of the center of the camera matrix in camera space. You can get the position of the center of the camera matrix in *world* space `(tx,ty,tz)` as follows (where `px`, `py`, and `pz` denote the Camera Space Position and `vx`, `vy`, `vz` denote the Axis Vectors for axes *x*, *y*, and *z*, respectively):
+
+```python
+tx = -(px*vx[1] + py*vy[1] + pz*vz[1])
+ty = -(px*vx[2] + py*vy[2] + pz*vz[2])
+tz = -(px*vx[3] + py*vy[3] + pz*vz[3])
+```
+
 # Summary
 * **File Header**
     * 2 bytes (`<NULL>`)
@@ -157,3 +166,7 @@ This is a duplicate of the third dimension (i.e., value) of the *z*-axis vector.
             2 bytes (*z*-Axis Vector Dimension 1)
             2 bytes (*z*-Axis Vector Dimension 2)
             2 bytes (*z*-Axis Vector Dimension 3)
+        * 2 bytes (Camera 1 *z*-Axis Vector Dimension 3 Duplicate)
+        * 4 bytes (Camera 1 *x*-Axis Space Position)
+        * 4 bytes (Camera 1 *y*-Axis Space Position)
+        * 4 bytes (Camera 1 *z*-Axis Space Position)
