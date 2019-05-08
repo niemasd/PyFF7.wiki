@@ -38,7 +38,7 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * This is a 2-byte unsigned integer denoting the scale of the field
 * It is used in movement/talking calculations (9-bit fixed point?)
 
-### 3 bytes: `<NULL>` Bytes
+### 6 bytes: `<NULL>` Bytes
 * Just 3 bytes of `<NULL>` (i.e., `0x0`)
 
 ### 8 bytes: Field Creator (never shown)
