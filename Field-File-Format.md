@@ -85,7 +85,7 @@ if end_of_string_table % 4 != 0: # not 32-bit aligned
     * The last one is from the last offset until the end of Section 1
 
 # Section 2: Camera Matrix
-The Camera Matrix section defines the camera matrix. For the camera matrix, you need a vector for axis *x*, a vector for axis *y*, and a vector for axis *z*, as well as a position for the camera in world space. The vectors for the *x*, *y*, and *z* axes are defined in world space, and they have magnitude 1 in camera space. For example, the *x* axis might be defined as vector `(0.176, -0.512, 0.840)` in world space, but in camera space, it is simply `(1, 0, 0)`. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Camera_Matrix) is a useful reference for the Field Script section.
+The Camera Matrix section defines the camera matrix. For the camera matrix, you need a vector for axis *x*, a vector for axis *y*, and a vector for axis *z*, as well as a position for the camera in world space. The vectors for the *x*, *y*, and *z* axes are defined in world space, and they have magnitude 1 in camera space. For example, the *x* axis might be defined as vector `(0.176, -0.512, 0.840)` in world space, but in camera space, it is simply `(1, 0, 0)`. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Camera_Matrix) is a useful reference for the Camera Matrix section.
 
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
@@ -95,8 +95,8 @@ The Camera Matrix section defines the camera matrix. For the camera matrix, you 
 #### Format of the whole Camera Matrix
 | Offset | Size (bytes) |       Description        |
 | :----: | :----------: | :----------------------- |
-| `0x00` |      38      | Camera 1                 |
-| `0x26` |      38      | Camera 2 (if applicable) |
+|    0   |      38      | Camera 1                 |
+|   38   |      38      | Camera 2 (if applicable) |
 |  ...   |     ...      | ...                      |
 
 Each entry in this section is exactly **38 bytes**. There is no indicator of the number of entries other than just computing `section_length / 38`.
@@ -104,13 +104,13 @@ Each entry in this section is exactly **38 bytes**. There is no indicator of the
 #### Format of a single entry
 | Offset | Size (bytes) |            Description             |
 | :----: | :----------: | :--------------------------------- |
-| `0x00` |       6      | *x*-Axis Vector                    |
-| `0x06` |       6      | *y*-Axis Vector                    |
-| `0x0C` |       6      | *z*-Axis Vector                    |
-| `0x12` |       2      | *z*-Axis Vector Dimension 3 (copy) |
-| `0x14` |      12      | Position (Camera Space)            |
-| `0x20` |       4      | Blank                              |
-| `0x24` |       2      | Zoom                               |
+|    0   |       6      | *x*-Axis Vector                    |
+|    6   |       6      | *y*-Axis Vector                    |
+|   12   |       6      | *z*-Axis Vector                    |
+|   18   |       2      | *z*-Axis Vector Dimension 3 (copy) |
+|   20   |      12      | Position (Camera Space)            |
+|   32   |       4      | Blank                              |
+|   36   |       2      | Zoom                               |
 
 ### Camera Vectors
 There is a vector for each of the three axes: *x*, *y*, and *z*. Each vector has **3 dimensions**, and each value in the vector is **2 bytes** (unsigned integer), so the each of the 3 vectors is **6 bytes** total.
@@ -128,6 +128,9 @@ tx = -(px*vx[1] + py*vy[1] + pz*vz[1])
 ty = -(px*vx[2] + py*vy[2] + pz*vz[2])
 tz = -(px*vx[3] + py*vy[3] + pz*vz[3])
 ```
+
+# Section 3: Model Loader
+[This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Model_Loader) is a useful reference for the Model Loader section.
 
 # Summary
 * **File Header**
@@ -192,3 +195,6 @@ tz = -(px*vx[3] + py*vy[3] + pz*vz[3])
         * 4 bytes (Camera 1 *z*-Axis Space Position)
         * 4 bytes (Camera 1 Blank)
         * 2 bytes (Camera 1 Zoom)
+* **Section 3: Model Loader**
+    * 4 bytes (Section Length)
+    * TODO
