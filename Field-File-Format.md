@@ -87,8 +87,16 @@ if end_of_string_table % 4 != 0: # not 32-bit aligned
 # Section 2: Camera Matrix
 The Camera Matrix section defines the camera matrix. For the camera matrix, you need a vector for axis *x*, a vector for axis *y*, and a vector for axis *z*, as well as a position for the camera in world space. The vectors for the *x*, *y*, and *z* axes are defined in world space, and they have magnitude 1 in camera space. For example, the *x* axis might be defined as vector `(0.176, -0.512, 0.840)` in world space, but in camera space, it is simply `(1, 0, 0)`. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Camera_Matrix) is a useful reference for the Field Script section.
 
+#### Format of the whole Camera Matrix
+| Offset | Size (bytes) |       Description        |
+| :----: | :----------: | :----------------------- |
+| `0x00` |      38      | Camera 1                 |
+| `0x26` |      38      | Camera 2 (if applicable) |
+|  ...   |     ...      | ...                      |
+
 Each entry in this section is exactly **38 bytes**. There is no indicator of the number of entries other than just computing `section_length / 38`.
 
+#### Format of a single entry
 | Offset | Size (bytes) |            Description             |
 | :----: | :----------: | :--------------------------------- |
 | `0x00` |       6      | *x*-Axis Vector                    |
