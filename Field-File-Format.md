@@ -63,12 +63,22 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 The Script Code consists of all bytes starting from right after the Actor Scripts pointers table until just before the the [String Table Offset](#2-bytes-string-table-offset).
 
 ## String Table
+### String Table Header
 * The String Table starts at the [String Table Offset](#2-bytes-string-table-offset)
 * The first **2 bytes** are an unsigned integer denoting the total number of strings
     * For each of these strings, there are **2 bytes** representing an unsigned integer denoting the offset of the string
 
-## Strings
-* For each of the offsets in the String Table, read all bytes from the offset until the first `0xFF`
+### Actual Strings
+* For each of the offsets in the String Table Header, read all bytes from the offset until the first `0xFF`
+
+### Padding
+For some reason, the end of the String Table is padded with `<NULL>` (i.e., `0x0`). Generally speaking, this seems to typically be the way to compute the number of `<NULL>` bytes you need after your last string and before the Akao/Tutorial Block:
+
+```
+end_of_string_table = string_table_offset + len(string_table)
+if end_of_string_table % 4 != 0: # not 32-bit aligned
+    number_of_pad_bytes = 4 - (end_of_string_table % 4)
+```
 
 ## Akao and Tutorial Block
 * The data between each of the offsets in the Akao and Tutorial Block Offsets list is an Akao or Tutorial Block
