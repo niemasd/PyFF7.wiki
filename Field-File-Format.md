@@ -125,6 +125,7 @@ The Camera Matrix section defines the camera matrix. For the camera matrix, you 
         * *Strings (n<sub>S</sub> entries)*
             * ? bytes (String 1) (start at String 1 offset, end at first `0xFF`)
             * ...
-        * *Akao/Tutorial Blocks (n<sub>B</sub> entries)
-            * ? bytes (Akao/Tutorial Block 1) (start at Block Offset 1, end at Block Offset 2)
-            * ...
+    * 0-3 bytes (`<NULL>` bytes)
+    * *Akao/Tutorial Blocks (n<sub>B</sub> entries)
+        * ? bytes (Akao/Tutorial Block 1) (start at Block Offset 1, end at Block Offset 2)
+        * ...
