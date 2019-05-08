@@ -74,6 +74,9 @@ The Script Code consists of all bytes starting from right after the Actor Script
 * The data between each of the offsets in the Akao and Tutorial Block Offsets list is an Akao or Tutorial Block
     * The last one is from the last offset until the end of Section 1
 
+# Section 2: Camera Matrix
+The Camera Matrix section defines the camera matrix. For the camera matrix, you need a vector for axis *x*, a vector for axis *y*, and a vector for axis *z*, as well as a position for the camera in world space. The vectors for the *x*, *y*, and *z* axes are defined in world space, and they have magnitude 1 in camera space. For example, the *x* axis might be defined as vector `(0.176, -0.512, 0.840)` in world space, but in camera space, it is simply `(1, 0, 0)`. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Camera_Matrix) is a useful reference for the Field Script section.
+
 # Summary
 * **File Header**
     * 2 bytes (`<NULL>`)
