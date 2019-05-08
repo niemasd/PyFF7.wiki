@@ -112,15 +112,15 @@ Each entry in this section is exactly **38 bytes**. There is no indicator of the
 | `0x20` |       4      | Blank                              |
 | `0x24` |       2      | Zoom                               |
 
-## Camera Vectors
+### Camera Vectors
 There is a vector for each of the three axes: *x*, *y*, and *z*. Each vector has **3 dimensions**, and each value in the vector is **2 bytes** (unsigned integer), so the each of the 3 vectors is **6 bytes** total.
 
 According to [this wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Camera_Matrix), it seems like, for each vector, you need to flip the signs of the 2nd and 3rd dimensions, and all 3 dimensions need to be divided by 4,096.
 
-## *z*-Axis Vector Dimension 3 Duplicate
+### *z*-Axis Vector Dimension 3 Duplicate
 This is a duplicate of the third dimension (i.e., value) of the *z*-axis vector. I'm not sure what it's for (padding? just a sanity check?).
 
-## Camera Space Position
+### Camera Space Position
 There is a **4-byte** unsigned integer for each of the three axes (*x*, *y*, and *z*) representing the position of the center of the camera matrix in camera space. You can get the position of the center of the camera matrix in *world* space `(tx,ty,tz)` as follows (where `(px,py,pz)` denotes the Camera Space Position and `vx`, `vy`, `vz` denote the Axis Vectors for axes *x*, *y*, and *z*, respectively):
 
 ```python
@@ -173,7 +173,7 @@ tz = -(px*vx[3] + py*vy[3] + pz*vz[3])
         * ...
 * **Section 2: Camera Matrix**
     * 4 bytes (Section Length)
-    * *Camera Matrix Entries (n<sub>CM</sub> = (section length / 38) entries)*
+    * *Camera Matrix (n<sub>CM</sub> = (section length / 38) entries)*
         * Camera 1 *x*-Axis Vector
             * 2 bytes (*x*-Axis Vector Dimension 1)
             * 2 bytes (*x*-Axis Vector Dimension 2)
