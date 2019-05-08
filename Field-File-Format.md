@@ -61,8 +61,12 @@ The Field Script section holds the Field Script logic and Dialog data for the Fi
 * For each actor (see [Number of Actor](#1-byte-number-of-actor)), there is a list of **32** actor script pointers, each a **2-byte** unsigned integer
     * Each pointer refers to the first command of the current script
 
-### Script Code
-The Script Code consists of all bytes starting from right after the Actor Scripts pointers table until just before the the [Offset to Strings](#2-bytes-offset-to-strings).
+## Script Code
+The Script Code consists of all bytes starting from right after the Actor Scripts pointers table until just before the the [String Table Offset](#2-bytes-string-table-offset).
+
+## String Table
+* The String Table starts at the [String Table Offset](#2-bytes-string-table-offset)
+* The first **2 bytes** are an unsigned integer denoting the total number of strings
 
 # Summary
 * **File Header**
@@ -94,4 +98,8 @@ The Script Code consists of all bytes starting from right after the Actor Script
                 * 2 bytes (Actor 1 Script 1)
                 * ...
             * ...
-            
+    * *String Table* (starts at String Table Offset)
+        * 2 bytes (Number of Strings, *n*<sub>S</sub>)
+        * *String Offsets (n<sub>S</sub> entries)*
+            * 2 bytes (String 1 Offset)
+            ...
