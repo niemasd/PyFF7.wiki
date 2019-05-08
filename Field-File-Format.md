@@ -89,6 +89,16 @@ The Camera Matrix section defines the camera matrix. For the camera matrix, you 
 
 Each entry in this section is exactly **38 bytes**. There is no indicator of the number of entries other than just computing `section_length / 38`.
 
+| Offset | Size (bytes) |            Description             |
+| :----: | :----------: | :--------------------------------- |
+| `0x00` |       6      | *x*-Axis Vector                    |
+| `0x06` |       6      | *y*-Axis Vector                    |
+| `0x0C` |       6      | *z*-Axis Vector                    |
+| `0x12` |       2      | *z*-Axis Vector Dimension 3 (copy) |
+| `0x14` |      12      | Position (Camera Space)            |
+| `0x20` |       4      | Blank                              |
+| `0x24` |       2      | Zoom                               |
+
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
 
