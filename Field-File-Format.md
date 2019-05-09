@@ -174,19 +174,19 @@ For each model (see Number of Models):
 * This is three 1-byte unsigned integers representing a color (RGB)
 
 ### 6 bytes: Light 1 Coordinates
-* This is three 2-byte unsigned integers representing coordinates (*x*, *y*, *z*)
+* This is three 2-byte **signed** integers representing coordinates (*x*, *y*, *z*)
 
 ### 3 bytes: Light 2 Color
 * This is three 1-byte unsigned integers representing a color (RGB)
 
 ### 6 bytes: Light 2 Coordinates
-* This is three 2-byte unsigned integers representing coordinates (*x*, *y*, *z*)
+* This is three 2-byte **signed** integers representing coordinates (*x*, *y*, *z*)
 
 ### 3 bytes: Light 3 Color
 * This is three 1-byte unsigned integers representing a color (RGB)
 
 ### 6 bytes: Light 3 Coordinates
-* This is three 2-byte unsigned integers representing coordinates (*x*, *y*, *z*)
+* This is three 2-byte **signed** integers representing coordinates (*x*, *y*, *z*)
 
 ### 3 bytes: Global Light Color
 * This is three 1-byte unsigned integers representing a color (RGB)
