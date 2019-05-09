@@ -328,3 +328,14 @@ The Palette contains color data. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/
                 * 2 bytes (Animation 1 Unknown Attribute)
                 * ...
             * ...
+* **Section 4: Palette**
+    * 4 bytes (Section Length)
+    * *Section Header*
+        * 4 bytes (Section Length, again)
+        * 2 bytes (PalX)
+        * 2 bytes (PalY)
+        * 2 bytes (Number of Colors per Page, *n*<sub>C</sub>)
+        * 2 bytes (Number of Pages, *n*<sub>P</sub>)
+        * Color Data (*n*<sub>C</sub> * *n*<sub>P</sub> entries)
+            * 2 bytes (Color 1)
+            * ...
