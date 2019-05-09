@@ -270,4 +270,27 @@ For each animation (see Number of Animations):
         * 2 bytes (Camera 1 Zoom)
 * **Section 3: Model Loader**
     * 4 bytes (Section Length)
-    * TODO
+    * *Section Header*
+        * 2 bytes (`<NULL>` Bytes)
+        * 2 bytes (Number of Models, *n*<sub>M</sub>)
+        * 2 bytes (Scale)
+        * Model Data (*n*<sub>M</sub> entries)
+            * 2 bytes (Size of Model 1 Name, *n*<sub>MN</sub>)
+            * *n*<sub>MN</sub> bytes (Model 1 Name)
+            * 2 bytes (Model 1 Unknown Attribute)
+            * 8 bytes (Model 1 HRC Name)
+            * 4 bytes (Model 1 Scale)
+            * 2 bytes (Model 1 Number of Animations, *n*<sub>A</sub>)
+            * 3 bytes (Model 1 Light 1 Color)
+            * 6 bytes (Model 1 Light 1 Coordinates)
+            * 3 bytes (Model 1 Light 2 Color)
+            * 6 bytes (Model 1 Light 2 Coordinates)
+            * 3 bytes (Model 1 Light 3 Color)
+            * 6 bytes (Model 1 Light 3 Coordinates)
+            * 3 bytes (Model 1 Global Light Color)
+            * Model 1 Animations (*n*<sub>A</sub> entries)
+                * 2 bytes (Size of Animation 1 Name, *n*<sub>AN</sub>)
+                * *n*<sub>AN</sub> bytes (Animation 1 Name)
+                * 2 bytes (Animation 1 Unknown Attribute)
+                * ...
+            * ...
