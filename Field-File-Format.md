@@ -156,7 +156,7 @@ For each model (see Number of Models):
 * There do not seem to be any `<NULL>` bytes padding it: its length is exact.
 
 ### 2 bytes: Unknown Attribute
-* This is some attribute with [unknown use](http://wiki.ffrtt.ru/index.php/FF7/Field/Model_Loader)
+* This is a 2-byte unsigned integer denoting an attribute of this model that has [unknown use](http://wiki.ffrtt.ru/index.php/FF7/Field/Model_Loader)
 * It seems to sometimes be 0 if the model is playable, 1 otherwise.
 
 ### 8 bytes: HRC Name
