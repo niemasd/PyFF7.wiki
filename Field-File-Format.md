@@ -269,8 +269,15 @@ The Tile Map stores information about the tiles in Field Files. [This wiki](http
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
 
 ## Section Header
-### 4 bytes: Number of Sectors TODO REMOVE
-* This is a 4-byte unsigned integer denoting the total number of sectors in this Walkmesh
+### Subsection Offsets
+* The first **4 bytes** of this section are an unsigned integer denoting the starting offset of Subsection 2 (Layer 1 Information)
+* The next **4 bytes** of this section are an unsigned integer denoting the starting offset of Subsection 3 (Texture Page Data)
+* The next **4 bytes** of this section are an unsigned integer denoting the starting offset of Subsection 4 (Sprite Layer Information)
+* The next **4 bytes** of this section are an unsigned integer denoting the starting offset of Subsection 5 (Layer 3 Information)
+* Note that Subsection 1 (List of Data Structures) begins immediately after this header (at offset 16)
+
+## Subsection 1: List of Data Structures
+TODO
 
 # Summary
 * **File Header**
@@ -376,4 +383,9 @@ The Tile Map stores information about the tiles in Field Files. [This wiki](http
 * **Section 5: Walkmesg**
     * 4 bytes (Section Length)
     * *Section Header*
+        * 4 bytes (Subsection 2 Offset)
+        * 4 bytes (Subsection 3 Offset)
+        * 4 bytes (Subsection 4 Offset)
+        * 4 bytes (Subsection 5 Offset)
+    * *Subsection 1*
         * TODO
