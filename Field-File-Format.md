@@ -277,7 +277,7 @@ The Tile Map stores information about the tiles in Field Files. [This wiki](http
 * Note that Subsection 1 (List of Data Structures) begins immediately after this header (at offset 16)
 
 ## Subsection 1: List of Data Structures
-TODO
+[This wiki](https://github.com/myst6re/makoureactor/blob/master/core/field/BackgroundTilesIO.cpp#L446) might help decode this section.
 
 # Summary
 * **File Header**
