@@ -300,7 +300,7 @@ Each entry in this section is **8 bytes** total. To find the number of entries, 
 
 ### 2 bytes: Tile Clut Data
 * This is a 2-byte unsigned integer
-* From leftmost (i.e., most-significant) bit to rightmost (i.e., least-significant) bit, it has the following information"
+* From leftmost (i.e., most-significant) bit to rightmost (i.e., least-significant) bit, it has the following information:
     * The leftmost (i.e., most-significant) **6 bits** represent ZZ1
     * The next **2 bits** represent the Clut Number
     * The rightmost (i.e., least-significant) **6 bits** represent ZZ2
@@ -340,7 +340,7 @@ Each entry in this section is **14 bytes** total. To find the number of entries,
 
 ### 2 bytes: Tile Clut Data
 * This is a 2-byte unsigned integer
-* From leftmost (i.e., most-significant) bit to rightmost (i.e., least-significant) bit, it has the following information"
+* From leftmost (i.e., most-significant) bit to rightmost (i.e., least-significant) bit, it has the following information:
     * The leftmost (i.e., most-significant) **6 bits** represent ZZ1
     * The next **2 bits** represent the Clut Number
     * The rightmost (i.e., least-significant) **6 bits** represent ZZ2
@@ -355,6 +355,9 @@ Each entry in this section is **14 bytes** total. To find the number of entries,
 
 ### 1 byte: Parameter
 * This is a 1-byte unsigned integer
+* It has the following information:
+    * The leftmost (i.e., most-significant) **1 bits** represent the Blending
+    * The rightmost (i.e., least-significant) **7 bits** represent the Parameter ID
 
 ### 1 byte: State
 * This is a 1-byte unsigned integer
@@ -376,13 +379,16 @@ This subsection looks similar to subsection 4, and it's used for additional laye
 
 ### 2 bytes: Tile Clut Data
 * This is a 2-byte unsigned integer
-* From leftmost (i.e., most-significant) bit to rightmost (i.e., least-significant) bit, it has the following information"
+* From leftmost (i.e., most-significant) bit to rightmost (i.e., least-significant) bit, it has the following information:
     * The leftmost (i.e., most-significant) **6 bits** represent ZZ1
     * The next **2 bits** represent the Clut Number
     * The rightmost (i.e., least-significant) **6 bits** represent ZZ2
 
 ### 1 byte: Parameter
 * This is a 1-byte unsigned integer
+* It has the following information:
+    * The leftmost (i.e., most-significant) **1 bits** represent the Blending
+    * The rightmost (i.e., least-significant) **7 bits** represent the Parameter ID
 
 ### 1 byte: State
 * This is a 1-byte unsigned integer
