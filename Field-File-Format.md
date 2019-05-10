@@ -263,7 +263,7 @@ Each triangle in the sector pool has 3 vertices. Each vertex consists of 4 **2-b
 Each vector in the access pool consists of 3 **2-byte** **signed intgers** denoting the vector `(access1, access2, access3)`. In other words, each vector in the access pool is 8 bytes.
 
 # Section 6: Tile Map
-The Tile Map stores information about the tiles in Field Files. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module/DAT/Tile_Map) is a useful reference for the Walkmesh section.
+The Tile Map stores information about the tiles in Field Files. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module/DAT/Tile_Map) is a useful reference for the Tile Map section.
 
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
