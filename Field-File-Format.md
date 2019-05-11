@@ -206,7 +206,7 @@ For each animation (see Number of Animations):
 * It seems like the first byte varies and the second byte is always `0x0`, so perhaps it's an unsigned 2-byte integer?
 
 # Section 4: Palette
-The Palette contains color data. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Palette) is a useful reference for the Model Loader section.
+The Palette contains color data. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Palette) is a useful reference for the Palette section.
 
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
@@ -392,6 +392,29 @@ This subsection looks similar to subsection 4, and it's used for additional laye
 
 ### 1 byte: State
 * This is a 1-byte unsigned integer
+
+# Section 7: Encounter
+The Palette contains information about encounters by referencing [battle IDs](http://wiki.ffrtt.ru/index.php/FF7/Battle/Battle_Scenes) and providing probabilites for each type of encounter required. This section always consists of two tables that hold sets of these battle configurations; these tables may be switched between using field scripting. The two encounter tables are contiguous and follow directly after the section's length description. Due to the presence of the two encounter tables, regardless of whether they are used or not, the total table length (including both) is always **48 bytes**. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Encounter) is a useful reference for the Encounter section.
+
+## 4 bytes: Section Length
+* This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
+
+## Encounter Table 1
+### 1 byte: Enabled
+* The first byte (unsigned integer) of the table provides a switch to signify whether this table is used or not
+* If set to 0, encounters will not be used, regardless of the table contents
+* 1 signifies the table will be used
+
+### 1 byte: Rate
+* The second byte (unsigned integer) signifies the main encounter rate
+* This ranges from `0xFF` = 255 (battles occur infrequently) to `0x01` = 1 (battles occur very frequently)
+    * If this table is not enabled (see Enabled), this will be 0 (it causes division by 0)
+
+### Encounters
+Next are 10 encounter structures, are divided into 2 groups ("Standard" and "Special")
+
+## Encounter Table 2
+Encounter Table 2 is identical in structure to Encounter Table 1.
 
 # Summary
 * **File Header**
