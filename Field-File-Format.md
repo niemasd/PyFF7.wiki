@@ -410,8 +410,16 @@ The Palette contains information about encounters by referencing [battle IDs](ht
 * This ranges from `0xFF` = 255 (battles occur infrequently) to `0x01` = 1 (battles occur very frequently)
     * If this table is not enabled (see Enabled), this will be 0 (it causes division by 0)
 
-### Encounters
-Next are 10 encounter structures, are divided into 2 groups ("Standard" and "Special")
+### 20 bytes: Encounters
+* Next are 10 encounter structures, are divided into 2 groups ("Standard" and "Special")
+    * There are 6 "Standard" encounters and 4 "Special" encounters
+* Each encounter is **2 bytes**
+    * The 6 leftmost (i.e., most-significant) bits denote the probability of the encounter
+        * This is an unsigned integer: the true probability is simply this integer divided by the total of all encounters in the table
+    * The 10 rightmost (i.e., least-significant) bits denote the ID of the battle.
+
+### 2 bytes: Padding
+* The last **2 bytes** of the table are just padding
 
 ## Encounter Table 2
 Encounter Table 2 is identical in structure to Encounter Table 1.
