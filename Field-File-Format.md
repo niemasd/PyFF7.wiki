@@ -394,7 +394,7 @@ This subsection looks similar to subsection 4, and it's used for additional laye
 * This is a 1-byte unsigned integer
 
 # Section 7: Encounter
-The Palette contains information about encounters by referencing [battle IDs](http://wiki.ffrtt.ru/index.php/FF7/Battle/Battle_Scenes) and providing probabilites for each type of encounter required. This section always consists of two tables that hold sets of these battle configurations; these tables may be switched between using field scripting. The two encounter tables are contiguous and follow directly after the section's length description. Due to the presence of the two encounter tables, regardless of whether they are used or not, the total table length (including both) is always **48 bytes**. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Encounter) is a useful reference for the Encounter section.
+The Encounter section contains information about encounters by referencing [battle IDs](http://wiki.ffrtt.ru/index.php/FF7/Battle/Battle_Scenes) and providing probabilities for each type of encounter required. This section always consists of two tables that hold sets of these battle configurations; these tables may be switched between using field scripting. The two encounter tables are contiguous and follow directly after the section's length description. Due to the presence of the two encounter tables, regardless of whether they are used or not, the total table length (including both) is always **48 bytes**. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Encounter) is a useful reference for the Encounter section.
 
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
@@ -423,6 +423,12 @@ The Palette contains information about encounters by referencing [battle IDs](ht
 
 ## Encounter Table 2
 Encounter Table 2 is identical in structure to Encounter Table 1.
+
+# Section 8: Triggers
+The Triggers section contains information about triggers. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Triggers) is a useful reference for the Encounter section.
+
+## 4 bytes: Section Length
+* This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
 
 # Summary
 * **File Header**
@@ -525,7 +531,7 @@ Encounter Table 2 is identical in structure to Encounter Table 1.
             * 2 bytes (Color 1)
             * ...
 
-* **Section 5: Walkmesg**
+* **Section 5: Walkmesh**
     * 4 bytes (Section Length)
     * *Section Header*
         * 4 bytes (Subsection 2 Offset)
