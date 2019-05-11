@@ -425,7 +425,7 @@ The Encounter section contains information about encounters by referencing [batt
 Encounter Table 2 is identical in structure to Encounter Table 1.
 
 # Section 8: Triggers
-The Triggers section contains information about triggers. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Triggers) is a useful reference for the Encounter section.
+The Triggers section contains information about triggers. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Triggers) is a useful reference for the Triggers section.
 
 ## 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
@@ -544,6 +544,16 @@ There are 12 arrows that are each **16 bytes** total, each defined with the foll
 ### 4 bytes: Type
 * This is a **4-byte** unsigned integer
 * 0 = disabled, 1 = red, 2 = green
+
+# Section 9: Background
+The Background section stores the actual background. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Background) is a useful reference for the Background section. All offsets referenced in this section do not include the Section Length.
+
+## 4 bytes: Section Length
+* This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
+
+## Important Variables
+* The background width is a **2-byte** unsigned integer starting at offset 40 (i.e., `0x28`)
+* The background height is a **2-byte** unsigned integer starting at offset 42 (i.e., `0x2A`)
 
 # Summary
 * **File Header**
