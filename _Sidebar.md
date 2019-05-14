@@ -5,5 +5,6 @@
         * *[Camera Matrix](Field-File-Section-2%3A-Camera-Matrix)*
         * *[Model Loader](Field-File-Section-3%3A-Model-Loader)*
         * *[Palette](Field-File-Section-4%3A-Palette)*
+        * *[Walkmesh](Field-File-Section-5%3A-Walkmesh)*
     * [LGP Format](LGP-Format)
     * [LZSS Format](LZSS-Format)
