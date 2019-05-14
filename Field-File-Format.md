@@ -23,7 +23,7 @@ The next **4 bytes** of the File Header list the number of sections in the file.
 The first **4 bytes** are an unsigned integer representing the start position of Section 1, the next 4 bytes representing the start of Section 2, etc.
 
 # Section 1: Field Script
-The Field Script section holds the Field Script logic and Dialog data for the Field File. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Field_Script#Section_1:_Dialog_and_Event_.28Halkun.2C_Lasyan.2C_Qhimm_and_Ficedula.29) is a useful reference for the Field Script section. See the [Field Script](Field-File-Section-1:-Field-Script) page for more information.
+This is a placeholder. Information has been moved to [Field Script](Field-File-Section-1%3A-Field-Script).
 
 # Section 2: Camera Matrix
 The Camera Matrix section defines the camera matrix. For the camera matrix, you need a vector for axis *x*, a vector for axis *y*, and a vector for axis *z*, as well as a position for the camera in world space. The vectors for the *x*, *y*, and *z* axes are defined in world space, and they have magnitude 1 in camera space. For example, the *x* axis might be defined as vector `(0.176, -0.512, 0.840)` in world space, but in camera space, it is simply `(1, 0, 0)`. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Camera_Matrix) is a useful reference for the Camera Matrix section.
