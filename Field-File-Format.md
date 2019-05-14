@@ -1,14 +1,14 @@
 The Field Files in Final Fantasy VII are found in the `FLEVEL.LGP` file, and they are always [LZSS-compressed](LZSS-Format). You must first decompress an LZSS-compressed Field File (e.g. using [lzss_decompress.py](../blob/master/lzss_decompress.py)) before you can play with it. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module#Field_Format_.28PC.29) is a useful reference for the general structure of the Field File. It is broken down into the following 9 sections:
 
-* Section 1: [Field Script](Field-File-Section-1%3A-Field-Script)
-* Section 2: [Camera Matrix](Field-File-Section-2%3A-Camera-Matrix)
-* Section 3: [Model Loader](Field-File-Section-3%3A-Model-Loader)
-* Section 4: [Palette](Field-File-Section-4%3A-Palette)
-* Section 5: [Walkmesh](Field-File-Section-5%3A-Walkmesh)
-* Section 6: [Tile Map](Field-File-Section-6%3A-Tile-Map) (unused)
-* Section 7: [Encounter](Field-File-Section-7%3A-Encounter)
-* Section 8: [Triggers](File-File-Section-8%3A-Triggers)
-* Section 9: [Background](File-File-Section-9%3A-Background)
+* **Section 1:** [Field Script](Field-File-Section-1%3A-Field-Script)
+* **Section 2:** [Camera Matrix](Field-File-Section-2%3A-Camera-Matrix)
+* **Section 3:** [Model Loader](Field-File-Section-3%3A-Model-Loader)
+* **Section 4:** [Palette](Field-File-Section-4%3A-Palette)
+* **Section 5:** [Walkmesh](Field-File-Section-5%3A-Walkmesh)
+* **Section 6:** [Tile Map](Field-File-Section-6%3A-Tile-Map) (unused)
+* **Section 7:** [Encounter](Field-File-Section-7%3A-Encounter)
+* **Section 8:** [Triggers](File-File-Section-8%3A-Triggers)
+* **Section 9:** [Background](File-File-Section-9%3A-Background)
 
 # File Header
 A Field File's File Header is essentially just a table storing information about where the other sections are located in the file.
