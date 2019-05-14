@@ -7,5 +7,6 @@
         * *[Palette](Field-File-Section-4%3A-Palette)*
         * *[Walkmesh](Field-File-Section-5%3A-Walkmesh)*
         * *[Tile Map](Field-File-Section-6%3A-Tile-Map)*
+        * *[Encounter](Field-File-Section-7%3A-Encounter)*
     * [LGP Format](LGP-Format)
     * [LZSS Format](LZSS-Format)
