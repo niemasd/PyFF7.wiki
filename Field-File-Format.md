@@ -1,4 +1,14 @@
-The Field Files in Final Fantasy VII are found in the `FLEVEL.LGP` file, and they are always [LZSS-compressed](LZSS-Format). You must first decompress an LZSS-compressed Field File (e.g. using [lzss_decompress.py](../blob/master/lzss_decompress.py)) before you can play with it. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module#Field_Format_.28PC.29) is a useful reference for the general structure of the Field File.
+The Field Files in Final Fantasy VII are found in the `FLEVEL.LGP` file, and they are always [LZSS-compressed](LZSS-Format). You must first decompress an LZSS-compressed Field File (e.g. using [lzss_decompress.py](../blob/master/lzss_decompress.py)) before you can play with it. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module#Field_Format_.28PC.29) is a useful reference for the general structure of the Field File. It is broken down into the following 9 sections:
+
+* Field Script
+* Camera Matrix
+* Model Loader
+* Palette
+* Walkmesh
+* TileMap (unused)
+* Encounter
+* Triggers
+* Background
 
 # File Header
 A Field File's File Header is essentially just a table storing information about where the other sections are located in the file.
