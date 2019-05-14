@@ -1,14 +1,14 @@
 The Field Files in Final Fantasy VII are found in the `FLEVEL.LGP` file, and they are always [LZSS-compressed](LZSS-Format). You must first decompress an LZSS-compressed Field File (e.g. using [lzss_decompress.py](../blob/master/lzss_decompress.py)) before you can play with it. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module#Field_Format_.28PC.29) is a useful reference for the general structure of the Field File. It is broken down into the following 9 sections:
 
-* [Field Script](Field-File-Section-1%3A-Field-Script)
-* [Camera Matrix](Field-File-Section-2%3A-Camera-Matrix)
-* [Model Loader](Field-File-Section-3%3A-Model-Loader)
-* [Palette](Field-File-Section-4%3A-Palette)
-* [Walkmesh](Field-File-Section-5%3A-Walkmesh)
-* [Tile Map](Field-File-Section-6%3A-Tile-Map) (unused)
-* [Encounter](Field-File-Section-7%3A-Encounter)
-* [Triggers](File-File-Section-8%3A-Triggers)
-* Background
+* Section 1: [Field Script](Field-File-Section-1%3A-Field-Script)
+* Section 2: [Camera Matrix](Field-File-Section-2%3A-Camera-Matrix)
+* Section 3: [Model Loader](Field-File-Section-3%3A-Model-Loader)
+* Section 4: [Palette](Field-File-Section-4%3A-Palette)
+* Section 5: [Walkmesh](Field-File-Section-5%3A-Walkmesh)
+* Section 6: [Tile Map](Field-File-Section-6%3A-Tile-Map) (unused)
+* Section 7: [Encounter](Field-File-Section-7%3A-Encounter)
+* Section 8: [Triggers](File-File-Section-8%3A-Triggers)
+* Section 9: [Background](File-File-Section-9%3A-Background)
 
 # File Header
 A Field File's File Header is essentially just a table storing information about where the other sections are located in the file.
@@ -22,39 +22,8 @@ The next **4 bytes** of the File Header list the number of sections in the file.
 ## 36 bytes: Section Start Positions
 The first **4 bytes** are an unsigned integer representing the start position of Section 1, the next 4 bytes representing the start of Section 2, etc.
 
-# Section 1: Field Script
-This is a placeholder. Information has been moved to [Field Script](Field-File-Section-1%3A-Field-Script).
-
-# Section 2: Camera Matrix
-This is a placeholder. Information has been moved to [Camera Matrix](Field-File-Section-2%3A-Camera-Matrix).
-
-# Section 3: Model Loader
-This is a placeholder. Information has been moved to [Model Loader](Field-File-Section-3%3A-Model-Loader).
-
-# Section 4: Palette
-This is a placeholder. Information has been moved to [Palette](Field-File-Section-4%3A-Palette).
-
-# Section 5: Walkmesh
-This is a placeholder. Information has been moved to [Walkmesh](Field-File-Section-5%3A-Walkmesh).
-
-# Section 6: Tile Map
-This is a placeholder. Information has been moved to [Tile Map](Field-File-Section-6%3A-Tile-Map).
-
-# Section 7: Encounter
-This is a placeholder. Information has been moved to [Encounter](Field-File-Section-7%3A-Encounter).
-
-# Section 8: Triggers
-This is a placeholder. Information has been moved to [Triggers](File-File-Section-8%3A-Triggers).
-
-# Section 9: Background
-The Background section stores the actual background. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Background) is a useful reference for the Background section. [This code](https://github.com/niemasd/Cosmo/blob/master/cosmobackground.pas#L65) may also help. I think [this Makou Reactor code](https://github.com/myst6re/makoureactor/blob/c0c1435f9dff5970d394b67da7af51185f0b24af/core/field/BackgroundIO.cpp#L125) will be most useful in reverse engineering it. All offsets referenced in this section do not include the Section Length.
-
-## 4 bytes: Section Length
-* This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
-
-## Important Variables
-* The background width is a **2-byte** unsigned integer starting at offset 40 (i.e., `0x28`)
-* The background height is a **2-byte** unsigned integer starting at offset 42 (i.e., `0x2A`)
+# Sections
+Following the File Header are the actual 9 sections of the Field File. Refer to the links in the list above for information about each section.
 
 # Summary
 * **File Header**
