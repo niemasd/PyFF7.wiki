@@ -6,5 +6,6 @@
         * *[Model Loader](Field-File-Section-3%3A-Model-Loader)*
         * *[Palette](Field-File-Section-4%3A-Palette)*
         * *[Walkmesh](Field-File-Section-5%3A-Walkmesh)*
+        * *[Tile Map](Field-File-Section-6%3A-Tile-Map)*
     * [LGP Format](LGP-Format)
     * [LZSS Format](LZSS-Format)
