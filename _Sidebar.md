@@ -9,5 +9,6 @@
         * *[Tile Map](Field-File-Section-6%3A-Tile-Map)*
         * *[Encounter](Field-File-Section-7%3A-Encounter)*
         * *[Triggers](File-File-Section-8%3A-Triggers)*
+        * *[Background](File-File-Section-9%3A-Background)*
     * [LGP Format](LGP-Format)
     * [LZSS Format](LZSS-Format)
