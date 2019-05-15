@@ -6,9 +6,9 @@ Final Fantasy VII stores its backgrounds in a rather complex format. Basically, 
 3. The **raw image data**, which is palettized grayscale data
 
 Each background sprite represents a 16x16 pixel block on the finished background. The sprite essentially contains the following information:
-* The "target" block, i.e., where on the background to draw this 16x16 square
-* The "source" block, i.e., where on the raw image data to take the pixels from
-* The "palette page", i.e., which 256-color palette block to apply to the raw image data
+* The **target block**, i.e., where on the background to draw this 16x16 square
+* The **source block**, i.e., where on the raw image data to take the pixels from
+* The **palette page**, i.e., which 256-color palette block to apply to the raw image data
 
 This is a very efficient way to store the image. On one hand, it's in 16-bit colour, far better than just palettizing the whole image (i.e., 256 colors over the *whole* background). On the other hand, each 16x16 pixel block takes much less space than if you'd stored it directly in 16-bit color format. It isn't, however, easy to decode or (especially) encode.
 
