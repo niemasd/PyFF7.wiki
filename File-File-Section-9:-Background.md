@@ -37,11 +37,9 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 ## 2 bytes: Height
 * The next 2 bytes are an unsigned integer representing the background height
 
-## 2 bytes: Number of Background Tiles
-* The next 2 bytes are an unsigned integer representing the total number of background tiles
-
 ## Background Tiles
-Each background tile has the following components:
+### 2 bytes: Number of Background Tiles
+The next 2 bytes are an unsigned integer representing the total number of background tiles. Each background tile has the following components:
 
 ### 2 bytes: ZZ1
 * This is a 2-byte signed integer
@@ -102,3 +100,7 @@ Each background tile has the following components:
 
 ### 2 bytes: ZZ6
 * This is a 2-byte signed integer
+
+## Background Tiles 2
+### 2 bytes: Number of Background Tiles 2
+The next 2 bytes are an unsigned integer representing the total number of background tiles 2. Each background tile 2 has the same components as a background tile.
