@@ -19,4 +19,4 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 
 # Subsection 1: Palette
 ## 7 bytes: "PALETTE"
-* The first 7 bytes of this subsection are the string `"PALETTE"`
+* The first 7 bytes of this subsection are the string `PALETTE`
