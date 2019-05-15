@@ -65,7 +65,6 @@ Each background tile has the following components:
 
 ### 8 bytes: ZZ3
 * This is four 2-byte signed integers
-* This is usually `(0,0,0,0)`
 
 ### 2 bytes: Palette
 * This is a 2-byte signed integer
@@ -76,7 +75,7 @@ Each background tile has the following components:
 
 ### 6 bytes: ZZ4
 * This is three 2-byte unsigned integers
-* This is usually `(0,4095,0)`
+* The middle number seems to always be 4,095
 
 ### 2 bytes: Page
 * This is a 2-byte signed integer
@@ -100,8 +99,6 @@ Each background tile has the following components:
 
 ### 4 bytes: Offset Y
 * This is a 4-byte signed integer
-* It seems to always be 0
 
 ### 2 bytes: ZZ6
 * This is a 2-byte signed integer
-* It seems to always be 0
