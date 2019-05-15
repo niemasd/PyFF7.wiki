@@ -54,64 +54,66 @@ This is a very efficient way to store the image. On one hand, it's in 16-bit col
 The next 2 bytes are an unsigned integer representing the total number of background tiles. Each background tile has the following components:
 
 ### 2 bytes: ZZ1
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer with unknown function
 
 ### 2 bytes: X
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer representing the *x*-coordinate of the target position
 * It seems to usually be 0
 
 ### 2 bytes: Y
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer representing the *y*-coordinate of the target position
 * It seems to usually be 0
 
 ### 4 bytes: ZZ2
-* This is two 2-byte signed integers
+* This is two 2-byte signed integers with unknown function
 
 ### 2 bytes: Source X
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer representing the *x*-coordinate of the source position
 
 ### 2 bytes: Source Y
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer representing the *y*-coordinate of the source position
 
 ### 8 bytes: ZZ3
-* This is four 2-byte signed integers
+* This is four 2-byte signed integers with unknown function
 
 ### 2 bytes: Palette
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer representing which palette page to use
 
 ### 2 bytes: Flags
-* This is a 2-byte unsigned integer
-* It seems to always be equal to Palette
+* This is a 2-byte unsigned integer indicating special effects in some way
+* This is not really understood
+     * It seems to always be equal to Palette
 
 ### 6 bytes: ZZ4
-* This is three 2-byte unsigned integers
+* This is three 2-byte unsigned integers with unknown function
 * The middle number seems to always be 4,095
 
 ### 2 bytes: Page
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer representing which image source page to use
 * It seems to always be 0
 
 ### 2 bytes: SFX
-* This is a 2-byte signed integer
-* It seems to always be 0
+* This is a 2-byte signed integer potentially representing more special effects?
+* This is not really understood
+    * It seems to always be 0
 
 ### 4 bytes: NA
-* This is a 4-byte signed integer
+* This is a 4-byte signed integer with unknown function
 * It seems to always be 0
 
 ### 2 bytes: ZZ5
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer with unknown function
 * It seems to always be 1
 
 ### 4 bytes: Offset X
-* This is a 4-byte signed integer
+* This is a 4-byte signed integer with unknown function
 * It seems to always be 0
 
 ### 4 bytes: Offset Y
-* This is a 4-byte signed integer
+* This is a 4-byte signed integer with unknown function
 
 ### 2 bytes: ZZ6
-* This is a 2-byte signed integer
+* This is a 2-byte signed integer with unknown function
 
 ## Background Tiles Layer 2
 ### 2 bytes: Number of Background Tiles in Layer 2
