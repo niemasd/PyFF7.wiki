@@ -101,3 +101,7 @@ Each background tile has the following components:
 ### 4 bytes: Offset Y
 * This is a 4-byte signed integer
 * It seems to always be 0
+
+### 2 bytes: ZZ6
+* This is a 2-byte signed integer
+* It seems to always be 0
