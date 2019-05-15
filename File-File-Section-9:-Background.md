@@ -23,5 +23,5 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 ## 7 bytes: "PALETTE"
 * The first 7 bytes of this subsection are the string `PALETTE`
 
-## 4 bytes: Size
-* The next 4 bytes are an unsigned integer denoting the size of the palette (in bytes?)
+## 10 bytes: Unknown
+* The next 10 bytes are unknown, but it's all `0x00` or `0x01`
