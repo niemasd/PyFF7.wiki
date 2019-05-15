@@ -69,7 +69,7 @@ Each background tile has the following components:
 ### 2 bytes: Palette
 * This is a 2-byte signed integer
 
-### Flags
+### 2 bytes: Flags
 * This is a 2-byte unsigned integer
 * It seems to always be equal to Palette
 
