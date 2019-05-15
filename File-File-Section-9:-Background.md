@@ -39,3 +39,41 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 
 ## 2 bytes: Number of Background Tiles
 * The next 2 bytes are an unsigned integer representing the total number of background tiles
+
+## Background Tiles
+Each background tile has the following components:
+
+### 2 bytes: ZZ1
+* This is a 2-byte signed integer
+
+### 2 bytes: X
+* This is a 2-byte signed integer
+* It seems to usually be 0
+
+### 2 bytes: Y
+* This is a 2-byte signed integer
+* It seems to usually be 0
+
+### 4 bytes: ZZ2
+* This is two 2-byte signed integers
+
+### 2 bytes: Source X
+* This is a 2-byte signed integer
+
+### 2 bytes: Source Y
+* This is a 2-byte signed integer
+
+### 8 bytes: ZZ3
+* This is four 2-byte signed integers
+* This is usually `(0,0,0,0)`
+
+### 2 bytes: Palette
+* This is a 2-byte signed integer
+
+### Flags
+* This is a 2-byte unsigned integer
+* It seems to always be equal to Palette
+
+### 6 bytes: ZZ4
+* This is three 2-byte unsigned integers
+* This is usually `(0,4095,0)`
