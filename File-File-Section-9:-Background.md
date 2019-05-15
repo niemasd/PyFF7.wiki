@@ -12,6 +12,8 @@ Each background sprite represents a 16x16 pixel block on the finished background
 
 This is a very efficient way to store the image. On one hand, it's in 16-bit colour, far better than just palettizing the whole image (i.e., 256 colors over the *whole* background). On the other hand, each 16x16 pixel block takes much less space than if you'd stored it directly in 16-bit color format. It isn't, however, easy to decode or (especially) encode.
 
+The image source data is split up into 256x256 pixel pages; that's why, as well as a source X and Y, you also have a source page (which 256x256 block to take data from). On the other hand, the destination background is stored as one big bitmap with no limits on size, so there, you just have a target X/Y position which can be used directly.
+
 # 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
 
