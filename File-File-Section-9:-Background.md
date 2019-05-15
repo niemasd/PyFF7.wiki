@@ -6,9 +6,13 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 # Header
 ## 2 bytes: Unknown 1
 * The first 2 bytes are an unsigned integer with unknown value
-* It seems to always just be 0
+* It seems to always be 0
 
 ## 2 bytes: Depth
 * The next 2 bytes are an unsigned integer denoting the depth
 * It seems to almost always be 1
     * I did see a file (`blin67_4`) that had 2 for this value
+
+## 1 byte: Unknown 2
+* The next byte is an unsigned integer with unknown value
+* It seems to always be 1
