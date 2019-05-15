@@ -85,7 +85,7 @@ Each background tile has the following components:
 * This is a 2-byte signed integer
 * It seems to always be 0
 
-### 4 bytes: SFX
+### 4 bytes: NA
 * This is a 4-byte signed integer
 * It seems to always be 0
 
