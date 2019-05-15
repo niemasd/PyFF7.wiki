@@ -29,5 +29,6 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 ## 8 bytes: Blank
 * The next 8 bytes are just the `<NULL>` byte (i.e., `0x0`)
 
+# Subsection 2: Background Tiles
 ## 4 bytes: "BACK"
-* The next 4 bytes are the string `BACK`
+* The first 4 bytes of this subsection are the string `BACK`
