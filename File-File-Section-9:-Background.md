@@ -1,5 +1,17 @@
 The Background section stores the actual background. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Background) is a useful reference for the Background section. [This code](https://github.com/niemasd/Cosmo/blob/master/cosmobackground.pas#L65) may also help. I think [this Makou Reactor code](https://github.com/myst6re/makoureactor/blob/master/core/field/BackgroundIO.cpp#L125) will be most useful in reverse engineering it. All offsets referenced in this section do not include the Section Length. This section is not complete and will be updated soon.
 
+Final Fantasy VII stores its backgrounds in a rather complex format. Basically, there are three sections:
+1. The **palette**, which is basically just a list of colors
+2. The **background sprites** (or tiles), which are just references to other bits of data
+3. The **raw image data**, which is palettized grayscale data
+
+Each background sprite represents a 16x16 pixel block on the finished background. The sprite essentially contains the following information:
+* The "target" block, i.e., where on the background to draw this 16x16 square
+* The "source" block, i.e., where on the raw image data to take the pixels from
+* The "palette page", i.e., which 256-color palette block to apply to the raw image data
+
+This is a very efficient way to store the image. On one hand, it's in 16-bit colour, far better than just palettizing the whole image (i.e., 256 colors over the *whole* background). On the other hand, each 16x16 pixel block takes much less space than if you'd stored it directly in 16-bit color format. It isn't, however, easy to decode or (especially) encode.
+
 # 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
 
@@ -37,8 +49,8 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 ## 2 bytes: Height
 * The next 2 bytes are an unsigned integer representing the background height
 
-## Background Tiles
-### 2 bytes: Number of Background Tiles
+## Background Tiles Layer 1
+### 2 bytes: Number of Background Tiles in Layer 1
 The next 2 bytes are an unsigned integer representing the total number of background tiles. Each background tile has the following components:
 
 ### 2 bytes: ZZ1
@@ -101,6 +113,6 @@ The next 2 bytes are an unsigned integer representing the total number of backgr
 ### 2 bytes: ZZ6
 * This is a 2-byte signed integer
 
-## Background Tiles 2
-### 2 bytes: Number of Background Tiles 2
+## Background Tiles Layer 2
+### 2 bytes: Number of Background Tiles in Layer 2
 The next 2 bytes are an unsigned integer representing the total number of background tiles 2. Each background tile 2 has the same components as a background tile.
