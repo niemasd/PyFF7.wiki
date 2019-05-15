@@ -30,3 +30,12 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 # Subsection 2: Background Tiles
 ## 4 bytes: "BACK"
 * The first 4 bytes of this subsection are the string `BACK`
+
+## 2 bytes: Width
+* The next 2 bytes are an unsigned integer representing the background width
+
+## 2 bytes: Height
+* The next 2 bytes are an unsigned integer representing the background height
+
+## 2 bytes: Number of Background Tiles
+* The next 2 bytes are an unsigned integer representing the total number of background tiles
