@@ -16,3 +16,7 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 ## 1 byte: Unknown 2
 * The next byte is an unsigned integer with unknown value
 * It seems to always be 1
+
+# Subsection 1: Palette
+## 7 bytes: "PALETTE"
+* The first 7 bytes of this subsection are the string `"PALETTE"`
