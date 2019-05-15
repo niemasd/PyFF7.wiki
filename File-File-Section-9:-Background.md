@@ -1,4 +1,4 @@
-The Background section stores the actual background. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Background) is a useful reference for the Background section. [This code](https://github.com/niemasd/Cosmo/blob/master/cosmobackground.pas#L65) may also help. I think [this Makou Reactor code](https://github.com/myst6re/makoureactor/blob/c0c1435f9dff5970d394b67da7af51185f0b24af/core/field/BackgroundIO.cpp#L125) will be most useful in reverse engineering it. All offsets referenced in this section do not include the Section Length. This section is not complete and will be updated soon.
+The Background section stores the actual background. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field/Background) is a useful reference for the Background section. [This code](https://github.com/niemasd/Cosmo/blob/master/cosmobackground.pas#L65) may also help. I think [this Makou Reactor code](https://github.com/myst6re/makoureactor/blob/master/core/field/BackgroundIO.cpp#L125) will be most useful in reverse engineering it. All offsets referenced in this section do not include the Section Length. This section is not complete and will be updated soon.
 
 # 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
@@ -18,5 +18,7 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 * It seems to always be 1
 
 # Subsection 1: Palette
+[This Makou Ractor code](https://github.com/myst6re/makoureactor/blob/master/core/field/PaletteIO.cpp#L56) might help decode the palette subsection.
+
 ## 7 bytes: "PALETTE"
 * The first 7 bytes of this subsection are the string `PALETTE`
