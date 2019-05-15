@@ -23,5 +23,11 @@ The Background section stores the actual background. [This wiki](http://wiki.ffr
 ## 7 bytes: "PALETTE"
 * The first 7 bytes of this subsection are the string `PALETTE`
 
-## 10 bytes: Unknown
-* The next 10 bytes are unknown, but it's all `0x00` or `0x01`
+## 16 bytes: Unknown
+* The next 16 bytes are unknown, but they're always either `0x00` or `0x01`
+
+## 8 bytes: Blank
+* The next 8 bytes are just the `<NULL>` byte (i.e., `0x0`)
+
+## 4 bytes: "BACK"
+* The next 4 bytes are the string `BACK`
