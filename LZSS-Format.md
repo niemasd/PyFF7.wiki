@@ -18,6 +18,8 @@ Each piece of "literal data" is just **1 byte** of uncompressed data. Simply out
 ### References
 Each reference consists of **2 bytes** in the format `OOOOOOOO OOOOLLLL`: the first 12 bits represent the Offset (where to find the data in existing decompressed data), and the last 4 bits represent the Length.
 
+**Note:** It seems like some files (e.g. something contained in `RIDE_0.NPK`) have a reference that is only **1 byte** in the format `OOOOLLLL`. A valid LZSS decompressor should check for this
+
 #### Length
 The length consists of the 4 least significant (i.e., rightmost) bits of the second byte of the reference + 3. For example, if the 4 bits of the length were `0000`, this would represent a length of 0 + 3 = 3, and if the 4 bits of the length were `1111`, this would represent a length of 15 + 3 = 18. Thus, the length must be in the range [3,18]. This is because, if the length were less than 3, it would be more efficient to just output as uncompressed data.
 
