@@ -63,6 +63,9 @@ For all negative offsets (i.e., "before the beginning of the output file"), simp
 ### Out-of-Bounds Offsets (Repeated Runs)
 When you go off the end of your output, you simply loop what you are outputting. For example, if you are at position 100 of the output and the offset indicates going back 5 positions (to position 95) and read 7 bytes, you will output the bytes at positions 95, 96, 97, 98, 99, 95, 96 (i.e., when you ran out of available bytes, you looped back around).
 
+### Empty Chunks
+Sometimes, the chunk you load is 0 bytes. In this case, just use `<NULL>` (i.e., `0x0`) for any bytes you try to write.
+
 # Summary
 * **File Header**
     * 4 bytes (Compressed Data Size)
