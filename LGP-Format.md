@@ -114,6 +114,10 @@ The terminator is the remaining content following the end of the last data entry
         * 20 bytes (Filename)
         * 4 bytes (File Size, *s*)
         * *s* bytes (File Data)
+    * ...
+    * *File n<sub>F</sub>*
+        * ...
+    * *Potentially extra files not in the Table of Contents*
 * **File Terminator**
     * Remaining bytes until `EOF`
     * Default: `FINAL FANTASY7`
