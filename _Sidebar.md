@@ -13,4 +13,3 @@
     * [LGP Format](LGP-Format)
     * [LZSS Format](LZSS-Format)
     * [NPK Format](NPK-Format)
-    * [TIM Format](TIM-Format)
