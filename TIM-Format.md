@@ -8,17 +8,12 @@ A TIM file's header gives general information about the TIM file.
 ## 4 bytes: Tag
 * This is exactly `0x10 0x00 0x00 0x00` for all valid TIM files
 
-## 2 bytes: Bits Per Pixel (BPP) Flags
-* Each BPP flag is 2 bits, so this chunk has (2 bytes * 8 bits/byte)/(2 bits) = **8 BPP flags**
-* Each BPP flag denotes the bit depth of the image data, according to the following values:
-    * 00 = 4-bit (color indices)
-    * 01 = 8-bit (color indices)
-    * 10 = 16-bit (actual colors)
-    * 11 = 24-bit (actual colors)
+## 4 bytes: Flags
+* This is where the flags of this TIM file are stored
+* The leftmost (i.e., most significant) 28 bits (i.e., 3.5 bytes) are all 0
+* The actual flags are stored in the rightmost (i.e., least significant) 4 bits (i.e., half-byte)
 
 # Summary
 * **File Header**
     * 1 byte (Tag)
-        * Always `0x10`
-    * 1 byte (Version)
-        * Seemingly always 0
+        * Always `0x10 0x00 0x00 0x00`
