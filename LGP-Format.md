@@ -74,6 +74,8 @@ There is one entry for each file in the archive (see [Number of Files](#4-bytes-
     * In this case, my [LGP Info](../../blob/master/lgp_info.py) script will work fine regardless, but my [LGP Unpacker](../../blob/master/lgp_unpack.py) may not work on your machine
 * **NOTE:** In some LGP archives, there are extra files that do not appear in the Table of Contents (e.g. `battle.lgp`)
     * My [LGP Unpacker](../../blob/master/lgp_unpack.py) now handles this properly, assuming you don't run into the case-sensitivity issue described above
+    * However, it seems like this only happens with the case-insensitive filename conflicts (e.g. `smab` and `SMAB`)
+* **NOTE:** The above two issues (case-insensitive filename conflicts and not appearing in the Table of Contents) seem to appear much more frequently than originally thought (definitely not just in `battle.lgp`)
 
 # Section 6: Terminator
 The terminator is the remaining content following the end of the last data entry. It's a string that is terminated by `EOF` (as opposed to `NULL`). For all official LGP archives, it's `FINAL FANTASY7`.
