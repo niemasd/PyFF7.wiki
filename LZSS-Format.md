@@ -66,9 +66,6 @@ When you go off the end of your output, you simply loop what you are outputting.
 ### Empty Chunks
 Sometimes, the chunk you load is 0 bytes. In this case, just use `<NULL>` (i.e., `0x0`) for any bytes you try to write.
 
-# Compression Algorithm
-TODO
-
 # Summary
 * **File Header**
     * 4 bytes (Compressed Data Size)
