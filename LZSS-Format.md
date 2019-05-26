@@ -1,4 +1,4 @@
-[Lempel–Ziv–Storer–Szymanski (LZSS)](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) is a lossless data compression algorithm used to compress many files in Final Fantasy VII. Some LZSS-compressed files in Final Fantasy VII do not have a file extension, and some have the extension `.lzs` (likely to have exactly 3 characters in the extension), but note that LZSS compression is *not* the same as [LZS compression](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Stac).
+[Lempel–Ziv–Storer–Szymanski (LZSS)](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) is a lossless data compression algorithm used to compress many files in Final Fantasy VII. It seems like most approaches to LZSS compression (at least in gaming) stem from the design by Haruhiko Okumura (see [this article](https://oku.edu.mie-u.ac.jp/~okumura/compression/history.html)). Some LZSS-compressed files in Final Fantasy VII do not have a file extension, and some have the extension `.lzs` (likely to have exactly 3 characters in the extension), but note that LZSS compression is *not* the same as [LZS compression](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Stac).
 
 # Section 1: File Header (4 bytes)
 An LZSS-compressed file's header is only **4 bytes**, and it is a 4-byte unsigned integer denoting the size of the compressed data (should be LZSS filesize - 4).
@@ -65,6 +65,9 @@ When you go off the end of your output, you simply loop what you are outputting.
 
 ### Empty Chunks
 Sometimes, the chunk you load is 0 bytes. In this case, just use `<NULL>` (i.e., `0x0`) for any bytes you try to write.
+
+# Compression Algorithm
+TODO
 
 # Summary
 * **File Header**
