@@ -44,3 +44,42 @@ A TEX file's header gives general information about the TEX file.
 
 ## 4 bytes: Number of Palettes
 * This is an unsigned integer
+
+## 4 bytes: Number of Colors per Palette
+* This is an unsigned integer
+
+## 4 bytes: Bit Depth
+* This is an unsigned integer
+
+## 4 bytes: Image Width
+* This is an unsigned integer
+
+## 4 bytes: Image Height
+* This is an unsigned integer
+
+## 4 bytes: Number of Bytes per Row
+* This is an unsigned integer
+* This is usually ignored and assumed to be width * bytes-per-pixel
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Unknown 5
+* These 4 bytes have unknown function
+
+## 4 bytes: Palette Flag
+* This is an unsigned integer
+* This indicates the presence of a palette
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Number of Bits per Index
+* This is an unsigned integer
+* This is always 0 for non-paletted images
+* All the `**ac` files have 1 for this
+
+## 4 bytes: Number of Colors per Palette (duplicate)
+* This is an unsigned integer
+* The first instance will be used anyways
+* All the `**ac` files have 8 for this
+
+## 4 bytes: Runtime Data
+* This is ignored on load
+* All the `**ac` files have 0 for this
