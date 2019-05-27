@@ -7,7 +7,22 @@ A TEX file's header gives general information about the TEX file.
 * This is an unsigned integer and must always equal 1 for Final Fantasy VII to load
 
 ## 4 bytes: Unknown 1
-* The next 4 bytes have unknown function
+* These 4 bytes have unknown function
 
 ## 4 bytes: Color Key Flag
+* This is an unsigned integer
+* According to [this](https://github.com/niemasd/Image2TEX/blob/master/FF7TEXTexture.bas#L12), this must be 1 (i.e., `00000001`) to enable transparent color
+    * All the `**ac` files have it as 1
+
+## 4 bytes: Unknown 2
+* These 4 bytes have unknown function
+
+## 4 bytes: Unknown 3
+* These 4 bytes have unknown function
+
+## 4 bytes: Minimum Number of Bits per Color
+* This is an unsigned integer
+* The D3D driver uses this to determine which texture format to convert to on load
+
+## 4 bytes: Maximum Number of Bits per Color
 * This is an unsigned integer
