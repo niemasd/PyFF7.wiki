@@ -83,3 +83,12 @@ A TEX file's header gives general information about the TEX file.
 ## 4 bytes: Runtime Data
 * This is ignored on load
 * All the `**ac` files have 0 for this
+
+## 4 bytes: Bits per Pixel
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Bytes per Pixel
+* This is an unsigned integer
+* Always use this to determine how much data to read, regardless of the bit depth
+    * For example, if this is 1, you read 1 byte per pixel
