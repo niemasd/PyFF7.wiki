@@ -166,3 +166,19 @@ This section has information about the pixel format
 ## 4 bytes: 8 - Number of Alpha Bits
 * This is an unsigned integer
 * All the `**ac` files have 0 for this
+
+## 4 bytes: Red Max
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Green Max
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Blue Max
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Alpha Max
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
