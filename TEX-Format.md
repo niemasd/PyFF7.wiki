@@ -87,7 +87,7 @@ A TEX file's header gives general information about the TEX file.
 * This is an unsigned integer
 * The first instance will be used anyways
 
-## 4 bytes: Runtime Data
+## 4 bytes: Runtime Data 1
 * This is ignored on load
 
 ## 4 bytes: Bits per Pixel
@@ -101,7 +101,7 @@ A TEX file's header gives general information about the TEX file.
 * All the `**ac` files have 1 for this
 
 # Section 2: Pixel Format
-This section has information about the pixel format
+This section has information about the pixel format.
 
 ## 4 bytes: Number of Red Bits
 * This is an unsigned integer
@@ -183,6 +183,33 @@ This section has information about the pixel format
 * This is an unsigned integer
 * All the `**ac` files have 0 for this
 
+# Section 3: File Header 2
+This is some more header information.
+
+## 4 bytes: Color Key Array Flag
+* This indicates the presence of a color key array
+
+## 4 bytes: Runtime Data 2
+* I don't know what this does
+
+## 4 bytes: Reference Alpha
+* This is an unsigned integer
+
+## 4 bytes: Runtime Data 3
+* I don't know what this does
+
+## 4 bytes: Unknown 6
+* These 4 bytes have unknown function
+
+## 4 bytes: Palette Index (Runtime Data)
+* This is an unsigned integer
+
+## 8 bytes: Runtime Data 4
+* I don't know what this does
+
+## 16 bytes: Unknown 7
+* These 16 bytes have unknown function
+
 # Summary
 * **File Header**
     * 4 bytes (Version)
@@ -209,7 +236,7 @@ This section has information about the pixel format
     * 4 bytes (Indexed-to-8bit Flag)
     * 4 bytes (Palette Size)
     * 4 bytes (Number of Colors per Palette, duplicate)
-    * 4 bytes (Runtime Data)
+    * 4 bytes (Runtime Data 1)
     * 4 bytes (Bits per Pixel)
     * 4 bytes (Bytes per Pixel)
 * **Pixel Format**
@@ -233,3 +260,12 @@ This section has information about the pixel format
     * 4 bytes (Number of Green Max)
     * 4 bytes (Number of Blue Max)
     * 4 bytes (Number of Alpha Max)
+* **File Header 2**
+    * 4 bytes (Color Key Array Flag)
+    * 4 bytes (Runtime Data 2)
+    * 4 bytes (Reference Alpha)
+    * 4 bytes (Runtime Data 3)
+    * 4 bytes (Unknown 6)
+    * 4 bytes (Palette Index)
+    * 8 bytes (Runtime Data 4)
+    * 16 bytes (Unknown 7)
