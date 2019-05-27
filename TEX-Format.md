@@ -67,28 +67,54 @@ A TEX file's header gives general information about the TEX file.
 
 ## 4 bytes: Palette Flag
 * This is an unsigned integer
-* This indicates the presence of a palette
-* All the `**ac` files have 0 for this
+* 1 indicates the presence of a palette, otherwise 0
 
 ## 4 bytes: Number of Bits per Index
 * This is an unsigned integer
-* This is always 0 for non-paletted images
-* All the `**ac` files have 1 for this
+* This is always 8 for non-paletted images
+
+## 4 bytes: Indexed-to-8bit Flag
+* This is an unsigned integer
+* This is never used in Final Fantasy VII
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Palette Size
+* This is an unsigned integer
+* [This wiki](http://wiki.ffrtt.ru/index.php/FF7/TEX_format), says it's always number of palettes * colors per palette
+    * However, when I tested it, it was always equal to number of colors per palette (not the product)
 
 ## 4 bytes: Number of Colors per Palette (duplicate)
 * This is an unsigned integer
 * The first instance will be used anyways
-* All the `**ac` files have 8 for this
 
 ## 4 bytes: Runtime Data
 * This is ignored on load
-* All the `**ac` files have 0 for this
 
 ## 4 bytes: Bits per Pixel
 * This is an unsigned integer
-* All the `**ac` files have 0 for this
+* All the `**ac` files have 8 for this
 
 ## 4 bytes: Bytes per Pixel
 * This is an unsigned integer
 * Always use this to determine how much data to read, regardless of the bit depth
     * For example, if this is 1, you read 1 byte per pixel
+* All the `**ac` files have 1 for this
+
+# Section 2: Pixel Format
+This section has information about the pixel format
+
+## 4 bytes: Number of Red Bits
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Number of Green Bits
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Number of Blue Bits
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Number of Alpha Bits
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
