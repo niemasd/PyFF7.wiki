@@ -210,6 +210,9 @@ This is some more header information.
 ## 16 bytes: Unknown 7
 * These 16 bytes have unknown function
 
+# Section 4: Palette Data
+This section holds the palette data. Each palette entry is **4 bytes**, and there are "palette size" entries. Note that palette size can be 0 (in which case this section does not exist). Each palette entry is a 32-bit BGRA format color.
+
 # Summary
 * **File Header**
     * 4 bytes (Version)
@@ -269,3 +272,15 @@ This is some more header information.
     * 4 bytes (Palette Index)
     * 8 bytes (Runtime Data 4)
     * 16 bytes (Unknown 7)
+* **Palette Data**
+    * "Palette Size" Entries
+        * *Entry 1*
+            * 1 byte (Blue)
+            * 1 byte (Green)
+            * 1 byte (Red)
+            * 1 byte (Alpha)
+        * ...
+        * * Entry "Palette Size"*
+            * ...
+* **Pixel Data**
+    * TODO
