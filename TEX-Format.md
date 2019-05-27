@@ -283,4 +283,6 @@ This section holds the palette data. Each palette entry is **4 bytes**, and ther
         * * Entry "Palette Size"*
             * ...
 * **Pixel Data**
-    * TODO
+    * *"Height" Rows*
+        * *"Width" Columns*
+            * "bytes-per-pixel" bytes (Index in Palette for Pixel Color)
