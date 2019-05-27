@@ -7,3 +7,7 @@ A TEX file's header gives general information about the TEX file.
 * This is an unsigned integer and must always equal 1 for Final Fantasy VII to load
 
 ## 4 bytes: Unknown 1
+* The next 4 bytes have unknown function
+
+## 4 bytes: Color Key Flag
+* This is an unsigned integer
