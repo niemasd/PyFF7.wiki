@@ -26,3 +26,21 @@ A TEX file's header gives general information about the TEX file.
 
 ## 4 bytes: Maximum Number of Bits per Color
 * This is an unsigned integer
+
+## 4 bytes: Minimum Number of Alpha Bits
+* This is an unsigned integer
+
+## 4 bytes: Maximum Number of Alpha Bits
+* This is an unsigned integer
+
+## 4 bytes: Minimum Number of Bits per Pixel
+* This is an unsigned integer
+
+## 4 bytes: Maximum Number of Bits per Pixel
+* This is an unsigned integer
+
+## 4 bytes: Unknown 4
+* These 4 bytes have unknown function
+
+## 4 bytes: Number of Palettes
+* This is an unsigned integer
