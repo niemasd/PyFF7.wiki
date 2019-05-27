@@ -118,3 +118,51 @@ This section has information about the pixel format
 ## 4 bytes: Number of Alpha Bits
 * This is an unsigned integer
 * All the `**ac` files have 0 for this
+
+## 4 bytes: Red Bitmask
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Green Bitmask
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Blue Bitmask
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Alpha Bitmask
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Red Shift
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Green Shift
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Blue Shift
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: Alpha Shift
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: 8 - Number of Red Bits
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: 8 - Number of Green Bits
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: 8 - Number of Blue Bits
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
+
+## 4 bytes: 8 - Number of Alpha Bits
+* This is an unsigned integer
+* All the `**ac` files have 0 for this
