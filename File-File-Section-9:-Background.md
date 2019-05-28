@@ -89,3 +89,18 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 
 #### 2 bytes: Destination Y
 * This is a 2-byte signed integer representing the *y*-coordinate of the target position
+
+#### 4 bytes: Unknown 1
+* These 4 bytes have unknown function
+
+#### 1 byte: Source X
+* This is a 1-byte unsigned integer representing the *x*-coordinate of the source position
+
+#### 1 byte: Unknown 2
+* This byte has unknown function
+
+#### 1 byte: Source Y
+* This is a 2-byte signed integer representing the *y*-coordinate of the source position
+
+#### 1 byte: Unknown 3
+* This byte has unknown function
