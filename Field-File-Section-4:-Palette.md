@@ -29,4 +29,4 @@ The Palette contains color data. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/
     * The next 5 bits are an unsigned integer for Blue
     * The next 5 bits are an unsigned integer for Green
     * The next 5 bits are an unsigned integer for Red
-* In other words: `MBBBBBGG GGGRRRRR` (`M` = Mask, `B` = Blue, `G` = Green, `R` = Red)
+    * In other words: `ABBBBBGG GGGRRRRR` (`A` = Mask, `B` = Blue, `G` = Green, `R` = Red)
