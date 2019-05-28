@@ -100,7 +100,76 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 * This byte has unknown function
 
 #### 1 byte: Source Y
-* This is a 2-byte signed integer representing the *y*-coordinate of the source position
+* This is a 1-byte unsigned integer representing the *y*-coordinate of the source position
 
 #### 1 byte: Unknown 3
 * This byte has unknown function
+
+#### 1 byte: Source X2
+* This is a 1-byte unsigned integer representing the 2nd *x*-coordinate of the source position
+
+#### 1 byte: Unknown 4
+* This byte has unknown function
+
+#### 1 byte: Source Y2
+* This is a 1-byte unsigned integer representing the 2nd *y*-coordinate of the source position
+
+#### 1 byte: Unknown 5
+* This byte has unknown function
+
+#### 2 bytes: Width
+* This is a 2-byte unsigned integer representing the width
+* This is normally unused
+
+#### 2 bytes: Height
+* This is a 2-byte unsigned integer representing the height
+* This is normally unused
+
+#### 1 byte: Palette ID
+* This is a 1-byte unsigned integer representing the palette ID
+
+#### 1 byte: Unknown 6
+* This byte has unknown function
+
+#### 2 bytes: ID
+* This is a 2-byte unsigned integer representing the ID
+* It seems to often be 4,095
+
+#### 1 byte: Param
+* This is a 1-byte unsigned integer representing "param"
+
+#### 1 byte: State
+* This is a 1-byte unsigned integer representing "state"
+
+#### 1 byte: Blending
+* This is a 1-byte unsigned integer representing "blending"
+
+#### 1 byte: Unknown 7
+* This byte has unknown function
+
+#### 1 byte: Type Trans
+* This is a 1-byte unsigned integer
+
+#### 1 byte: Unknown 8
+* This byte has unknown function
+
+#### 1 byte: Texture ID
+* This is a 1-byte unsigned integer representing the texture ID
+
+#### 1 byte: Unknown 9
+* This byte has unknown function
+
+#### 1 byte: Texture ID 2
+* This is a 1-byte unsigned integer representing the texture ID 2
+
+#### 1 byte: Unknown 10
+* This byte has unknown function
+
+#### 1 byte: Depth
+* This is a 1-byte unsigned integer representing the depth
+
+#### 1 byte: Unknown 11
+* This byte has unknown function
+
+#### 4 bytes: ID Big
+* This is a 4-byte unsigned integer representing the ID Big
