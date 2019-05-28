@@ -148,4 +148,59 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 * This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
 
 ## Layer 3
-TODO
+### 1 byte: Layer 2 Flag
+* This is an unsigned integer
+* 1 denotes the presence of Layer 2, otherwise 0
+    * If 0, there is nothing else in Layer 2 after this
+
+### 2 bytes: Width
+* The next 2 bytes are an unsigned integer representing the width
+
+### 2 bytes: Height
+* The next 2 bytes are an unsigned integer representing the height
+
+### 2 bytes: Number of Tiles
+* The next 2 bytes are an unsigned integer representing the total number of tiles
+
+### 10 bytes: Unknown
+* The next 16 bytes have unknown function and are unused
+
+### 2 bytes: Blank
+* This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
+
+### Tiles
+* Each background tile has the same components as in Layer 1
+
+### 2 bytes: Blank
+* This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
+
+## Layer 4
+### 1 byte: Layer 2 Flag
+* This is an unsigned integer
+* 1 denotes the presence of Layer 2, otherwise 0
+    * If 0, there is nothing else in Layer 2 after this
+
+### 2 bytes: Width
+* The next 2 bytes are an unsigned integer representing the width
+
+### 2 bytes: Height
+* The next 2 bytes are an unsigned integer representing the height
+
+### 2 bytes: Number of Tiles
+* The next 2 bytes are an unsigned integer representing the total number of tiles
+
+### 10 bytes: Unknown
+* The next 16 bytes have unknown function and are unused
+
+### 2 bytes: Blank
+* This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
+
+### Tiles
+* Each background tile has the same components as in Layer 1
+
+### 2 bytes: Blank
+* This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
+
+# Subsection 3: Textures
+## 7 bytes: "TEXTURE"
+* The first 7 bytes of this subsection are the string `TEXTURE`
