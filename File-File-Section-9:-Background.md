@@ -204,3 +204,19 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 # Subsection 3: Textures
 ## 7 bytes: "TEXTURE"
 * The first 7 bytes of this subsection are the string `TEXTURE`
+
+## Textures
+* The remaining bytes in this subsection are the actual textures
+* For each of the possible 42 textures:
+    * 2 bytes: "Exists" flag
+    * If the "Exists" flag is 1 (i.e., True):
+        * 2 bytes: Size
+        * 2 bytes: Depth
+        * Depth * 65,536 Bytes: Data
+
+# End of File
+## 3 bytes: "END"
+* The first 3 bytes are the string `END`
+
+## 14 bytes: "FINAL FANTASY7"
+* The next (and last) 14 bytes are the string `FINAL FANTASY7`
