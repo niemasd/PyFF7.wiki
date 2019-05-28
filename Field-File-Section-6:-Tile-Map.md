@@ -1,4 +1,4 @@
-The Tile Map stores information about the tiles in Field Files. It seems to be unused in Final Fantasy VII. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module/DAT/Tile_Map) is a useful reference for the Tile Map section.
+The Tile Map stores information about the tiles in Field Files. It seems to be unused in Final Fantasy VII PC. [This wiki](http://wiki.ffrtt.ru/index.php/FF7/Field_Module/DAT/Tile_Map) is a useful reference for the Tile Map section.
 
 # 4 bytes: Section Length
 * This is a 4-byte unsigned integer denoting the total length (in bytes) of this section
