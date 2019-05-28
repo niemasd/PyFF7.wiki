@@ -37,9 +37,20 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 ## 7 bytes: "PALETTE"
 * The first 7 bytes of this subsection are the string `PALETTE`
 
-## 24 bytes: Palette Data
-* I don't know how to interpret this
-* It seems to be all either `0x00` or `0x01`
+## 4 bytes: Palette Size
+* The next 4 bytes are an unsigned integer representing the palette size
+
+## 2 bytes: PalX
+* The next 2 bytes are an unsigned integer representing PalX
+
+## 2 bytes: PalY
+* The next 2 bytes are an unsigned integer representing PalY
+
+## 2 bytes: Width
+* The next 2 bytes are an unsigned integer representing the palette width
+
+## 2 bytes: height
+* The next 2 bytes are an unsigned integer representing the palette height
 
 # Subsection 2: Background Tiles
 ## 4 bytes: "BACK"
