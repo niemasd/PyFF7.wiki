@@ -65,15 +65,15 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 ## 4 bytes: "BACK"
 * The first 4 bytes of this subsection are the string `BACK`
 
-## 2 bytes: Width
-* The next 2 bytes are an unsigned integer representing the background width
+## Layer 1
+### 2 bytes: Width
+* The next 2 bytes are an unsigned integer representing the width
 
-## 2 bytes: Height
-* The next 2 bytes are an unsigned integer representing the background height
+### 2 bytes: Height
+* The next 2 bytes are an unsigned integer representing the height
 
-## Background Tiles Layer 1
-### 2 bytes: Number of Background Tiles in Layer 1
-* The next 2 bytes are an unsigned integer representing the total number of background tiles
+### 2 bytes: Number of Tiles
+* The next 2 bytes are an unsigned integer representing the total number of tiles
 
 ### 4 bytes: Depth
 * The next 4 bytes are an unsigned integer denoting the depth
@@ -83,105 +83,69 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 
 ### Tiles
 * Each background tile has the following components:
+    * 2 bytes: Blank (seems to just be `<NULL><NULL>`)
+    * 2 bytes: Destination X (signed int)
+    * 2 bytes: Destination Y (signed int)
+    * 4 bytes: Unknown 1
+    * 1 byte: Source X (unsigned integer)
+    * 1 byte: Unknown 2
+    * 1 byte: Source Y (unsigned integer)
+    * 1 byte: Unknown 3
+    * 1 byte: Source X2 (unsigned integer)
+    * 1 byte: Unknown 4
+    * 1 byte: Source Y2 (unsigned integer)
+    * 1 byte: Unknown 5
+    * 2 bytes: Width (unsigned integer) (normally unused)
+    * 2 bytes: Height (unsigned integer) (normally unused)
+    * 1 byte: Palette ID (unsigned integer)
+    * 1 byte: Unknown 6
+    * 2 bytes: ID (unsigned integer)
+    * 1 byte: Param (unsigned integer)
+    * 1 byte: State (unsigned integer)
+    * 1 byte: Blending (unsigned integer)
+    * 1 byte: Unknown 7
+    * 1 byte: Type Trans (unsigned integer)
+    * 1 byte: Unknown 8
+    * 1 byte: Texture ID (unsigned integer)
+    * 1 byte: Unknown 9
+    * 1 byte: Texture ID 2 (unsigned integer)
+    * 1 byte: Unknown 10
+    * 1 byte: Depth (unsigned integer) (normally unused)
+    * 1 byte: Unknown 11
+    * 4 bytes: ID Big (unsigned integer)
+    * 4 bytes: Source X Big (unsigned integer)
+    * 4 bytes: Source Y Big (unsigned integer)
+    * 2 bytes: Blank (seems to just be `<NULL><NULL>`)
 
-#### 2 bytes: Blank
+### 2 bytes: Blank
 * This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
 
-#### 2 bytes: Destination X
-* This is a 2-byte signed integer representing the *x*-coordinate of the target position
+## Layer 2
+### 1 byte: Layer 2 Flag
+* This is an unsigned integer
+* 1 denotes the presence of Layer 2, otherwise 0
+    * If 0, there is nothing else in Layer 2 after this
 
-#### 2 bytes: Destination Y
-* This is a 2-byte signed integer representing the *y*-coordinate of the target position
+### 2 bytes: Width
+* The next 2 bytes are an unsigned integer representing the width
 
-#### 4 bytes: Unknown 1
-* These 4 bytes have unknown function
+### 2 bytes: Height
+* The next 2 bytes are an unsigned integer representing the height
 
-#### 1 byte: Source X
-* This is a 1-byte unsigned integer representing the *x*-coordinate of the source position
+### 2 bytes: Number of Tiles
+* The next 2 bytes are an unsigned integer representing the total number of tiles
 
-#### 1 byte: Unknown 2
-* This byte has unknown function
+### 16 bytes: Unknown
+* The next 16 bytes have unknown function and are unused
 
-#### 1 byte: Source Y
-* This is a 1-byte unsigned integer representing the *y*-coordinate of the source position
-
-#### 1 byte: Unknown 3
-* This byte has unknown function
-
-#### 1 byte: Source X2
-* This is a 1-byte unsigned integer representing the 2nd *x*-coordinate of the source position
-
-#### 1 byte: Unknown 4
-* This byte has unknown function
-
-#### 1 byte: Source Y2
-* This is a 1-byte unsigned integer representing the 2nd *y*-coordinate of the source position
-
-#### 1 byte: Unknown 5
-* This byte has unknown function
-
-#### 2 bytes: Width
-* This is a 2-byte unsigned integer representing the width
-* This is normally unused
-
-#### 2 bytes: Height
-* This is a 2-byte unsigned integer representing the height
-* This is normally unused
-
-#### 1 byte: Palette ID
-* This is a 1-byte unsigned integer representing the palette ID
-
-#### 1 byte: Unknown 6
-* This byte has unknown function
-
-#### 2 bytes: ID
-* This is a 2-byte unsigned integer representing the ID
-
-#### 1 byte: Param
-* This is a 1-byte unsigned integer representing "param"
-
-#### 1 byte: State
-* This is a 1-byte unsigned integer representing "state"
-
-#### 1 byte: Blending
-* This is a 1-byte unsigned integer representing "blending"
-
-#### 1 byte: Unknown 7
-* This byte has unknown function
-
-#### 1 byte: Type Trans
-* This is a 1-byte unsigned integer
-
-#### 1 byte: Unknown 8
-* This byte has unknown function
-
-#### 1 byte: Texture ID
-* This is a 1-byte unsigned integer representing the texture ID
-
-#### 1 byte: Unknown 9
-* This byte has unknown function
-
-#### 1 byte: Texture ID 2
-* This is a 1-byte unsigned integer representing the texture ID 2
-
-#### 1 byte: Unknown 10
-* This byte has unknown function
-
-#### 1 byte: Depth
-* This is a 1-byte unsigned integer representing the depth
-* This is normally unused
-
-#### 1 byte: Unknown 11
-* This byte has unknown function
-
-#### 4 bytes: ID Big
-* This is a 4-byte unsigned integer representing the ID Big
-
-#### 4 bytes: Source X Big
-* This is a 4-byte unsigned integer
-
-#### 4 bytes: Source Y Big
-* This is a 4-byte unsigned integer
-
-#### 2 bytes: Blank
+### 2 bytes: Blank
 * This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
+
+### Tiles
+* Each background tile has the same components as in Layer 1
+
+### 2 bytes: Blank
+* This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
+
+## Layer 3
+TODO
