@@ -78,13 +78,14 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 ### 4 bytes: Depth
 * The next 4 bytes are an unsigned integer denoting the depth
 
-Each background tile has the following components:
-
 ### 2 bytes: Blank
 * This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
 
-### 2 bytes: Destination X
+### Tiles
+* Each background tile has the following components:
+
+#### 2 bytes: Destination X
 * This is a 2-byte signed integer representing the *x*-coordinate of the target position
 
-### 2 bytes: Destination Y
+#### 2 bytes: Destination Y
 * This is a 2-byte signed integer representing the *y*-coordinate of the target position
