@@ -73,70 +73,18 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 
 ## Background Tiles Layer 1
 ### 2 bytes: Number of Background Tiles in Layer 1
-The next 2 bytes are an unsigned integer representing the total number of background tiles. Each background tile has the following components:
+* The next 2 bytes are an unsigned integer representing the total number of background tiles
 
-### 2 bytes: ZZ1
-* This is a 2-byte signed integer with unknown function
+### 4 bytes: Depth
+* The next 4 bytes are an unsigned integer denoting the depth
 
-### 2 bytes: X
+Each background tile has the following components:
+
+### 2 bytes: Blank
+* This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
+
+### 2 bytes: Destination X
 * This is a 2-byte signed integer representing the *x*-coordinate of the target position
-* It seems to usually be 0
 
-### 2 bytes: Y
+### 2 bytes: Destination Y
 * This is a 2-byte signed integer representing the *y*-coordinate of the target position
-* It seems to usually be 0
-
-### 4 bytes: ZZ2
-* This is two 2-byte signed integers with unknown function
-
-### 2 bytes: Source X
-* This is a 2-byte signed integer representing the *x*-coordinate of the source position
-
-### 2 bytes: Source Y
-* This is a 2-byte signed integer representing the *y*-coordinate of the source position
-
-### 8 bytes: ZZ3
-* This is four 2-byte signed integers with unknown function
-
-### 2 bytes: Palette
-* This is a 2-byte signed integer representing which palette page to use
-
-### 2 bytes: Flags
-* This is a 2-byte unsigned integer indicating special effects in some way
-* This is not really understood
-     * It seems to always be equal to Palette
-
-### 6 bytes: ZZ4
-* This is three 2-byte unsigned integers with unknown function
-* The middle number seems to always be 4,095
-
-### 2 bytes: Page
-* This is a 2-byte signed integer representing which image source page to use
-* It seems to always be 0
-
-### 2 bytes: SFX
-* This is a 2-byte signed integer potentially representing more special effects?
-* This is not really understood
-    * It seems to always be 0
-
-### 4 bytes: NA
-* This is a 4-byte signed integer with unknown function
-* It seems to always be 0
-
-### 2 bytes: ZZ5
-* This is a 2-byte signed integer with unknown function
-* It seems to always be 1
-
-### 4 bytes: Offset X
-* This is a 4-byte signed integer with unknown function
-* It seems to always be 0
-
-### 4 bytes: Offset Y
-* This is a 4-byte signed integer with unknown function
-
-### 2 bytes: ZZ6
-* This is a 2-byte signed integer with unknown function
-
-## Background Tiles Layer 2
-### 2 bytes: Number of Background Tiles in Layer 2
-The next 2 bytes are an unsigned integer representing the total number of background tiles 2. Each background tile 2 has the same components as a background tile.
