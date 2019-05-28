@@ -84,6 +84,9 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 ### Tiles
 * Each background tile has the following components:
 
+#### 2 bytes: Blank
+* This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
+
 #### 2 bytes: Destination X
 * This is a 2-byte signed integer representing the *x*-coordinate of the target position
 
@@ -173,3 +176,12 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 
 #### 4 bytes: ID Big
 * This is a 4-byte unsigned integer representing the ID Big
+
+#### 4 bytes: Source X Big
+* This is a 4-byte unsigned integer
+
+#### 4 bytes: Source Y Big
+* This is a 4-byte unsigned integer
+
+#### 2 bytes: Blank
+* This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
