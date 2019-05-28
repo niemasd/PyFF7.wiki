@@ -133,7 +133,6 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 
 #### 2 bytes: ID
 * This is a 2-byte unsigned integer representing the ID
-* It seems to often be 4,095
 
 #### 1 byte: Param
 * This is a 1-byte unsigned integer representing "param"
@@ -167,6 +166,7 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 
 #### 1 byte: Depth
 * This is a 1-byte unsigned integer representing the depth
+* This is normally unused
 
 #### 1 byte: Unknown 11
 * This byte has unknown function
