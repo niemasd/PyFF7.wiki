@@ -49,8 +49,17 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
 ## 2 bytes: Width
 * The next 2 bytes are an unsigned integer representing the palette width
 
-## 2 bytes: height
+## 2 bytes: Height
 * The next 2 bytes are an unsigned integer representing the palette height
+
+## 12 bytes: Colors
+* Next are **6 colors**, each composed of **2 bytes**
+* From leftmost bit to rightmost bit:
+    * The first bit denotes alpha (1: alpha = 255; 0: alpha = 0)
+    * The next 5 bits are an unsigned integer for Blue
+    * The next 5 bits are an unsigned integer for Green
+    * The next 5 bits are an unsigned integer for Red
+    * In other words: `ABBBBBGG GGGRRRRR` (`A` = Mask, `B` = Blue, `G` = Green, `R` = Red)
 
 # Subsection 2: Background Tiles
 ## 4 bytes: "BACK"
