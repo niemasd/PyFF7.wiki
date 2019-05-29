@@ -96,7 +96,9 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
     * 1 byte: Source Y2 (unsigned integer)
     * 1 byte: Unknown 5
     * 2 bytes: Width (unsigned integer) (normally unused)
+        * Can probably always just assume 16 (even if the value in the tile doesn't match)
     * 2 bytes: Height (unsigned integer) (normally unused)
+        * Can probably always just assume 16 (even if the value in the tile doesn't match)
     * 1 byte: Palette ID (unsigned integer)
     * 1 byte: Unknown 6
     * 2 bytes: ID (unsigned integer)
