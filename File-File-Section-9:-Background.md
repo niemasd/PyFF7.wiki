@@ -116,7 +116,7 @@ The image source data is split up into 256x256 pixel pages; that's why, as well 
     * 4 bytes: Source X Big (unsigned integer)
     * 4 bytes: Source Y Big (unsigned integer)
     * 2 bytes: Blank (seems to just be `<NULL><NULL>`)
-* Note that, for Source X and Source Y, (0,0) is the center of the image, not the top-left corner
+* Note that, for Destination X and Destination Y, (0,0) is the center of the image, not the top-left corner
 
 ### 2 bytes: Blank
 * This seems to just be `<NULL><NULL>` (i.e., `0x0 0x0`)
