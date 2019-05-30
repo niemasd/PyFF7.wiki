@@ -2,6 +2,7 @@ This is a brief guide for how to install the PC version of Final Fantasy VII wit
 
 # Step 1: Installing Final Fantasy VII
 ## Original Disc Version (1998)
+If you have issues performing the install on Windows 10, try [Tom's Installer Remake](http://forums.qhimm.com/index.php?topic=16328.msg231687#msg231687)
 1. Mount the Install Disc (disc 1)
     * I had issues mounting it in Windows 10, so I used [WinCDEmu](https://wincdemu.sysprogs.org/)
 2. Start the installation process
@@ -18,3 +19,18 @@ This is a brief guide for how to install the PC version of Final Fantasy VII wit
         * Once you have chosen a directory, click "Next"
     * On the screen labeled "Select Program Folder" (picture of Yuffie), choose whatever you want (e.g. keeping the default "Final Fantasy VII" is fine) and click "Next"
     * The game will proceed to install
+
+## Square Enix Store Version (2012)
+* On the screen labeled "Installation Type," select "Custom Installation" and click "Next"
+* On the screen labeled "Select Destination Location," select an installation directory that is **NOT** in "Program Files," "Program Files (x86)," or "Users"
+    * For example, "C:\Games\Final Fantasy VII" would be fine
+    * Once you have chosen a directory, click "Next"
+
+## Steam Version (2013)
+* Install the game in a directory that is **NOT** in "Program Files," "Program Files (x86)," or "Users"
+    * For example, "C:\Games\Final Fantasy VII" would be fine
+* If you've already installed in a directory you shouldn't have, move it to a valid folder using the [Steam migration guide](https://support.steampowered.com/kb_article.php?ref=7418-YUBN-8129)
+
+# Step 2: Downloading the Mod Setup Files
+* [Blank FF7DISC1.iso](https://drive.google.com/open?id=1d1FPUd_Mgyag0X4ZhK1dxAfdgnVMP5kF)
+* [FF7 Game Converter (7th Heaven Version)](
