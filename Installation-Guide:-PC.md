@@ -1,0 +1,1 @@
+This is a brief guide for how to install the PC version of Final Fantasy VII with mods.
