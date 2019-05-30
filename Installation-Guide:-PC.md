@@ -34,3 +34,8 @@ If you have issues performing the install on Windows 10, try [Tom's Installer Re
 # Step 2: Downloading the Mod Setup Files
 * [Blank FF7DISC1.iso](https://drive.google.com/open?id=1d1FPUd_Mgyag0X4ZhK1dxAfdgnVMP5kF)
 * [FF7 Game Converter (7th Heaven Version)](https://mega.nz/#!SswQRTaA!1SdFVgAbzOXkfNF0eTN7d43I5K7wmv_attG0_YANG_8)
+* [7th Heaven](https://github.com/TurBoss/7h/releases/download/1.56_RC/7H_1.56_RC6.zip)
+
+# Step 3: Mount the Blank Disc 1 ISO
+* Mount the blank `FF7DISC1.iso` file
+    * Windows 10 should be able to mount this one fine, but again, [WinCDEmu](https://wincdemu.sysprogs.org/) might be a good option if you have difficulties
