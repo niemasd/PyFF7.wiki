@@ -7,7 +7,7 @@ The Field Files in Final Fantasy VII are found in the `FLEVEL.LGP` file, and the
 * **Section 5:** [Walkmesh](Field-File-Section-5%3A-Walkmesh)
 * **Section 6:** [Tile Map](Field-File-Section-6%3A-Tile-Map) (unused)
 * **Section 7:** [Encounter](Field-File-Section-7%3A-Encounter)
-* **Section 8:** [Triggers](File-File-Section-8%3A-Triggers)
+* **Section 8:** [Triggers](Field-File-Section-8%3A-Triggers)
 * **Section 9:** [Background](Field-File-Section-9%3A-Background)
 
 # File Header
