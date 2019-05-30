@@ -82,3 +82,29 @@ If you have issues performing the install on Windows 10, try [Tom's Installer Re
         * In your Final Fantasy VII installation folder, right-click `ff7.exe`, go to the "Compatibility" tab, check "Run in 640 x 480 screen resolution," click "Apply," and click "OK
             * Do this with any other `ff7_*.exe` files you may be using for other mods
             * Don't worry about the resolution: the OpenGL plugin will override this
+
+# Step 6: Configure the OpenGL Driver
+* In 7th Heaven, click on the "Workshop" dropdown and then on "Aali Driver Settings"
+* In the **Resolution** tab:
+    * For "Window Mode," select either "Fullscreen" or "Windowed" from the dropdown
+        * For fullscreen, keep "Window Size X" and "Window Size Y" as 0
+        * For windowed, set "Window Size X" and "Window Size Y" to the desired window width and height
+    * For "Aspect Ratio," choose either "Preserve to Fit" or "Stretch to Fill"
+        * Stretching the screen doesn't look very good, so I recommend "Preserve to Fit"
+* In the **Graphics** tab:
+    * Checking "Dialog Boxes" makes the dialog boxes semi-transparent, allowing you to see the environment behind them
+        * I recommend keeping this checked
+    * Both "Linear Filtering" and "Post-Processing" make the game look nicer, so I recommend checking both of these
+        * If there's a very bright bloom effect in-game, then try unchecking "Post-Processing"
+    * If you enabled "Post-Processing", select a shader from the dropdown next to "Shader Options"
+        * It seems as though "SmartBloomAdvanced" is the recommended shader
+* In the **Rendering** tab:
+    * If possible, you will likely want to check "Vertical Sync" and "New Timer"
+* In the **Audio** tab:
+    * For "Music Plugin," keep "VGMStream" selected (it must be selected for music to work)
+
+# Step 7: Installing Mods
+* Place all of your mods (IRO files) into your mods directory (e.g. "C:\Games\Final Fantasy VII\mods\7H")
+* In 7th Heaven, in the "Library" tab, click "Refresh"
+    * If your mods don't appear, the folder is probably incorrect. Check "Workshop" -> "General Settings" -> "Library Path"
+* To install custom movies, simply drag them into the movies folder you selected earlier (e.g. "C:\Games\Final Fantasy VII\data\movies")
