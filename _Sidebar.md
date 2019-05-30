@@ -8,8 +8,8 @@
         * *[Walkmesh](Field-File-Section-5%3A-Walkmesh)*
         * *[Tile Map](Field-File-Section-6%3A-Tile-Map)*
         * *[Encounter](Field-File-Section-7%3A-Encounter)*
-        * *[Triggers](File-File-Section-8%3A-Triggers)*
-        * *[Background](File-File-Section-9%3A-Background)*
+        * *[Triggers](Field-File-Section-8%3A-Triggers)*
+        * *[Background](Field-File-Section-9%3A-Background)*
     * [LGP Format](LGP-Format)
     * [LZSS Format](LZSS-Format)
     * [NPK Format](NPK-Format)
