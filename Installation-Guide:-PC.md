@@ -2,9 +2,9 @@ This is a brief guide for how to install the PC version of Final Fantasy VII wit
 
 # Step 1: Installing Final Fantasy VII
 ## Original Disc Version (1998)
-If you have issues performing the install on Windows 10, try [Tom's Installer Remake](http://forums.qhimm.com/index.php?topic=16328.msg231687#msg231687)
-1. Mount the Install Disc (disc 1)
-    * I had issues mounting it in Windows 10, so I used [WinCDEmu](https://wincdemu.sysprogs.org/)
+If you have issues performing the install on Windows 10, try [Tom's Installer Remake](http://forums.qhimm.com/index.php?topic=16328.msg231687#msg231687).
+1. Insert or Mount the Install Disc (disc 1)
+    * If you have issues mounting it in Windows 10, perhaps try [WinCDEmu](https://wincdemu.sysprogs.org/)
 2. Start the installation process
     * If it doesn't autorun, manually run `setup.exe` on the root of the disc
     * Click the button labeled "INSTALL"
@@ -33,4 +33,4 @@ If you have issues performing the install on Windows 10, try [Tom's Installer Re
 
 # Step 2: Downloading the Mod Setup Files
 * [Blank FF7DISC1.iso](https://drive.google.com/open?id=1d1FPUd_Mgyag0X4ZhK1dxAfdgnVMP5kF)
-* [FF7 Game Converter (7th Heaven Version)](
+* [FF7 Game Converter (7th Heaven Version)](https://mega.nz/#!SswQRTaA!1SdFVgAbzOXkfNF0eTN7d43I5K7wmv_attG0_YANG_8)
