@@ -67,11 +67,18 @@ If you have issues performing the install on Windows 10, try [Tom's Installer Re
     * You only have to verify that these settings are correct
         * **FF7 Exe:** "...\ff7.exe"
             * For some mods, you may need to change this:
-                * *The Reunion - Menu Overhaul:* "...\ff7_mo.exe"
-                * *The Reunion - Beacause:* "...\ff7_bc.exe"
-                * *The Reunion - Beacause + Menu Overhaul:* "...\ff7_bc.exe"
-        * **Movies Path:** "..\data\movies"
-        * **Textures Path:** "..\mods\Textures"
-        * **Library Path:** "...\mods\7H"
+                * *The Reunion - Menu Overhaul:* `...\ff7_mo.exe`
+                * *The Reunion - Beacause:* `...\ff7_bc.exe`
+                * *The Reunion - Beacause + Menu Overhaul:* `...\ff7_bc.exe`
+        * **Movies Path:** `...\data\movies`
+        * **Textures Path:** `...\mods\Textures`
+        * **Library Path:** `...\mods\7H`
+        * Add `music` and `direct` to **Extra Folders**
         * Make sure "Automatically import mods in library folder" is **checked**
-        * In **Subscription**, add the following URL: 
+        * In **Subscription**, add the following URL: `iros://Url/http$pastebin.com/raw.php?i=dDBkYkDu`
+    * Note that version 1.56 is prompting me for updates for 1.57, but then it fails, so perhaps disable automatic updates
+    * In versions 1.55 and 1.56, you may need to do the following things for compatibility:
+        * In your 7th Heaven folder, right-click `7thHeaven.exe`, go to the "Compatibility" tab, check "Run this program as administrator," click "Apply," and click "OK"
+        * In your Final Fantasy VII installation folder, right-click `ff7.exe`, go to the "Compatibility" tab, check "Run in 640 x 480 screen resolution," click "Apply," and click "OK
+            * Do this with any other `ff7_*.exe` files you may be using for other mods
+            * Don't worry about the resolution: the OpenGL plugin will override this
