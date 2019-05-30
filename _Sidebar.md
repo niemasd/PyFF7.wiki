@@ -1,4 +1,5 @@
 * **[Home](.)**
+* **[Installation Guide](Installation-Guide)**
 * **[File Formats](File-Formats)**
     * [Field File Format](Field-File-Format)
         * *[Field Script](Field-File-Section-1%3A-Field-Script)*
