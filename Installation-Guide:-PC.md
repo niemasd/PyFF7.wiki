@@ -39,3 +39,39 @@ If you have issues performing the install on Windows 10, try [Tom's Installer Re
 # Step 3: Mount the Blank Disc 1 ISO
 * Mount the blank `FF7DISC1.iso` file
     * Windows 10 should be able to mount this one fine, but again, [WinCDEmu](https://wincdemu.sysprogs.org/) might be a good option if you have difficulties
+
+# Step 4: Convert Final Fantasy VII
+* Run FF7 Game Converter (7th Heaven Version) with administrator privileges
+* First, you will be asked about the installation path
+    * If it finds the correct installation path, simply hit "Enter"
+    * If it doesn't find the correct installation path, type in the full path (with parentheses) and hit "Enter"
+* Next, you will be asked about the movies path
+    * If it finds the correct movies path (or chooses one that you like), simply hit "Enter"
+    * If it doesn't find the correct movies path, type in the full path (with parentheses) and hit "Enter"
+* Next, a configuration window will pop up. Check that the settings are to your liking
+    * The default settings are usually fine
+    * Just make sure the Sound Device is set to your primary audio device
+        * It should choose that by default
+        * If you have another device set as your Sound Device, you will not have sound
+    *When you're finished, click "OK"
+* Next, you will be asked about the Laptop Keyboard Patch
+    * If you're using a laptop or are worried the game's controls won't normally work on your PC, press "Y"
+    * Otherwise, if you don't want it, press "N"
+* Press any key to close out of the completed conversion
+
+# Step 5: Install 7th Heaven
+* Extract the 7th Heaven zip file to any location you wish (e.g. "C:\Games\7th Heaven")
+    * You will need to run 7th Heaven every time you want to play Final Fantasy VII with mods, so it may be a good idea to make a shortcut to `7thHeaven.exe` somewhere convenient
+* Run 7th Heaven. When you first run it, it will ask you if you want to set it up with Default Settings
+    * This should do most of the work
+    * You only have to verify that these settings are correct
+        * **FF7 Exe:** "...\ff7.exe"
+            * For some mods, you may need to change this:
+                * *The Reunion - Menu Overhaul:* "...\ff7_mo.exe"
+                * *The Reunion - Beacause:* "...\ff7_bc.exe"
+                * *The Reunion - Beacause + Menu Overhaul:* "...\ff7_bc.exe"
+        * **Movies Path:** "..\data\movies"
+        * **Textures Path:** "..\mods\Textures"
+        * **Library Path:** "...\mods\7H"
+        * Make sure "Automatically import mods in library folder" is **checked**
+        * In **Subscription**, add the following URL: 
