@@ -1,5 +1,6 @@
 * **[Home](.)**
-* **[Installation Guide](Installation-Guide)**
+* **Installation Guides**
+    * [PC Version](Installation-Guide%3A-PC)
 * **[File Formats](File-Formats)**
     * [Field File Format](Field-File-Format)
         * *[Field Script](Field-File-Section-1%3A-Field-Script)*
