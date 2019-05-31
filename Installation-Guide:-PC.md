@@ -46,8 +46,7 @@ If you have issues performing the install on Windows 10, try [Tom's Installer Re
     * If it finds the correct installation path, simply hit "Enter"
     * If it doesn't find the correct installation path, type in the full path (with parentheses) and hit "Enter"
 * Next, you will be asked about the movies path
-    * If it finds the correct movies path (or chooses one that you like), simply hit "Enter"
-    * If it doesn't find the correct movies path, type in the full path (with parentheses) and hit "Enter"
+    * Type in the full path (with parentheses) and hit "Enter"
 * Next, a configuration window will pop up. Check that the settings are to your liking
     * The default settings are usually fine
     * Just make sure the Sound Device is set to your primary audio device
