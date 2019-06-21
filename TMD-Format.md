@@ -35,4 +35,8 @@ A TMD file's object list stores information about the objects contained within t
 ## 4 bytes: Primitive List Length
 * This is an unsigned integer indicating the number of primitives in the primitive list for this object
 
+## 4 bytes: Scale
+* This is a signed(?) integer indicating the scale of this object
+* It seems to always be 0 in Final Fantasy VII
+
 # TODO
