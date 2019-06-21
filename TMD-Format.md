@@ -7,7 +7,7 @@ A TMD file's header gives general information about the TMD file. It is **12 byt
 * This is an unsigned integer and seems to always equal 65 in Final Fantasy VII
 
 ## 4 bytes: Flags
-* This is an unsigned integer indicating if addresses are explicit or relative
+* This is an unsigned integer indicating if addresses are explicit (1) or relative (0)
 * This seems to always equal 0 in Final Fantasy VII
 
 ## 4 bytes: Number of Objects
