@@ -1,7 +1,7 @@
 [This wiki](http://wiki.xentax.com/index.php/Playstation_TMD) and [this code](https://github.com/rickomax/psxprev/blob/master/Classes/TMDParser.cs) might be a useful reference.
 
 # Section 1: File Header
-A TMD file's header gives general information about the TMD file.
+A TMD file's header gives general information about the TMD file. It is **12 bytes** in size.
 
 ## 4 bytes: Version
 * This is an unsigned integer and seems to always equal 65 in Final Fantasy VII
@@ -15,7 +15,7 @@ A TMD file's header gives general information about the TMD file.
 * It seems to always be at most 5,000
 
 # Section 2: Object List
-A TMD file's object list stores information about the objects contained within the TMD. Each object has the following structure:
+A TMD file's object list stores information about the objects contained within the TMD. Each object has the following structure and is **24 bytes** in size:
 
 ## 4 bytes: Vertex List Start Offset
 * This is an unsigned integer indicating the start offset of the vertex list for this object
