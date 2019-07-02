@@ -54,7 +54,7 @@ Each primitive has the following structure and is **??? bytes** in size:
 ## 1 byte: Size of Packet Data Section (*ilen*)
 * This is an unsigned integer denoting the size of the packet data section
 
-## 1 byte: Flag
+## 1 byte: Flags
 * This is an unsigned integer whose bits represent various flags in the following format: `00000GFL`
     * The 5 left-most (i.e., most significant) bits are all 0
     * The next bit is the GRD flag
@@ -62,12 +62,21 @@ Each primitive has the following structure and is **??? bytes** in size:
         * 1 = Gradation polygon
         * 0 = Single-color polygon
     * The next bit is the FCE flag
-        * This is only valid when the CODE value refers to a polygon
+        * This is only valid when the Code value refers to a polygon (see Primitive Mode section)
         * 1 = Double-faced polygon
         * 0 = Single-faced polygon
     * The right-most (i.e., least significant) bit is the LGT flag
         * 1 = Light source calculation not carried out
         * 0 = Light source calculation carried out
+
+## 1 byte: Mode
+* This is an unsigned integer whose bits are in the following format: `CCCOOOOO`
+    * The 3 left-most (i.e., most significant) bits represent this primitive's Code
+        * `001` = 1 = Polygon (triangle, quadrilateral)
+        * `010` = 2 = Straight line
+        * `011` = 3 = Sprite
+    * The 5 right-most (i.e., least significant) bits represent this primitive's Option
+        * TODO
 
 # Section 4: Vertex Data
 Each vertex has the following structure and is **8 bytes** in size:
