@@ -45,7 +45,14 @@ A TMD file's object table stores information about the objects contained within 
     * If this is -1, the scaling value is 2<sup>-1</sup> = 0.5
 * It seems to always be 0 in Final Fantasy VII
 
-# TODO
+# Section 3: Primitive Data
+TODO
+
+# Section 4: Vertex Data
+TODO
+
+# Section 5: Normal Data
+TODO
 
 # Summary
 * **File Header**
