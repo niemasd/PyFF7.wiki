@@ -64,7 +64,19 @@ Each vertex has the following structure and is **8 bytes** in size:
 * This is unused padding
 
 # Section 5: Normal Data
-TODO
+Each normal has the following structure and is **8 bytes** in size:
+
+## 2 bytes: X Coordinate
+* This is a signed integer denoting the X coordinate of this normal
+
+## 2 bytes: Y Coordinate
+* This is a signed integer denoting the Y coordinate of this normal
+
+## 2 bytes: Z Coordinate
+* This is a signed integer denoting the Z coordinate of this normal
+
+## 2 bytes: Padding
+* This is unused padding
 
 # Summary
 * **File Header**
@@ -96,5 +108,8 @@ TODO
     * ...
 * **Normal Data**
     * *Normal 1*
-        * TODO
+        * 2 bytes (X Coordinate)
+        * 2 bytes (Y Coordinate)
+        * 2 bytes (Z Coordinate)
+        * 2 bytes (Padding)
     * ...
