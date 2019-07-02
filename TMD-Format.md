@@ -84,5 +84,17 @@ TODO
     * *Object n<sub>O</sub>*
         * ...
 * **Primitive Data**
+    * *Primitive 1*
+        * TODO
+    * ...
 * **Vertex Data**
+    * *Vertex 1*
+        * 2 bytes (X Coordinate)
+        * 2 bytes (Y Coordinate)
+        * 2 bytes (Z Coordinate)
+        * 2 bytes (Padding)
+    * ...
 * **Normal Data**
+    * *Normal 1*
+        * TODO
+    * ...
