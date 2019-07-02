@@ -1,3 +1,6 @@
+The TMD format contains 3D modeling data which is compatible with the PlayStation expanded graphics
+library (libgs). The data in a TMD file is a set of graphics primitives⁠—polygons, lines, etc.⁠—that make up a 3D object. A single TMD file can contain data for one or more 3D objects.
+
 [This wiki](http://wiki.xentax.com/index.php/Playstation_TMD) and [this code](https://github.com/rickomax/psxprev/blob/master/Classes/TMDParser.cs) might be a useful reference. Maybe [this code](https://github.com/taedixon/tmd2obj/tree/master/src) too. Actually, [the file linked here](http://www.psxdev.net/forum/viewtopic.php?t=146) is the most helpful.
 
 # Section 1: File Header
