@@ -18,7 +18,7 @@ A TMD file's header gives general information about the TMD file. It is **12 byt
 * It seems to always be at most 5,000
 
 # Section 2: Object Table
-A TMD file's object table stores information about the objects contained within the TMD. Each object has the following structure and is **24 bytes** in size:
+A TMD file's object table stores information about the objects contained within the TMD. Each object has the following structure and is **28 bytes** in size:
 
 ## 4 bytes: Vertex List Start Offset
 * This is an unsigned integer indicating the start offset of the vertex list for this object
@@ -46,3 +46,24 @@ A TMD file's object table stores information about the objects contained within 
 * It seems to always be 0 in Final Fantasy VII
 
 # TODO
+
+# Summary
+* **File Header**
+    * 4 bytes (Version)
+    * 4 bytes (Flags)
+    * 4 bytes (Number of Objects, *n*<sub>O</sub>)
+* **Object Table** (*n*<sub>O</sub> entries)
+    * *Object 1*
+        * 4 bytes (Vertex List Start)
+        * 4 bytes (Vertex List Length, *n*<sub>V</sub>)
+        * 4 bytes (Normal List Start)
+        * 4 bytes (Normal List Length, *n*<sub>N</sub>)
+        * 4 bytes (Primitive List Start)
+        * 4 bytes (Primitive List Length, *n*<sub>P</sub>)
+        * 4 bytes (Scaling Factor)
+    * ...
+    * *Object n<sub>O</sub>*
+        * ...
+* **Primitive Data**
+* **Vertex Data**
+* **Normal Data**
