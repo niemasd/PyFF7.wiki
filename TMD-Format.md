@@ -49,7 +49,19 @@ A TMD file's object table stores information about the objects contained within 
 TODO
 
 # Section 4: Vertex Data
-TODO
+Each vertex has the following structure and is **8 bytes** in size:
+
+## 2 bytes: X Coordinate
+* This is a signed integer denoting the X coordinate of this vertex
+
+## 2 bytes: Y Coordinate
+* This is a signed integer denoting the Y coordinate of this vertex
+
+## 2 bytes: Z Coordinate
+* This is a signed integer denoting the Z coordinate of this vertex
+
+## 2 bytes: Padding
+* This is unused padding
 
 # Section 5: Normal Data
 TODO
