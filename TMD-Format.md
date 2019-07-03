@@ -72,11 +72,12 @@ Each primitive has the following structure and is **??? bytes** in size:
 ## 1 byte: Mode
 * This is an unsigned integer whose bits are in the following format: `CCCOOOOO`
     * The 3 left-most (i.e., most significant) bits represent this primitive's Code
+        * `000` = 0 = UNKNOWN!!! Final Fantasy VII has primitives like this, though!!! Not in Sony documentation
         * `001` = 1 = Polygon (triangle, quadrilateral)
         * `010` = 2 = Straight line
         * `011` = 3 = Sprite
     * The 5 right-most (i.e., least significant) bits represent this primitive's Option
-        * TODO
+        * See each primitive type's description for information of what's in the Option bits
 
 # Section 4: Vertex Data
 Each vertex has the following structure and is **8 bytes** in size:
@@ -107,6 +108,21 @@ Each normal has the following structure and is **8 bytes** in size:
 
 ## 2 bytes: Padding
 * This is unused padding
+
+# Primitive Types
+There are many different types of primitives, and each must be handled in its own way. Recall that the Code byte of a primitive is in the format `CCCOOOOO`, where the 3 left-most (i.e., most significant) bits, `CCC`, are the Code, and the 5 right-most (i.e., least significant) bits, `OOOOO`, are the Option.
+
+## Code `000` = 0: Unknown
+Some primitives in Final Fantasy VII have Code = `000` = 0, but this is not documented in the Sony PlayStation TMD format description. Need to figure out how to decode these primitives.
+
+## Code `001` = 1: Polygon (Triangle or Quadrilateral)
+When Code = `001` = 1, the primitive is a polygon (i.e., triangle or quadrilateral).
+
+## Code `010` = 2: Straight Line
+When Code = `010` = 2, the primitive is a straight line.
+
+## Code `011` = 3: Sprite
+When Code = `011` = 3, the primitive is a sprite.
 
 # Summary
 * **File Header**
