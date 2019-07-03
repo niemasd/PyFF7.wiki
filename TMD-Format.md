@@ -121,6 +121,9 @@ When Code = `001` = 1, the primitive is a polygon (i.e., triangle or quadrilater
 * The next bit is the Shading Mode (IIP) flag
     * 0 = Flat Shading
     * 1 = Gouraud Shading
+* The next bit determines if this is a 3-vertex (i.e., triangle) or 4-vertex (i.e., quadrilateral) polygon
+    * 0 = 3-vertex (i.e., triangle)
+    * 1 = 4-vertex (i.e., quadrilateral)
 * The next bit is the Texture Specification (TME) flag
     * 0 = Off
     * 1 = On
