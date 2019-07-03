@@ -116,7 +116,20 @@ There are many different types of primitives, and each must be handled in its ow
 Some primitives in Final Fantasy VII have Code = `000` = 0, but this is not documented in the Sony PlayStation TMD format description. Need to figure out how to decode these primitives.
 
 ## Code `001` = 1: Polygon (Triangle or Quadrilateral)
-When Code = `001` = 1, the primitive is a polygon (i.e., triangle or quadrilateral).
+When Code = `001` = 1, the primitive is a polygon (i.e., triangle or quadrilateral). Polygons have the following bits in their Mode byte:
+* The 3 left-most (i.e., most significant) bits are the Code (`001`)
+* The next bit is the Shading Mode (IIP) flag
+    * 0 = Flat Shading
+    * 1 = Gouraud Shading
+* The next bit is the Texture Specification (TME) flag
+    * 0 = Off
+    * 1 = On
+* The next bit is the Translucency Processing (ABE) flag
+    * 0 = Off
+    * 1 = On
+* The right-most (i.e., least significant) bit is the Brightness Calculation (TGE) flag
+    * 0 = On = Brightness is calculated at the time of texture mapping
+    * 1 = Off = Draw texture as-is
 
 ## Code `010` = 2: Straight Line
 When Code = `010` = 2, the primitive is a straight line.
