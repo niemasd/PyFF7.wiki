@@ -135,10 +135,30 @@ When Code = `001` = 1, the primitive is a polygon (i.e., triangle or quadrilater
     * 1 = Off = Draw texture as-is
 
 ## Code `010` = 2: Straight Line
-When Code = `010` = 2, the primitive is a straight line.
+When Code = `010` = 2, the primitive is a straight line. Straight lines have the following bits in their Mode byte:
+* The 3 left-most (i.e., most significant) bits are the Code (`010`)
+* The next bit is the Gradation (IIP) flag
+    * `0` = Gradation Off (Monochrome)
+    * `1` = Gradation On
+* The next 2 bits are `0`
+* The next bit is the Translucency Processing (ABE) flag
+    * `0` = Off
+    * `1` = On
+* The right-most (i.e., least significant) bit is `0`
 
 ## Code `011` = 3: Sprite
-When Code = `011` = 3, the primitive is a sprite.
+When Code = `011` = 3, the primitive is a sprite. Sprites have the following bits in their Mode byte:
+* The 3 left-most (i.e., most significant) bits are the Code (`011`)
+* The next 2 bits denote the size of the sprite
+    * `00` = Free Size (specified in the primitive data by W and H)
+    * `01` = 1 by 1
+    * `10` = 8 by 8
+    * `11` = 16 by 16
+* The next bit is `1`
+* The next bit is the Translucency Processing (ABE) flag
+    * `0` = Off
+    * `1` = On
+* The right-most (i.e., least significant) bit is `0`
 
 # Summary
 * **File Header**
