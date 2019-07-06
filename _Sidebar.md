@@ -13,6 +13,7 @@
         * *[Encounter](Field-File-Section-7%3A-Encounter)*
         * *[Triggers](Field-File-Section-8%3A-Triggers)*
         * *[Background](Field-File-Section-9%3A-Background)*
+    * [HRC Format](HRC-Format)
     * [LGP Format](LGP-Format)
     * [LZSS Format](LZSS-Format)
     * [NPK Format](NPK-Format)
