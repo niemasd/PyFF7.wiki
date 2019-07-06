@@ -15,3 +15,19 @@ For example, an HRC file with 2 attributes (such as seemingly all HRC files in F
 ```
 :HEADER_BLOCK 2
 ```
+
+## Header Attributes
+Recall that the header block length specified the number of header attributes (seemingly always 2 in Final Fantasy VII). For each of these, we have a line in the following format:
+
+```
+:KEY VALUE
+```
+
+In Final Fantasy VII, the attributes are typically the following:
+
+```
+:SKELETON NAME
+:BONES N
+```
+* `NAME` is the name of this skeleton
+* `N` is the number of bones in this skeleton
