@@ -1,33 +1,36 @@
-The **R**e**s**ource **D**ata (RSD) format is a plain-text format that stores information about a Final Fantasy VII field model (i.e., the ones found in `char.lgp`). Lines starting with `#` are comment lines and are ignored. Each line contains a single attribute. I'm not certain if the order of the attributes in the RSD file must be in the same order, but all RSD files in Final Fantasy VII seem to have the following attributes in the following order:
+The **R**e**s**ource **D**ata (RSD) format is a plain-text format that stores information about a Final Fantasy VII field model (i.e., the ones found in `char.lgp`). Lines starting with `#` are comment lines and are ignored. Note that many RSD files reference `.PLY`, `.MAT`, and `.GRP` files, but the corresponding information is all actually contained within a single `.p` file.
 
-# Identifier
-The first line is the file identifier. In all Final Fantasy VII RSD files, it seems to be exactly `@RSD940102`. Perhaps this means January 1, 1994 (3 years before Final Fantasy VII's release?).
+# Attributes
+Each non-comment line contains a single attribute. I'm not certain if the order of the attributes in the RSD file must be in the same order, but all RSD files in Final Fantasy VII seem to have the following attributes in the following order:
 
-# Polygon Mesh File (PLY)
-The next line specifies the Polygon Mesh File (`.p` file) for this model. For a Polygon Mesh File named `AAAC.PLY`, this line will be as follows:
+## Identifier
+The first non-comment line is the file identifier. In all Final Fantasy VII RSD files, it seems to be exactly `@RSD940102`. Perhaps this means January 1, 1994 (3 years before Final Fantasy VII's release?).
+
+## Polygon Mesh File (PLY)
+The next non-comment line specifies the Polygon Mesh File (`.p` file) for this model. For a Polygon Mesh File named `AAAC.PLY`, this line will be as follows:
 
 ```
 PLY=AAAC.PLY
 ```
 
-# Material File (MAT)
-The next line specifies the Material File for this model. For a Material File named `AAAC.MAT`, this line will be as follows:
+## Material File (MAT)
+The next non-comment line specifies the Material File for this model. For a Material File named `AAAC.MAT`, this line will be as follows:
 
 ```
 MAT=AAAC.MAT
 ```
 
-# Group File (GRP)
+## Group File (GRP)
 
-The next line specifies the Group File for this model. For a Group File named `AAAC.GRP`, this line will be as follows:
+The next non-comment line specifies the Group File for this model. For a Group File named `AAAC.GRP`, this line will be as follows:
 
 ```
 GRP=AAAC.GRP
 ```
 
-# Textures
+## Textures
 
-The next line specifies the number of textures. For a file with `N` textures, this line will be as follows:
+The next non-comment line specifies the number of textures. For a file with `N` textures, this line will be as follows:
 
 ```
 NTEX=N
