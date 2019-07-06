@@ -16,6 +16,7 @@
     * [LGP Format](LGP-Format)
     * [LZSS Format](LZSS-Format)
     * [NPK Format](NPK-Format)
+    * [RSD Format](RSD-Format)
     * [Save Format](Save-Format)
     * [TEX Format](TEX-Format)
     * [TMD Format](TMD-Format)
