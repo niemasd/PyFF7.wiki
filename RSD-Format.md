@@ -1,1 +1,1 @@
-TODO
+The **R**e**s**ource **D**ata (RSD) format is a plain-text format that stores information about a Final Fantasy VII field model (i.e., the ones found in `char.lgp`). Lines starting with `#` are comment lines and are ignored.
