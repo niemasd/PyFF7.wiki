@@ -31,3 +31,46 @@ In Final Fantasy VII, the attributes are typically the following:
 ```
 * `NAME` is the name of this skeleton
 * `N` is the number of bones in this skeleton
+
+For example, the following shows the header attribute lines for a skeleton named `n_cloud_sk` with 21 bones:
+
+```
+:SKELETON n_cloud_sk
+:BONES 21
+```
+
+# Bones
+Every bone consists of 4 lines in the following format:
+
+```
+NAME
+PARENT_NAME
+LENGTH
+RSD_FILES
+```
+
+* `NAME` designates the name of this bone
+* `PARENT_NAME` designates the name of the parent bone
+    * The parent bone must already be listed above in the HRC file, or it can be `root` (origin)
+* `LENGTH` designates the length of this bone
+* `RSD_FILES` designates the RSD files that are aligned to this bone, and it can have one of the following formats:
+    * `0` (i.e., just the integer 0)
+        * This bone has no RSD files aligned to it
+    * `N RSD_1 ...` (i.e., an integer `N` followed by a space-delimited list of RSD files)
+        * This bone is aligned to `N` RSD files, which are `RSD_1`, ...
+
+For example, the following shows the 4 lines for a bone named `chest` with a parent named `hip` with length 5.181539 and referencing a single RSD file named `AAAD`:
+
+```
+chest
+hip
+5.181539
+1 AAAD
+```
+ 
+# Summary
+* **Header Block**
+    * Length of Header Block (*n*<sub>H</sub>)
+    * Header Attribute 1
+    * ...
+    * Header Attribute *n*<sub>H</sub>
