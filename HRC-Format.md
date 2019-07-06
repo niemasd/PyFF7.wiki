@@ -71,6 +71,16 @@ hip
 # Summary
 * **Header Block**
     * Length of Header Block (*n*<sub>H</sub>)
-    * Header Attribute 1
+    * Header Attribute 1 (name)
+    * Header Attribute 2 (number of skeletons, *n*<sub>S</sub>)
     * ...
     * Header Attribute *n*<sub>H</sub>
+* **Bones** (*n*<sub>S</sub> entries)
+    * Bone 1
+        * Name
+        * Parent Name
+        * Length
+        * RSD File List
+    * ...
+    * Bone *n*<sub>S</sub>
+        * ...
