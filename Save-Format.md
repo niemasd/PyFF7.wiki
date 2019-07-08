@@ -12,22 +12,26 @@ With the exception of the PC version of Final Fantasy VII, all save slots start 
 ## Save Slot Data
 All versions of Final Fantasy VII store the core save slot data in the same format, and it is always exactly **4,340 bytes** in size. All of the following offsets are given such that `0x0000` denotes the start of the Save Slot Data. Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
 
-| Offset (bytes) | Size (bytes) | Description                          |
-| -------------: | -----------: | :------------------------------      |
-|       `0x0000` |            2 | Checksum                             |
-|       `0x0002` |            2 | Unknown 1 (always 0?)                |
-|       `0x0004` |            1 | Preview: Lead Character's Level      |
-|       `0x0005` |            1 | Preview: Party Portrait 1            |
-|       `0x0006` |            1 | Preview: Party Portrait 2            |
-|       `0x0007` |            1 | Preview: Party Portrait 3            |
-|       `0x0008` |           16 | Preview: Lead Character's Name       |
-|       `0x0018` |            2 | Preview: Lead Character's Current HP |
-|       `0x001A` |            2 | Preview: Lead Character's Maximum HP |
-|       `0x001C` |            2 | Preview: Lead Character's Current MP |
-|       `0x001E` |            2 | Preview: Lead Character's Maximum MP |
-|       `0x0020` |            4 | Preview: Total Gil                   |
-|       `0x0024` |            4 | Preview: Total Playtime (seconds)    |
-|       `0x0028` |           32 | Preview: Save Location               |
+| Offset (bytes) | Size (bytes) | Description                               |
+| -------------: | -----------: | :---------------------------------------- |
+|       `0x0000` |            2 | Checksum                                  |
+|       `0x0002` |            2 | Unknown 1 (always 0?)                     |
+|       `0x0004` |            1 | Preview: Lead Character's Level           |
+|       `0x0005` |            1 | Preview: Party Portrait 1                 |
+|       `0x0006` |            1 | Preview: Party Portrait 2                 |
+|       `0x0007` |            1 | Preview: Party Portrait 3                 |
+|       `0x0008` |           16 | Preview: Lead Character's Name            |
+|       `0x0018` |            2 | Preview: Lead Character's Current HP      |
+|       `0x001A` |            2 | Preview: Lead Character's Maximum HP      |
+|       `0x001C` |            2 | Preview: Lead Character's Current MP      |
+|       `0x001E` |            2 | Preview: Lead Character's Maximum MP      |
+|       `0x0020` |            4 | Preview: Total Gil                        |
+|       `0x0024` |            4 | Preview: Total Playtime (seconds)         |
+|       `0x0028` |           32 | Preview: Save Location                    |
+|       `0x0048` |            3 | RGB Color of Upper-Left Corner of Window  |
+|       `0x004B` |            3 | RGB Color of Upper-Right Corner of Window |
+|       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window  |
+|       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window |
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
