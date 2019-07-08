@@ -10,7 +10,7 @@ After the header, the save file contains the save slot(s). Note that the PlaySta
 With the exception of the PC version of Final Fantasy VII, all save slots start with a **512 byte** header, the contents of which I don't know. The PC version has no save slot headers.
 
 ## Save Slot Data
-All versions of Final Fantasy VII store the core save slot data in the same format, and it is always exactly **4,340 bytes** in size. All of the following offsets are given such that `0x0000` denotes the start of the Save Slot Data. Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
+All versions of Final Fantasy VII store the core save slot data in the same format, and it is always exactly **4,340 bytes** in size. All of the following offsets are given such that `0x0000` denotes the start of the Save Slot Data.
 
 | Offset (bytes) | Size (bytes) | Description                               |
 | -------------: | -----------: | :---------------------------------------- |
@@ -32,6 +32,9 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x004B` |            3 | RGB Color of Upper-Right Corner of Window |
 |       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window  |
 |       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window |
+
+### Note: "Preview" Items
+Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
