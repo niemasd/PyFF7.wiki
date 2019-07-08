@@ -31,7 +31,7 @@ With the exception of the PC version of Final Fantasy VII, all save slots end wi
 * **Save Slot(s)**
     * *Save Slot 1*
         * 0 or 512 bytes (Save Slot Header)
-        * Save Slot Data
+        * 4,340 bytes (Save Slot Data)
             * TODO
-        * Save Slot Footer
+        * 0 or 3,340 bytes (Save Slot Footer)
     * ...
