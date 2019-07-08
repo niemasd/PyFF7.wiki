@@ -101,7 +101,7 @@ A TEX file's header gives general information about the TEX file.
 * All the `**ac` files have 1 for this
 
 # Section 2: Pixel Format
-This section has information about the pixel format.
+This section has information about the pixel format. It seems as though values are computed by (((value & mask) >> shift) * 255) / max
 
 ## 4 bytes: Number of Red Bits
 * This is an unsigned integer
