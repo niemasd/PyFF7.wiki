@@ -43,6 +43,13 @@ Every character has a character record in the following format, and it is always
 | Offset (bytes) | Size (bytes) | Description              |
 | -------------: | -----------: | :----------------------- |
 |         `0x00` |            1 | Vincent → Sephiroth Flag |
+|         `0x01` |            1 | Level (0-99)             |
+|         `0x02` |            1 | Strength (0-255)         |
+|         `0x03` |            1 | Vitality (0-255)         |
+|         `0x04` |            1 | Magic (0-255)            |
+|         `0x05` |            1 | Spirit (0-255)           |
+|         `0x06` |            1 | Dexterity (0-255)        |
+|         `0x07` |            1 | Luck (0-255)             |
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
