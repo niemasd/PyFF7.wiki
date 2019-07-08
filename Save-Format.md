@@ -32,9 +32,17 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x004B` |            3 | RGB Color of Upper-Right Corner of Window |
 |       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window  |
 |       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window |
+|       `0x0054` |          132 | Character Record: Cloud                   |
 
 ### Note: "Preview" Items
 Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
+
+### Character Record Data
+Every character has a character record in the following format, and it is always exactly **132 bytes** in size. All of the following offsets are given such that `0x00` denotes the start of the character record.
+
+| Offset (bytes) | Size (bytes) | Description              |
+| -------------: | -----------: | :----------------------- |
+|         `0x00` |            1 | Vincent → Sephiroth Flag |
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
