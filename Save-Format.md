@@ -1,4 +1,4 @@
-The save slots in Final Fantasy VII save files have identical structure between various platforms, but the save file headers/footers and number of save slots per file differ between platforms. [Black Chocobo](https://blackchocobo.com) is an excellent resource for learning more about Final Fantasy VII save files.
+The save slots in Final Fantasy VII save files have identical structure between various platforms, but the save file headers/footers and number of save slots per file differ between platforms. [Black Chocobo](http://www.blackchocobo.com) is an excellent resource for learning more about Final Fantasy VII save files.
 
 # Section 1: File Header
 The save file begins with a file header. The format of this header differs between the game platforms.
