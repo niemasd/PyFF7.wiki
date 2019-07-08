@@ -59,6 +59,10 @@ Every character has a character record in the following format, and it is always
 |         `0x0E` |            1 | Current Limit Level (1-4)                |
 |         `0x0F` |            1 | Limit Bar (0 = empty, 255 = Limit Break) |
 |         `0x10` |           12 | Character Name                           |
+|         `0x1C` |            1 | Equipped Weapon                          |
+|         `0x1D` |            1 | Equipped Armor                           |
+|         `0x1E` |            1 | Equipped Accessory                       |
+|         `0x1F` |            3 | Character Flags                          |
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
