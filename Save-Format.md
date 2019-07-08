@@ -3,6 +3,18 @@ The save slots in Final Fantasy VII save files have identical structure between 
 # Section 1: File Header
 The save file begins with a file header. The format of this header differs between the game platforms (see [Version/Format Differences](#versionformat-differences)).
 
+# Section 2: Save Slot(s)
+After the header, the save file contains the save slot(s). Note that the PlayStation and PlayStation Vita formats only have a single save slot, whereas all others explored in this write-up have 15.
+
+## Save Slot Header
+With the exception of the PC version of Final Fantasy VII, all save slots start with a **512 byte** header, the contents of which I don't know. The PC version has no save slot headers.
+
+## Save Slot Data
+All versions of Final Fantasy VII store the core save slot data in the same format, and it is always exactly **4,340 bytes** in size. All of the following offsets are given such that `0x00` denotes the start of the Save Slot Data.
+
+## Save Slot Footer
+With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
+
 # Version/Format Differences
 | Format      | File (bytes) | Header (bytes) | Slots | Slot Header (bytes) | Slot Footer (bytes) |
 | :---------: | -----------: | -------------: | :---: | ------------------: | ------------------: |
@@ -16,3 +28,10 @@ The save file begins with a file header. The format of this header differs betwe
 
 # Summary
 * **File Header**
+* **Save Slot(s)
+    * *Save Slot 1*
+        * 0 or 512 bytes (Save Slot Header)
+        * Save Slot Data
+            * TODO
+        * Save Slot Footer
+    * ...
