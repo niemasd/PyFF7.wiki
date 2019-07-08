@@ -40,22 +40,25 @@ Note that items starting with "Preview:" are purely cosmetic (they appear in the
 ### Character Record Data
 Every character has a character record in the following format, and it is always exactly **132 bytes** in size. All of the following offsets are given such that `0x00` denotes the start of the character record.
 
-| Offset (bytes) | Size (bytes) | Description                         |
-| -------------: | -----------: | :---------------------------------- |
-|         `0x00` |            1 | Vincent → Sephiroth Flag            |
-|         `0x01` |            1 | Level (0-99)                        |
-|         `0x02` |            1 | Strength (0-255)                    |
-|         `0x03` |            1 | Vitality (0-255)                    |
-|         `0x04` |            1 | Magic (0-255)                       |
-|         `0x05` |            1 | Spirit (0-255)                      |
-|         `0x06` |            1 | Dexterity (0-255)                   |
-|         `0x07` |            1 | Luck (0-255)                        |
-|         `0x08` |            1 | Strength Bonus (from Power Source)  |
-|         `0x09` |            1 | Vitality Bonus (from Guard Source)  |
-|         `0x0A` |            1 | Magic Bonus (from Magic Source)     |
-|         `0x0B` |            1 | Spirit Bonus (from Mind Source)     |
-|         `0x0C` |            1 | Dexterity Bonus (from Speed Source) |
-|         `0x0D` |            1 | Luck Bonus (from Luck Source)       |
+| Offset (bytes) | Size (bytes) | Description                              |
+| -------------: | -----------: | :--------------------------------------- |
+|         `0x00` |            1 | Vincent → Sephiroth Flag                 |
+|         `0x01` |            1 | Level (0-99)                             |
+|         `0x02` |            1 | Strength (0-255)                         |
+|         `0x03` |            1 | Vitality (0-255)                         |
+|         `0x04` |            1 | Magic (0-255)                            |
+|         `0x05` |            1 | Spirit (0-255)                           |
+|         `0x06` |            1 | Dexterity (0-255)                        |
+|         `0x07` |            1 | Luck (0-255)                             |
+|         `0x08` |            1 | Strength Bonus (from Power Source)       |
+|         `0x09` |            1 | Vitality Bonus (from Guard Source)       |
+|         `0x0A` |            1 | Magic Bonus (from Magic Source)          |
+|         `0x0B` |            1 | Spirit Bonus (from Mind Source)          |
+|         `0x0C` |            1 | Dexterity Bonus (from Speed Source)      |
+|         `0x0D` |            1 | Luck Bonus (from Luck Source)            |
+|         `0x0E` |            1 | Current Limit Level (1-4)                |
+|         `0x0F` |            1 | Limit Bar (0 = empty, 255 = Limit Break) |
+|         `0x10` |           12 | Character Name                           |
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
