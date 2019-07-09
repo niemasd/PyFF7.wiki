@@ -12,42 +12,42 @@ With the exception of the PC version of Final Fantasy VII, all save slots start 
 ## Save Slot Data
 All versions of Final Fantasy VII store the core save slot data in the same format, and it is always exactly **4,340 bytes** in size. All of the following offsets are given such that `0x0000` denotes the start of the Save Slot Data.
 
-| Offset (bytes) | Size (bytes) | Description                               |
-| -------------: | -----------: | :-----------------------------------------|
-|       `0x0000` |            2 | Checksum                                  |
-|       `0x0002` |            2 | Unknown 1 (always 0?)                     |
-|       `0x0004` |            1 | Preview: Lead Character's Level           |
-|       `0x0005` |            1 | Preview: Party Portrait 1                 |
-|       `0x0006` |            1 | Preview: Party Portrait 2                 |
-|       `0x0007` |            1 | Preview: Party Portrait 3                 |
-|       `0x0008` |           16 | Preview: Lead Character's Name            |
-|       `0x0018` |            2 | Preview: Lead Character's Current HP      |
-|       `0x001A` |            2 | Preview: Lead Character's Maximum HP      |
-|       `0x001C` |            2 | Preview: Lead Character's Current MP      |
-|       `0x001E` |            2 | Preview: Lead Character's Maximum MP      |
-|       `0x0020` |            4 | Preview: Total Gil                        |
-|       `0x0024` |            4 | Preview: Total Playtime (seconds)         |
-|       `0x0028` |           32 | Preview: Save Location                    |
-|       `0x0048` |            3 | RGB Color of Upper-Left Corner of Window  |
-|       `0x004B` |            3 | RGB Color of Upper-Right Corner of Window |
-|       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window  |
-|       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window |
-|       `0x0054` |          132 | Character Record: Cloud                   |
-|       `0x00D8` |          132 | Character Record: Barret                  |
-|       `0x015C` |          132 | Character Record: Tifa                    |
-|       `0x01E0` |          132 | Character Record: Aerith                  |
-|       `0x0264` |          132 | Character Record: Red XIII                |
-|       `0x02E8` |          132 | Character Record: Yuffie                  |
-|       `0x036C` |          132 | Character Record: Cait Sith               |
-|       `0x03F0` |          132 | Character Record: Vincent                 |
-|       `0x0474` |          132 | Character Record: Cid                     |
-|       `0x04F8` |            1 | Party Portrait 1                          |
-|       `0x04F9` |            1 | Party Portrait 2                          |
-|       `0x04FA` |            1 | Party Portrait 3                          |
-|       `0x04FB` |            1 | Blank 1 (`0xFF`)                          |
-|       `0x04FC` |          640 | Item Stock (2 bytes/slot, 320 slots)      |
-|       `0x077C` |          640 | Materia Stock (4 bytes/slot, 200 slots)   |
-| TODO           | TODO         | TODO                                      |
+| Offset (bytes) | Size (bytes) | Description                                               |
+| -------------: | -----------: | :-------------------------------------------------------- |
+|       `0x0000` |            2 | Checksum                                                  |
+|       `0x0002` |            2 | Unknown 1 (always 0?)                                     |
+|       `0x0004` |            1 | Preview: Lead Character's Level                           |
+|       `0x0005` |            1 | Preview: Party Portrait 1                                 |
+|       `0x0006` |            1 | Preview: Party Portrait 2                                 |
+|       `0x0007` |            1 | Preview: Party Portrait 3                                 |
+|       `0x0008` |           16 | Preview: Lead Character's Name                            |
+|       `0x0018` |            2 | Preview: Lead Character's Current HP                      |
+|       `0x001A` |            2 | Preview: Lead Character's Maximum HP                      |
+|       `0x001C` |            2 | Preview: Lead Character's Current MP                      |
+|       `0x001E` |            2 | Preview: Lead Character's Maximum MP                      |
+|       `0x0020` |            4 | Preview: Total Gil                                        |
+|       `0x0024` |            4 | Preview: Total Playtime (seconds)                         |
+|       `0x0028` |           32 | Preview: Save Location                                    |
+|       `0x0048` |            3 | RGB Color of Upper-Left Corner of Window                  |
+|       `0x004B` |            3 | RGB Color of Upper-Right Corner of Window                 |
+|       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window                  |
+|       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window                 |
+|       `0x0054` |          132 | Character Record: Cloud                                   |
+|       `0x00D8` |          132 | Character Record: Barret                                  |
+|       `0x015C` |          132 | Character Record: Tifa                                    |
+|       `0x01E0` |          132 | Character Record: Aerith                                  |
+|       `0x0264` |          132 | Character Record: Red XIII                                |
+|       `0x02E8` |          132 | Character Record: Yuffie                                  |
+|       `0x036C` |          132 | Character Record: Cait Sith                               |
+|       `0x03F0` |          132 | Character Record: Vincent                                 |
+|       `0x0474` |          132 | Character Record: Cid                                     |
+|       `0x04F8` |            1 | Party Portrait 1                                          |
+|       `0x04F9` |            1 | Party Portrait 2                                          |
+|       `0x04FA` |            1 | Party Portrait 3                                          |
+|       `0x04FB` |            1 | Blank 1 (`0xFF`)                                          |
+|       `0x04FC` |          640 | [Item Stock](#item-stock) (2 bytes/slot, 320 slots)       |
+|       `0x077C` |          800 | [Materia Stock](#materia-stock) (4 bytes/slot, 200 slots) |
+| TODO           | TODO         | TODO                                                      |
 
 ### Note: "Preview" Items
 Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
@@ -111,11 +111,14 @@ Every character has a character record in the following format, and it is always
 |         `0x80` |            4 | Experience Until Next Level              |
 
 ### Item Stock
-Each record in the Item Stock has **2 bytes**, and there are **320 item slots**, so the Item Stock is 640 bytes total. For each item record, the first byte denotes the item ID, and the second byte denotes the item quantity. However, because there are more than 256 items in the game (there are 319, excluding key items), some items share the same ID byte, and the quantity byte is leveraged to identify which of the two possible items it is.
+Each record in the Item Stock has **2 bytes**, and there are **320 item slots**, so the Item Stock is **640 bytes** total. For each item record, the first byte denotes the item ID, and the second byte denotes the item quantity. However, because there are more than 256 items in the game (there are 319, excluding key items), some items share the same ID byte, and the quantity byte is leveraged to identify which of the two possible items it is.
 
 For ID bytes between `0x00` and `0x3F`, if the quantity byte is even, the slot contains the "even item" corresponding to that ID byte, and if the quantity byte is odd, the slot contains the "odd item" corresponding to that ID byte. The actual quantity of the item is the quantity byte divided by 2 (ignore remainder). For ID bytes larger than `0x3F`, the approach is the same, but only "even items" exist.
 
 For example, for the ID byte `0x03`, the "even item" is Ether, and the "odd item" is Mythril Armlet. Thus, if the 2-byte item slot is `0x03` `0x07`, the quantity byte (7) is odd, meaning we have the "odd item" (Mythril Armlet), and the actual quantity is floor(7/2) = 3. Thus, `0x03 0x07` means we have 3 Mythril Armlets.
+
+### Materia Stock
+Each record in the Materia Stock has **4 bytes**, and there are **200 materia slots**, so the Materia Stock is **800 bytes** total. For each materia record, the first byte denotes the materia ID, and the remaining 3 bytes are an unsigned integer representing the materia's AP.
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
