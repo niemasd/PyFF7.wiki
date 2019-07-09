@@ -113,7 +113,7 @@ Every character has a character record in the following format, and it is always
 ### Item Stock
 Each record in the Item Stock has **2 bytes**, and there are **320 item slots**, so the Item Stock is 640 bytes total. For each item record, the first byte denotes the item ID, and the second byte denotes the item quantity. However, because there are more than 256 items in the game (there are 319, excluding key items), some items share the same ID byte, and the quantity byte is leveraged to identify which of the two possible items it is.
 
-For ID bytes between `0x00` and `0x3F`, if the quantity byte is even, the slot contains the "even item" corresponding to that ID byte, and if the quantity byte is odd, the slot contains the "odd item" corresponding to that ID byte. The actual quantity of the item is the quantity byte divided by 2 (ignore remainder).
+For ID bytes between `0x00` and `0x3F`, if the quantity byte is even, the slot contains the "even item" corresponding to that ID byte, and if the quantity byte is odd, the slot contains the "odd item" corresponding to that ID byte. The actual quantity of the item is the quantity byte divided by 2 (ignore remainder). For ID bytes larger than `0x3F`, the approach is the same, but only "even items" exist.
 
 For example, for the ID byte `0x03`, the "even item" is Ether, and the "odd item" is Mythril Armlet. Thus, if the 2-byte item slot is `0x03` `0x07`, the quantity byte (7) is odd, meaning we have the "odd item" (Mythril Armlet), and the actual quantity is floor(7/2) = 3. Thus, `0x03 0x07` means we have 3 Mythril Armlets.
 
