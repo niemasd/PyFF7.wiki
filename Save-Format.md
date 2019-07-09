@@ -93,7 +93,7 @@ Every character has a character record in the following format, and it is always
 |         `0x4D` |            1 | Armor Materia Slot 6                     |
 |         `0x4E` |            1 | Armor Materia Slot 7                     |
 |         `0x4F` |            1 | Armor Materia Slot 8                     |
-|         `0x50` |           48 | Unknown 3                                |
+|         `0x50` |           48 | Unknown 3 (seems to just be `0xFFF...`)  |
 |         `0x80` |            4 | Experience Until Next Level              |
 
 ## Save Slot Footer
