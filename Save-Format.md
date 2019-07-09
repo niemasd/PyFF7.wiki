@@ -32,15 +32,15 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x004B` |            3 | RGB Color of Upper-Right Corner of Window                 |
 |       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window                  |
 |       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window                 |
-|       `0x0054` |          132 | Character Record: Cloud                                   |
-|       `0x00D8` |          132 | Character Record: Barret                                  |
-|       `0x015C` |          132 | Character Record: Tifa                                    |
-|       `0x01E0` |          132 | Character Record: Aerith                                  |
-|       `0x0264` |          132 | Character Record: Red XIII                                |
-|       `0x02E8` |          132 | Character Record: Yuffie                                  |
-|       `0x036C` |          132 | Character Record: Cait Sith                               |
-|       `0x03F0` |          132 | Character Record: Vincent                                 |
-|       `0x0474` |          132 | Character Record: Cid                                     |
+|       `0x0054` |          132 | [Character Record](#character-record-data): Cloud         |
+|       `0x00D8` |          132 | [Character Record](#character-record-data): Barret        |
+|       `0x015C` |          132 | [Character Record](#character-record-data): Tifa          |
+|       `0x01E0` |          132 | [Character Record](#character-record-data): Aerith        |
+|       `0x0264` |          132 | [Character Record](#character-record-data): Red XIII      |
+|       `0x02E8` |          132 | [Character Record](#character-record-data): Yuffie        |
+|       `0x036C` |          132 | [Character Record](#character-record-data): Cait Sith     |
+|       `0x03F0` |          132 | [Character Record](#character-record-data): Vincent       |
+|       `0x0474` |          132 | [Character Record](#character-record-data): Cid           |
 |       `0x04F8` |            1 | Party Portrait 1                                          |
 |       `0x04F9` |            1 | Party Portrait 2                                          |
 |       `0x04FA` |            1 | Party Portrait 3                                          |
