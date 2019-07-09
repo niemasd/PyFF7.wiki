@@ -77,7 +77,24 @@ Every character has a character record in the following format, and it is always
 |         `0x38` |            2 | Maximum HP (after materia)               |
 |         `0x3A` |            2 | Maximum HP (after materia)               |
 |         `0x3C` |            4 | Current Experience                       |
-| TODO           | TODO         | TODO                                     |
+|         `0x40` |            1 | Weapon Materia Slot 1                    |
+|         `0x41` |            1 | Weapon Materia Slot 2                    |
+|         `0x42` |            1 | Weapon Materia Slot 3                    |
+|         `0x43` |            1 | Weapon Materia Slot 4                    |
+|         `0x44` |            1 | Weapon Materia Slot 5                    |
+|         `0x45` |            1 | Weapon Materia Slot 6                    |
+|         `0x46` |            1 | Weapon Materia Slot 7                    |
+|         `0x47` |            1 | Weapon Materia Slot 8                    |
+|         `0x48` |            1 | Armor Materia Slot 1                     |
+|         `0x49` |            1 | Armor Materia Slot 2                     |
+|         `0x4A` |            1 | Armor Materia Slot 3                     |
+|         `0x4B` |            1 | Armor Materia Slot 4                     |
+|         `0x4C` |            1 | Armor Materia Slot 5                     |
+|         `0x4D` |            1 | Armor Materia Slot 6                     |
+|         `0x4E` |            1 | Armor Materia Slot 7                     |
+|         `0x4F` |            1 | Armor Materia Slot 8                     |
+|         `0x50` |           48 | Unknown 3                                |
+|         `0x80` |            4 | Experience Until Next Level              |
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
