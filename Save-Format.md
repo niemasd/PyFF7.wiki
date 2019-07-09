@@ -117,8 +117,10 @@ For ID bytes between `0x00` and `0x3F`, if the quantity byte is even, the slot c
 
 For example, for the ID byte `0x03`, the "even item" is Ether, and the "odd item" is Mythril Armlet. Thus, if the 2-byte item slot is `0x03` `0x07`, the quantity byte (7) is odd, meaning we have the "odd item" (Mythril Armlet), and the actual quantity is floor(7/2) = 3. Thus, `0x03 0x07` means we have 3 Mythril Armlets.
 
+A database of Final Fantasy VII items can be found in [PyFF7](https://github.com/niemasd/PyFF7/blob/500e152a8c9538e400d7a78ccf8b1582473766c1/PyFF7/__init__.py#L14).
+
 ### Materia Stock
-Each record in the Materia Stock has **4 bytes**, and there are **200 materia slots**, so the Materia Stock is **800 bytes** total. For each materia record, the first byte denotes the materia ID, and the remaining 3 bytes are an unsigned integer representing the materia's AP.
+Each record in the Materia Stock has **4 bytes**, and there are **200 materia slots**, so the Materia Stock is **800 bytes** total. For each materia record, the first byte denotes the materia ID, and the remaining 3 bytes are an unsigned integer representing the materia's AP. A database of Final Fantasy VII materia can be found in [PyFF7](https://github.com/niemasd/PyFF7/blob/500e152a8c9538e400d7a78ccf8b1582473766c1/PyFF7/__init__.py#L316).
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
