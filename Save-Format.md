@@ -13,7 +13,7 @@ With the exception of the PC version of Final Fantasy VII, all save slots start 
 All versions of Final Fantasy VII store the core save slot data in the same format, and it is always exactly **4,340 bytes** in size. All of the following offsets are given such that `0x0000` denotes the start of the Save Slot Data.
 
 | Offset (bytes) | Size (bytes) | Description                               |
-| -------------: | -----------: | :---------------------------------------- |
+| -------------: | -----------: | :-----------------------------------------|
 |       `0x0000` |            2 | Checksum                                  |
 |       `0x0002` |            2 | Unknown 1 (always 0?)                     |
 |       `0x0004` |            1 | Preview: Lead Character's Level           |
@@ -33,6 +33,20 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window  |
 |       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window |
 |       `0x0054` |          132 | Character Record: Cloud                   |
+|       `0x00D8` |          132 | Character Record: Barret                  |
+|       `0x015C` |          132 | Character Record: Tifa                    |
+|       `0x01E0` |          132 | Character Record: Aerith                  |
+|       `0x0264` |          132 | Character Record: Red XIII                |
+|       `0x02E8` |          132 | Character Record: Yuffie                  |
+|       `0x036C` |          132 | Character Record: Cait Sith               |
+|       `0x03F0` |          132 | Character Record: Vincent                 |
+|       `0x0474` |          132 | Character Record: Cid                     |
+|       `0x04F8` |            1 | Party Portrait 1                          |
+|       `0x04F9` |            1 | Party Portrait 2                          |
+|       `0x04FA` |            1 | Party Portrait 3                          |
+|       `0x04FB` |            1 | Blank 1 (`0xFF`)                          |
+|       `0x04FC` |          640 | Item Stock (2 bytes/slot, 320 slots)      |
+|       `0x077C` |          640 | Materia Stock (4 bytes/slot, 200 slots)   |
 | TODO           | TODO         | TODO                                      |
 
 ### Note: "Preview" Items
@@ -95,6 +109,13 @@ Every character has a character record in the following format, and it is always
 |         `0x4F` |            1 | Armor Materia Slot 8                     |
 |         `0x50` |           48 | Unknown 3 (seems to just be `0xFFF...`)  |
 |         `0x80` |            4 | Experience Until Next Level              |
+
+### Item Stock
+Each record in the Item Stock has **2 bytes**, and there are **320 item slots**, so the Item Stock is 640 bytes total. For each item record, the first byte denotes the item ID, and the second byte denotes the item quantity. However, because there are more than 256 items in the game (there are 319, excluding key items), some items share the same ID byte, and the quantity byte is leveraged to identify which of the two possible items it is.
+
+For ID bytes between `0x00` and `0x3F`, if the quantity byte is even, the slot contains the "even item" corresponding to that ID byte, and if the quantity byte is odd, the slot contains the "odd item" corresponding to that ID byte. The actual quantity of the item is the quantity byte divided by 2 (ignore remainder).
+
+For example, for the ID byte `0x03`, the "even item" is Ether, and the "odd item" is Mythril Armlet. Thus, if the 2-byte item slot is `0x03` `0x07`, the quantity byte (7) is odd, meaning we have the "odd item" (Mythril Armlet), and the actual quantity is floor(7/2) = 3. Thus, `0x03 0x07` means we have 3 Mythril Armlets.
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
