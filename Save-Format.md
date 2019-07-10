@@ -61,8 +61,11 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BA4` |            2 | Plot Progression Variable                                 |
 |       `0x0BA6` |            1 | Unknown 8                                                 |
 |       `0x0BA7` |            1 | Love Points: Aerith                                       |
+|       `0x0BA8` |            1 | Love Points: Tifa                                         |
+|       `0x0BA9` |            1 | Love Points: Yuffie                                       |
+|       `0x0BAA` |            1 | Love Points: Barret                                       |
+|       `0x0BAB` |            5 | Unknown 9                                                 |
 | TODO           | TODO         | TODO                                                      |
-
 
 ### Note: "Preview" Items
 Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
