@@ -53,7 +53,16 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0B84` |           16 | Unknown 5                                                 |
 |       `0x0B94` |            2 | Current Map                                               |
 |       `0x0B96` |            2 | Current Location                                          |
+|       `0x0B98` |            2 | Unknown 6                                                 |
+|       `0x0B9A` |            2 | World Map Location: X-Coordinate                          |
+|       `0x0B9C` |            2 | World Map Location: Y-Coordinate                          |
+|       `0x0B9E` |            2 | World Map Location: Z-Coordinate                          |
+|       `0x0BA0` |            4 | Unknown 7                                                 |
+|       `0x0BA4` |            2 | Plot Progression Variable                                 |
+|       `0x0BA6` |            1 | Unknown 8                                                 |
+|       `0x0BA7` |            1 | Love Points: Aerith                                       |
 | TODO           | TODO         | TODO                                                      |
+
 
 ### Note: "Preview" Items
 Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
