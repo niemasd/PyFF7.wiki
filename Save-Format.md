@@ -47,6 +47,12 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x04FB` |            1 | Blank 1 (`0xFF`)                                          |
 |       `0x04FC` |          640 | [Item Stock](#item-stock) (2 bytes/slot, 320 slots)       |
 |       `0x077C` |          800 | [Materia Stock](#materia-stock) (4 bytes/slot, 200 slots) |
+|       `0x0A9C` |          224 | Unknown 4                                                 |
+|       `0x0B7C` |            4 | Total Gil                                                 |
+|       `0x0B80` |            4 | Total Playtime (seconds)                                  |
+|       `0x0B84` |           16 | Unknown 5                                                 |
+|       `0x0B94` |            2 | Current Map                                               |
+|       `0x0B96` |            2 | Current Location                                          |
 | TODO           | TODO         | TODO                                                      |
 
 ### Note: "Preview" Items
