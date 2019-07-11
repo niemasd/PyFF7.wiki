@@ -162,6 +162,19 @@ Every character has a character record in the following format, and it is always
 |         `0x50` |           48 | Unknown 3 (seems to just be `0xFFF...`)         |
 |         `0x80` |            4 | Experience Until Next Level                     |
 
+#### Learned Limit Skills
+The learned limit skills are stored in 16 bits (i.e., 2 bytes) in the following format:
+
+```
+ MSB                                                                        LSB
+[ 0 ][ 0 ][ 0 ][ 0 ][ 0 ][ 0 ][4-1][ 0 ][3-2][3-1][ 0 ][2-2][2-1][ 0 ][1-2][1-1]
+```
+* `MSB` = Most Significant Bit
+* `LSB` = Least Significant Bit
+* `[A-B]` = Limit A-B (i.e., the B-th limit in level A)
+    * For example, `[3-1]` denotes Limit 3-1: the first limit in Limit Level 3
+* `[ 0 ]` = 0 bit
+
 ### Item Stock
 Each record in the Item Stock has **2 bytes**, and there are **320 item slots**, so the Item Stock is **640 bytes** total. For each item record, the first byte denotes the item ID, and the second byte denotes the item quantity. However, because there are more than 256 items in the game (there are 319, excluding key items), some items share the same ID byte, and the quantity byte is leveraged to identify which of the two possible items it is.
 
