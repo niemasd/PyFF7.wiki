@@ -12,68 +12,68 @@ With the exception of the PC version of Final Fantasy VII, all save slots start 
 ## Save Slot Data
 All versions of Final Fantasy VII store the core save slot data in the same format, and it is always exactly **4,340 bytes** in size. All of the following offsets are given such that `0x0000` denotes the start of the Save Slot Data.
 
-| Offset (bytes) | Size (bytes) | Description                                               |
-| -------------: | -----------: | :-------------------------------------------------------- |
-|       `0x0000` |            4 | [Checksum](#computing-the-checksum)                       |
-|       `0x0004` |            1 | Preview: Lead Character's Level                           |
-|       `0x0005` |            1 | Preview: Party Portrait 1                                 |
-|       `0x0006` |            1 | Preview: Party Portrait 2                                 |
-|       `0x0007` |            1 | Preview: Party Portrait 3                                 |
-|       `0x0008` |           16 | Preview: Lead Character's Name                            |
-|       `0x0018` |            2 | Preview: Lead Character's Current HP                      |
-|       `0x001A` |            2 | Preview: Lead Character's Maximum HP                      |
-|       `0x001C` |            2 | Preview: Lead Character's Current MP                      |
-|       `0x001E` |            2 | Preview: Lead Character's Maximum MP                      |
-|       `0x0020` |            4 | Preview: Total Gil                                        |
-|       `0x0024` |            4 | Preview: Total Playtime (seconds)                         |
-|       `0x0028` |           32 | Preview: Save Location                                    |
-|       `0x0048` |            3 | RGB Color of Upper-Left Corner of Window                  |
-|       `0x004B` |            3 | RGB Color of Upper-Right Corner of Window                 |
-|       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window                  |
-|       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window                 |
-|       `0x0054` |          132 | [Character Record](#character-record-data): Cloud         |
-|       `0x00D8` |          132 | [Character Record](#character-record-data): Barret        |
-|       `0x015C` |          132 | [Character Record](#character-record-data): Tifa          |
-|       `0x01E0` |          132 | [Character Record](#character-record-data): Aerith        |
-|       `0x0264` |          132 | [Character Record](#character-record-data): Red XIII      |
-|       `0x02E8` |          132 | [Character Record](#character-record-data): Yuffie        |
-|       `0x036C` |          132 | [Character Record](#character-record-data): Cait Sith     |
-|       `0x03F0` |          132 | [Character Record](#character-record-data): Vincent       |
-|       `0x0474` |          132 | [Character Record](#character-record-data): Cid           |
-|       `0x04F8` |            1 | Party Portrait 1                                          |
-|       `0x04F9` |            1 | Party Portrait 2                                          |
-|       `0x04FA` |            1 | Party Portrait 3                                          |
-|       `0x04FB` |            1 | Blank 1 (`0xFF`)                                          |
-|       `0x04FC` |          640 | [Item Stock](#item-stock) (2 bytes/slot, 320 slots)       |
-|       `0x077C` |          800 | [Materia Stock](#materia-stock) (4 bytes/slot, 200 slots) |
-|       `0x0A9C` |          192 | Materia Stolen by Yuffie (4 bytes/slot, 48 slots)         |
-|       `0x0A9C` |           32 | Unknown 4 (all `0xFF`?)                                   |
-|       `0x0B7C` |            4 | Total Gil                                                 |
-|       `0x0B80` |            4 | Total Playtime (seconds)                                  |
-|       `0x0B84` |            4 | Countdown Timer (seconds)                                 |
-|       `0x0B88` |           12 | Unknown 5                                                 |
-|       `0x0B94` |            2 | Current Module (1 = Field, 3 = World Map)                 |
-|       `0x0B96` |            2 | Current Location                                          |
-|       `0x0B98` |            2 | Blank 2 (`0xFFFF`)                                        |
-|       `0x0B9A` |            2 | World Map Location: X-Coordinate                          |
-|       `0x0B9C` |            2 | World Map Location: Y-Coordinate                          |
-|       `0x0B9E` |            2 | World Map Location: Z-Coordinate                          |
-|       `0x0BA0` |            4 | Unknown 7                                                 |
-|       `0x0BA4` |            2 | Plot Progression Variable                                 |
-|       `0x0BA6` |            1 | Unknown 8                                                 |
-|       `0x0BA7` |            1 | Love Points: Aerith                                       |
-|       `0x0BA8` |            1 | Love Points: Tifa                                         |
-|       `0x0BA9` |            1 | Love Points: Yuffie                                       |
-|       `0x0BAA` |            1 | Love Points: Barret                                       |
-|       `0x0BAB` |            9 | Unknown 9                                                 |
-|       `0x0BB4` |            1 | Game Timer: Hours                                         |
-|       `0x0BB5` |            1 | Game Timer: Minutes                                       |
-|       `0x0BB6` |            1 | Game Timer: Seconds                                       |
-|       `0x0BB7` |            1 | Game Timer: Tenths                                        |
-|       `0x0BB8` |            4 | Unknown 10                                                |
-|       `0x0BBC` |            2 | Number of Battles                                         |
-|       `0x0BBE` |            2 | Number of Escapes                                         |
-| TODO           | TODO         | TODO                                                      |
+| Offset (bytes) | Size (bytes) | Description                                                           |
+| -------------: | -----------: | :-------------------------------------------------------------------- |
+|       `0x0000` |            4 | [Checksum](#computing-the-checksum)                                   |
+|       `0x0004` |            1 | Preview: Lead Character's Level                                       |
+|       `0x0005` |            1 | Preview: Party Portrait 1                                             |
+|       `0x0006` |            1 | Preview: Party Portrait 2                                             |
+|       `0x0007` |            1 | Preview: Party Portrait 3                                             |
+|       `0x0008` |           16 | Preview: Lead Character's Name                                        |
+|       `0x0018` |            2 | Preview: Lead Character's Current HP                                  |
+|       `0x001A` |            2 | Preview: Lead Character's Maximum HP                                  |
+|       `0x001C` |            2 | Preview: Lead Character's Current MP                                  |
+|       `0x001E` |            2 | Preview: Lead Character's Maximum MP                                  |
+|       `0x0020` |            4 | Preview: Total Gil                                                    |
+|       `0x0024` |            4 | Preview: Total Playtime (seconds)                                     |
+|       `0x0028` |           32 | Preview: Save Location                                                |
+|       `0x0048` |            3 | RGB Color of Upper-Left Corner of Window                              |
+|       `0x004B` |            3 | RGB Color of Upper-Right Corner of Window                             |
+|       `0x004E` |            3 | RGB Color of Lower-Left Corner of Window                              |
+|       `0x0051` |            3 | RGB Color of Lower_Right Corner of Window                             |
+|       `0x0054` |          132 | [Character Record](#character-record-data): Cloud                     |
+|       `0x00D8` |          132 | [Character Record](#character-record-data): Barret                    |
+|       `0x015C` |          132 | [Character Record](#character-record-data): Tifa                      |
+|       `0x01E0` |          132 | [Character Record](#character-record-data): Aerith                    |
+|       `0x0264` |          132 | [Character Record](#character-record-data): Red XIII                  |
+|       `0x02E8` |          132 | [Character Record](#character-record-data): Yuffie                    |
+|       `0x036C` |          132 | [Character Record](#character-record-data): Cait Sith                 |
+|       `0x03F0` |          132 | [Character Record](#character-record-data): Vincent                   |
+|       `0x0474` |          132 | [Character Record](#character-record-data): Cid                       |
+|       `0x04F8` |            1 | Party Portrait 1                                                      |
+|       `0x04F9` |            1 | Party Portrait 2                                                      |
+|       `0x04FA` |            1 | Party Portrait 3                                                      |
+|       `0x04FB` |            1 | Blank 1 (`0xFF`)                                                      |
+|       `0x04FC` |          640 | [Item Stock](#item-stock) (2 bytes/slot, 320 slots)                   |
+|       `0x077C` |          800 | [Materia Stock](#materia-stock) (4 bytes/slot, 200 slots)             |
+|       `0x0A9C` |          192 | Materia Stolen by Yuffie (4 bytes/slot, 48 slots)                     |
+|       `0x0A9C` |           32 | Unknown 4 (all `0xFF`?)                                               |
+|       `0x0B7C` |            4 | Total Gil                                                             |
+|       `0x0B80` |            4 | Total Playtime (seconds)                                              |
+|       `0x0B84` |            4 | Countdown Timer (seconds)                                             |
+|       `0x0B88` |            8 | Unknown 5                                                             |
+|       `0x0B90` |            6 | Current Module (`0x000000000100`: Field, `0x020000000300`: World Map) |
+|       `0x0B96` |            2 | Current Location                                                      |
+|       `0x0B98` |            2 | Blank 2 (`0xFFFF`)                                                    |
+|       `0x0B9A` |            2 | World Map Location: X-Coordinate                                      |
+|       `0x0B9C` |            2 | World Map Location: Y-Coordinate                                      |
+|       `0x0B9E` |            2 | World Map Location: Z-Coordinate                                      |
+|       `0x0BA0` |            4 | Unknown 7                                                             |
+|       `0x0BA4` |            2 | Plot Progression Variable                                             |
+|       `0x0BA6` |            1 | Unknown 8                                                             |
+|       `0x0BA7` |            1 | Love Points: Aerith                                                   |
+|       `0x0BA8` |            1 | Love Points: Tifa                                                     |
+|       `0x0BA9` |            1 | Love Points: Yuffie                                                   |
+|       `0x0BAA` |            1 | Love Points: Barret                                                   |
+|       `0x0BAB` |            9 | Unknown 9                                                             |
+|       `0x0BB4` |            1 | Game Timer: Hours                                                     |
+|       `0x0BB5` |            1 | Game Timer: Minutes                                                   |
+|       `0x0BB6` |            1 | Game Timer: Seconds                                                   |
+|       `0x0BB7` |            1 | Game Timer: Tenths                                                    |
+|       `0x0BB8` |            4 | Unknown 10                                                            |
+|       `0x0BBC` |            2 | Number of Battles                                                     |
+|       `0x0BBE` |            2 | Number of Escapes                                                     |
+| TODO           | TODO         | TODO                                                                  |
 
 ### Note: "Preview" Items
 Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
