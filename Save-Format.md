@@ -14,8 +14,7 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 
 | Offset (bytes) | Size (bytes) | Description                                               |
 | -------------: | -----------: | :-------------------------------------------------------- |
-|       `0x0000` |            2 | [Checksum](#computing-the-checksum)                       |
-|       `0x0002` |            2 | Unknown 1 (always 0?)                                     |
+|       `0x0000` |            4 | [Checksum](#computing-the-checksum)                       |
 |       `0x0004` |            1 | Preview: Lead Character's Level                           |
 |       `0x0005` |            1 | Preview: Party Portrait 1                                 |
 |       `0x0006` |            1 | Preview: Party Portrait 2                                 |
@@ -78,7 +77,7 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 Note that items starting with "Preview:" are purely cosmetic (they appear in the preview in the save menu), and only changing these will not impact the game.
 
 ### Computing the Checksum
-Recall that the first two bytes of a save slot are the checksum. [This post](http://forums.qhimm.com/index.php?topic=4211.msg60545#msg60545) describes how to calculate it. I will summarize here once I figure it out.
+Recall that the first 4 bytes of a save slot are the checksum. [This post](http://forums.qhimm.com/index.php?topic=4211.msg60545#msg60545) describes how to calculate it. I will summarize here once I figure it out. I have edited the original source code [here](https://github.com/niemasd/ff7-save-checksum).
 
 ### Character Record Data
 Every character has a character record in the following format, and it is always exactly **132 bytes** in size. All of the following offsets are given such that `0x00` denotes the start of the character record.
