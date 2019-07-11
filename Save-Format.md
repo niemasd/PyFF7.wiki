@@ -130,7 +130,7 @@ Every character has a character record in the following format, and it is always
 |         `0x1F` |            1 | Character Flags (`0x10`: Sadness, `0x20`: Fury) |
 |         `0x20` |            1 | Character Order (`0xFF`: Normal, `0xFE`: Back)  |
 |         `0x21` |            1 | Level Progress (0-63; <4 hidden by game GUI)    |
-|         `0x22` |            2 | Learned Limit Skills                            |
+|         `0x22` |            2 | [Learned Limit Skills](#learned-limit-skills)   |
 |         `0x24` |            2 | Number of Kills                                 |
 |         `0x26` |            2 | Number of Limit 1-1 Uses                        |
 |         `0x28` |            2 | Number of Limit 2-1 Uses                        |
