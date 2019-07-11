@@ -105,60 +105,62 @@ To fix the checksums of every save slot in a Final Fantasy VII save file, you ca
 ### Character Record Data
 Every character has a character record in the following format, and it is always exactly **132 bytes** in size. All of the following offsets are given such that `0x00` denotes the start of the character record.
 
-| Offset (bytes) | Size (bytes) | Description                              |
-| -------------: | -----------: | :--------------------------------------- |
-|         `0x00` |            1 | Vincent → Sephiroth Flag                 |
-|         `0x01` |            1 | Level (0-99)                             |
-|         `0x02` |            1 | Strength (0-255)                         |
-|         `0x03` |            1 | Vitality (0-255)                         |
-|         `0x04` |            1 | Magic (0-255)                            |
-|         `0x05` |            1 | Spirit (0-255)                           |
-|         `0x06` |            1 | Dexterity (0-255)                        |
-|         `0x07` |            1 | Luck (0-255)                             |
-|         `0x08` |            1 | Strength Bonus (from Power Source)       |
-|         `0x09` |            1 | Vitality Bonus (from Guard Source)       |
-|         `0x0A` |            1 | Magic Bonus (from Magic Source)          |
-|         `0x0B` |            1 | Spirit Bonus (from Mind Source)          |
-|         `0x0C` |            1 | Dexterity Bonus (from Speed Source)      |
-|         `0x0D` |            1 | Luck Bonus (from Luck Source)            |
-|         `0x0E` |            1 | Current Limit Level (1-4)                |
-|         `0x0F` |            1 | Limit Bar (0 = empty, 255 = Limit Break) |
-|         `0x10` |           12 | Character Name                           |
-|         `0x1C` |            1 | Equipped Weapon                          |
-|         `0x1D` |            1 | Equipped Armor                           |
-|         `0x1E` |            1 | Equipped Accessory                       |
-|         `0x1F` |            3 | Character Flags                          |
-|         `0x22` |            2 | Learned Limit Skills                     |
-|         `0x24` |            2 | Number of Kills                          |
-|         `0x26` |            2 | Number of Limit 1-1 Uses                 |
-|         `0x28` |            2 | Number of Limit 2-1 Uses                 |
-|         `0x2A` |            2 | Number of Limit 3-1 Uses                 |
-|         `0x2C` |            2 | Current HP                               |
-|         `0x2E` |            2 | Base HP (before materia)                 |
-|         `0x30` |            2 | Current MP                               |
-|         `0x32` |            2 | Base MP (before materia)                 |
-|         `0x34` |            4 | Unknown 2                                |
-|         `0x38` |            2 | Maximum HP (after materia)               |
-|         `0x3A` |            2 | Maximum HP (after materia)               |
-|         `0x3C` |            4 | Current Experience                       |
-|         `0x40` |            1 | Weapon Materia Slot 1                    |
-|         `0x41` |            1 | Weapon Materia Slot 2                    |
-|         `0x42` |            1 | Weapon Materia Slot 3                    |
-|         `0x43` |            1 | Weapon Materia Slot 4                    |
-|         `0x44` |            1 | Weapon Materia Slot 5                    |
-|         `0x45` |            1 | Weapon Materia Slot 6                    |
-|         `0x46` |            1 | Weapon Materia Slot 7                    |
-|         `0x47` |            1 | Weapon Materia Slot 8                    |
-|         `0x48` |            1 | Armor Materia Slot 1                     |
-|         `0x49` |            1 | Armor Materia Slot 2                     |
-|         `0x4A` |            1 | Armor Materia Slot 3                     |
-|         `0x4B` |            1 | Armor Materia Slot 4                     |
-|         `0x4C` |            1 | Armor Materia Slot 5                     |
-|         `0x4D` |            1 | Armor Materia Slot 6                     |
-|         `0x4E` |            1 | Armor Materia Slot 7                     |
-|         `0x4F` |            1 | Armor Materia Slot 8                     |
-|         `0x50` |           48 | Unknown 3 (seems to just be `0xFFF...`)  |
-|         `0x80` |            4 | Experience Until Next Level              |
+| Offset (bytes) | Size (bytes) | Description                                     |
+| -------------: | -----------: | :---------------------------------------------- |
+|         `0x00` |            1 | Vincent → Sephiroth Flag                        |
+|         `0x01` |            1 | Level (0-99)                                    |
+|         `0x02` |            1 | Strength (0-255)                                |
+|         `0x03` |            1 | Vitality (0-255)                                |
+|         `0x04` |            1 | Magic (0-255)                                   |
+|         `0x05` |            1 | Spirit (0-255)                                  |
+|         `0x06` |            1 | Dexterity (0-255)                               |
+|         `0x07` |            1 | Luck (0-255)                                    |
+|         `0x08` |            1 | Strength Bonus (from Power Source)              |
+|         `0x09` |            1 | Vitality Bonus (from Guard Source)              |
+|         `0x0A` |            1 | Magic Bonus (from Magic Source)                 |
+|         `0x0B` |            1 | Spirit Bonus (from Mind Source)                 |
+|         `0x0C` |            1 | Dexterity Bonus (from Speed Source)             |
+|         `0x0D` |            1 | Luck Bonus (from Luck Source)                   |
+|         `0x0E` |            1 | Current Limit Level (1-4)                       |
+|         `0x0F` |            1 | Limit Bar (0 = empty, 255 = Limit Break)        |
+|         `0x10` |           12 | Character Name                                  |
+|         `0x1C` |            1 | Equipped Weapon                                 |
+|         `0x1D` |            1 | Equipped Armor                                  |
+|         `0x1E` |            1 | Equipped Accessory                              |
+|         `0x1F` |            1 | Character Flags (`0x10`: Sadness, `0x20`: Fury) |
+|         `0x20` |            1 | Character Order (`0xFF`: Normal, `0xFE`: Back)  |
+|         `0x21` |            1 | Level Progress (0-63; <4 hidden by game GUI)    |
+|         `0x22` |            2 | Learned Limit Skills                            |
+|         `0x24` |            2 | Number of Kills                                 |
+|         `0x26` |            2 | Number of Limit 1-1 Uses                        |
+|         `0x28` |            2 | Number of Limit 2-1 Uses                        |
+|         `0x2A` |            2 | Number of Limit 3-1 Uses                        |
+|         `0x2C` |            2 | Current HP                                      |
+|         `0x2E` |            2 | Base HP (before materia)                        |
+|         `0x30` |            2 | Current MP                                      |
+|         `0x32` |            2 | Base MP (before materia)                        |
+|         `0x34` |            4 | Unknown 2                                       |
+|         `0x38` |            2 | Maximum HP (after materia)                      |
+|         `0x3A` |            2 | Maximum HP (after materia)                      |
+|         `0x3C` |            4 | Current Experience                              |
+|         `0x40` |            1 | Weapon Materia Slot 1                           |
+|         `0x41` |            1 | Weapon Materia Slot 2                           |
+|         `0x42` |            1 | Weapon Materia Slot 3                           |
+|         `0x43` |            1 | Weapon Materia Slot 4                           |
+|         `0x44` |            1 | Weapon Materia Slot 5                           |
+|         `0x45` |            1 | Weapon Materia Slot 6                           |
+|         `0x46` |            1 | Weapon Materia Slot 7                           |
+|         `0x47` |            1 | Weapon Materia Slot 8                           |
+|         `0x48` |            1 | Armor Materia Slot 1                            |
+|         `0x49` |            1 | Armor Materia Slot 2                            |
+|         `0x4A` |            1 | Armor Materia Slot 3                            |
+|         `0x4B` |            1 | Armor Materia Slot 4                            |
+|         `0x4C` |            1 | Armor Materia Slot 5                            |
+|         `0x4D` |            1 | Armor Materia Slot 6                            |
+|         `0x4E` |            1 | Armor Materia Slot 7                            |
+|         `0x4F` |            1 | Armor Materia Slot 8                            |
+|         `0x50` |           48 | Unknown 3 (seems to just be `0xFFF...`)         |
+|         `0x80` |            4 | Experience Until Next Level                     |
 
 ### Item Stock
 Each record in the Item Stock has **2 bytes**, and there are **320 item slots**, so the Item Stock is **640 bytes** total. For each item record, the first byte denotes the item ID, and the second byte denotes the item quantity. However, because there are more than 256 items in the game (there are 319, excluding key items), some items share the same ID byte, and the quantity byte is leveraged to identify which of the two possible items it is.
