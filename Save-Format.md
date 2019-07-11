@@ -64,7 +64,7 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BA2` |            1 | Encounter Timer: Offset                                               |
 |       `0x0BA3` |            1 | Blank 3 (`0x00`)                                                      |
 |       `0x0BA4` |            2 | Plot Progression Variable                                             |
-|       `0x0BA6` |            1 | Unknown 8                                                             |
+|       `0x0BA6` |            1 | Yuffie's Initial Level (must be 0 before she joins the party)         |
 |       `0x0BA7` |            1 | Love Points: Aerith                                                   |
 |       `0x0BA8` |            1 | Love Points: Tifa                                                     |
 |       `0x0BA9` |            1 | Love Points: Yuffie                                                   |
