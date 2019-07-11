@@ -60,7 +60,9 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0B9C` |            2 | Map Location: Y-Coordinate (signed)                                   |
 |       `0x0B9E` |            2 | Map Location: Triangle ID                                             |
 |       `0x0BA0` |            1 | Direction of Player Model on Map                                      |
-|       `0x0BA1` |            3 | Unknown 7                                                             |
+|       `0x0BA1` |            1 | Encounter Timer: Step ID / Seed                                       |
+|       `0x0BA2` |            1 | Encounter Timer: Offset                                               |
+|       `0x0BA3` |            1 | Blank 3 (`0x00`)                                                      |
 |       `0x0BA4` |            2 | Plot Progression Variable                                             |
 |       `0x0BA6` |            1 | Unknown 8                                                             |
 |       `0x0BA7` |            1 | Love Points: Aerith                                                   |
