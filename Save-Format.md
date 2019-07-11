@@ -14,7 +14,7 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 
 | Offset (bytes) | Size (bytes) | Description                                               |
 | -------------: | -----------: | :-------------------------------------------------------- |
-|       `0x0000` |            2 | Checksum                                                  |
+|       `0x0000` |            2 | [Checksum](#computing-the-checksum)                       |
 |       `0x0002` |            2 | Unknown 1 (always 0?)                                     |
 |       `0x0004` |            1 | Preview: Lead Character's Level                           |
 |       `0x0005` |            1 | Preview: Party Portrait 1                                 |
