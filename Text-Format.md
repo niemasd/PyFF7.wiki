@@ -1,0 +1,1 @@
+TODO http://wiki.ffrtt.ru/index.php/FF7/FF_Text
