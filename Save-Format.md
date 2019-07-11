@@ -51,7 +51,8 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0B7C` |            4 | Total Gil                                                             |
 |       `0x0B80` |            4 | Total Playtime (seconds)                                              |
 |       `0x0B84` |            4 | Countdown Timer (seconds)                                             |
-|       `0x0B88` |            8 | Unknown 5                                                             |
+|       `0x0B88` |            4 | Total Playtime Seconds Fraction (1/65535 seconds)                     |
+|       `0x0B8C` |            4 | Countdown Timer Seconds Fraction (1/65535 seconds)                    |
 |       `0x0B90` |            6 | Current Module (`0x000000000100`: Field, `0x020000000300`: World Map) |
 |       `0x0B96` |            2 | Current Location                                                      |
 |       `0x0B98` |            2 | Blank 2 (`0xFFFF`)                                                    |
