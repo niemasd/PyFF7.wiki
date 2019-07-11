@@ -56,9 +56,9 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0B90` |            6 | Current Module (`0x000000000100`: Field, `0x020000000300`: World Map) |
 |       `0x0B96` |            2 | Current Location                                                      |
 |       `0x0B98` |            2 | Blank 2 (`0xFFFF`)                                                    |
-|       `0x0B9A` |            2 | World Map Location: X-Coordinate                                      |
-|       `0x0B9C` |            2 | World Map Location: Y-Coordinate                                      |
-|       `0x0B9E` |            2 | World Map Location: Z-Coordinate                                      |
+|       `0x0B9A` |            2 | World Map Location: X-Coordinate (signed)                             |
+|       `0x0B9C` |            2 | World Map Location: Y-Coordinate (signed)                             |
+|       `0x0B9E` |            2 | World Map Location: Triangle ID                                       |
 |       `0x0BA0` |            4 | Unknown 7                                                             |
 |       `0x0BA4` |            2 | Plot Progression Variable                                             |
 |       `0x0BA6` |            1 | Unknown 8                                                             |
