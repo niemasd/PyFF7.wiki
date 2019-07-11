@@ -173,6 +173,7 @@ The learned limit skills are stored in 16 bits (i.e., 2 bytes) in the following 
 * `LSB` = Least Significant Bit
 * `[A-B]` = Limit A-B (i.e., the B-th limit in level A)
     * For example, `[3-1]` denotes Limit 3-1: the first limit in Limit Level 3
+    * 1 = learned, 0 = not learned
 * `[ 0 ]` = 0 bit
 
 ### Item Stock
