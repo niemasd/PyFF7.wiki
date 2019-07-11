@@ -20,4 +20,5 @@
     * [RSD Format](RSD-Format)
     * [Save Format](Save-Format)
     * [TEX Format](TEX-Format)
+    * [Text Format](Text-Format)
     * [TMD Format](TMD-Format)
