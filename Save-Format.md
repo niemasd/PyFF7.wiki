@@ -73,10 +73,10 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BAC` |            1 | Temporary Party Placeholder: Character 2                              |
 |       `0x0BAD` |            1 | Temporary Party Placeholder: Character 3                              |
 |       `0x0BAE` |            6 | Unknown 9 (all `0x00`?)                                               |
-|       `0x0BB4` |            1 | Game Timer: Hours                                                     |
-|       `0x0BB5` |            1 | Game Timer: Minutes                                                   |
-|       `0x0BB6` |            1 | Game Timer: Seconds                                                   |
-|       `0x0BB7` |            1 | Game Timer: Tenths                                                    |
+|       `0x0BB4` |            1 | Game Timer: Hours (0-255)                                             |
+|       `0x0BB5` |            1 | Game Timer: Minutes (0-60)                                            |
+|       `0x0BB6` |            1 | Game Timer: Seconds (0-60)                                            |
+|       `0x0BB7` |            1 | Game Timer: Frames (0-30)                                             |
 |       `0x0BB8` |            4 | Unknown 10                                                            |
 |       `0x0BBC` |            2 | Number of Battles                                                     |
 |       `0x0BBE` |            2 | Number of Escapes                                                     |
