@@ -77,7 +77,7 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BB5` |            1 | Game Timer: Minutes                                                   |
 |       `0x0BB6` |            1 | Game Timer: Seconds                                                   |
 |       `0x0BB7` |            1 | Game Timer: Tenths                                                    |
-|       `0x0BB8` |            4 | Unknown 10                                                            |
+|       `0x0BB8` |            4 | Unknown 10 (all `0x00`?)                                              |
 |       `0x0BBC` |            2 | Number of Battles                                                     |
 |       `0x0BBE` |            2 | Number of Escapes                                                     |
 | TODO           | TODO         | TODO                                                                  |
