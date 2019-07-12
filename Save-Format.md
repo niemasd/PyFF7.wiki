@@ -185,7 +185,7 @@ Each record in the Materia Stock has **4 bytes**, and there are **200 materia sl
 At various points in the game, menu items can be (in)visible or (un)locked. Specifically, the Materia and PHS menu items are invisible at the beginning of the game (Materia is made visible first, followed later by PHS), and at parts of the game in which you can't switch characters, the PHS menu item is visible but is locked. For the Visible Menu Items bytes, 1 = visible and 0 = invisible. For the Locked Menu Items bytes, 1 = locked and 0 = unlocked. The order of the bits is as follows (for both Visible Menu Items and Locked Menu Items):
 
 ```
- MSB                                                                        LSB
+ MSB                                                                                            LSB
 [ 0 ][ 0 ][ 0 ][ 0 ][ 0 ][ 0 ][Save][PHS][Config][Limit][Order][Status][Equip][Materia][Magic][Item]
 ```
 * `MSB` = Most Significant Bit
