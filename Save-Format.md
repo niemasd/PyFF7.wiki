@@ -50,9 +50,9 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0A9C` |           32 | Unknown 4 (all `0xFF`?)                                               |
 |       `0x0B7C` |            4 | Total Gil                                                             |
 |       `0x0B80` |            4 | Total Playtime (seconds)                                              |
-|       `0x0B84` |            4 | Countdown Timer (seconds)                                             |
+|       `0x0B84` |            4 | Countdown (seconds)                                                   |
 |       `0x0B88` |            4 | Total Playtime Seconds Fraction (1/65535 seconds)                     |
-|       `0x0B8C` |            4 | Countdown Timer Seconds Fraction (1/65535 seconds)                    |
+|       `0x0B8C` |            4 | Countdown Seconds Fraction (1/65535 seconds)                          |
 |       `0x0B90` |            6 | Current Module (`0x000000000100`: Field, `0x020000000300`: World Map) |
 |       `0x0B96` |            2 | Current Location                                                      |
 |       `0x0B98` |            2 | Blank 2 (`0xFFFF`)                                                    |
@@ -77,7 +77,10 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BB5` |            1 | Game Timer: Minutes (0-60)                                            |
 |       `0x0BB6` |            1 | Game Timer: Seconds (0-60)                                            |
 |       `0x0BB7` |            1 | Game Timer: Frames (0-30)                                             |
-|       `0x0BB8` |            4 | Unknown 10                                                            |
+|       `0x0BB8` |            1 | Countdown Timer: Hours (0-255)                                        |
+|       `0x0BB9` |            1 | Countdown Timer: Minutes (0-60)                                       |
+|       `0x0BBA` |            1 | Countdown Timer: Seconds (0-60)                                       |
+|       `0x0BBB` |            1 | Countdown Timer: Frames (0-30)                                        |
 |       `0x0BBC` |            2 | Number of Battles                                                     |
 |       `0x0BBE` |            2 | Number of Escapes                                                     |
 | TODO           | TODO         | TODO                                                                  |
