@@ -69,7 +69,10 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BA8` |            1 | Love Points: Tifa                                                     |
 |       `0x0BA9` |            1 | Love Points: Yuffie                                                   |
 |       `0x0BAA` |            1 | Love Points: Barret                                                   |
-|       `0x0BAB` |            9 | Unknown 9                                                             |
+|       `0x0BAB` |            1 | Temporary Party Placeholder: Character 1                              |
+|       `0x0BAC` |            1 | Temporary Party Placeholder: Character 2                              |
+|       `0x0BAD` |            1 | Temporary Party Placeholder: Character 3                              |
+|       `0x0BAE` |            6 | Unknown 9                                                             |
 |       `0x0BB4` |            1 | Game Timer: Hours                                                     |
 |       `0x0BB5` |            1 | Game Timer: Minutes                                                   |
 |       `0x0BB6` |            1 | Game Timer: Seconds                                                   |
