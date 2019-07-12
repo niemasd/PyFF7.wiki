@@ -83,6 +83,8 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BBB` |            1 | Countdown Timer: Frames (0-30)                                        |
 |       `0x0BBC` |            2 | Number of Battles                                                     |
 |       `0x0BBE` |            2 | Number of Escapes                                                     |
+|       `0x0BC0` |            2 | [Visible Menu Items](#menu-items)                                     |
+|       `0x0BC2` |            2 | [Locked Menu Items](#menu-items)                                      |
 | TODO           | TODO         | TODO                                                                  |
 
 ### Note: "Preview" Items
@@ -178,6 +180,17 @@ A database of Final Fantasy VII items can be found in [PyFF7](https://github.com
 
 ### Materia Stock
 Each record in the Materia Stock has **4 bytes**, and there are **200 materia slots**, so the Materia Stock is **800 bytes** total. For each materia record, the first byte denotes the materia ID, and the remaining 3 bytes are an unsigned integer representing the materia's AP. A database of Final Fantasy VII materia can be found in [PyFF7](https://github.com/niemasd/PyFF7/blob/500e152a8c9538e400d7a78ccf8b1582473766c1/PyFF7/__init__.py#L316).
+
+### Menu Items
+At various points in the game, menu items can be (in)visible or (un)locked. Specifically, the Materia and PHS menu items are invisible at the beginning of the game (Materia is made visible first, followed later by PHS), and at parts of the game in which you can't switch characters, the PHS menu item is visible but is locked. For the Visible Menu Items bytes, 1 = visible and 0 = invisible. For the Locked Menu Items bytes, 1 = locked and 0 = unlocked. The order of the bits is as follows (for both Visible Menu Items and Locked Menu Items):
+
+```
+ MSB                                                                        LSB
+[ 0 ][ 0 ][ 0 ][ 0 ][ 0 ][ 0 ][Save][PHS][Config][Limit][Order][Status][Equip][Materia][Magic][Item]
+```
+* `MSB` = Most Significant Bit
+* `LSB` = Least Significant Bit
+* `[ 0 ]` = 0 bit
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
