@@ -85,6 +85,8 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BBE` |            2 | Number of Escapes                                                     |
 |       `0x0BC0` |            2 | [Visible Menu Items](#menu-items)                                     |
 |       `0x0BC2` |            2 | [Locked Menu Items](#menu-items)                                      |
+|       `0x0BC4` |            4 | Unknown 10 (always `0x00`?)                                           |
+|       `0x0BC8` |            1 | Field Items: Sector 7 Train Graveyard                                 |
 | TODO           | TODO         | TODO                                                                  |
 
 ### Note: "Preview" Items
@@ -191,6 +193,25 @@ At various points in the game, menu items can be (in)visible or (un)locked. Spec
 * `MSB` = Most Significant Bit
 * `LSB` = Least Significant Bit
 * `[ 0 ]` = 0 bit
+
+### Field Items
+The field items flags for any location are a single byte, where each bit represents a specific item that can be found. A bit value of 1 means the item has been picked up, and a bit value of 0 means it has not been picked up.
+
+#### Sector 7 Train Graveyard
+```
+MSB                  LSB
+[H][G][F][E][D][C][B][A]
+```
+* `MSB` = Most Significant Bit
+* `LSB` = Least Significant Bit
+* `A` = Hi-Potion (mds7st1 / Barrel 1)
+* `B` = Echo Screen (mds7st1 / Barrel 2)
+* `C` = Potion (mds7st2 / Floor 2)
+* `D` = Ether (mds7st2 / Floor 3)
+* `E` = Hi-Potion (mds7st1 / Roof Train 1)
+* `F` = Potion (mds7st1 / Inside Train 2)
+* `G` = Potion (mds7st1 / Floor 1)
+* `H` = Hi-Potion (mds7st2 / Roof Train 2)
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
