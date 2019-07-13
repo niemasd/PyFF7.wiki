@@ -86,7 +86,7 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BC0` |            2 | [Visible Menu Items](#menu-items)                                     |
 |       `0x0BC2` |            2 | [Locked Menu Items](#menu-items)                                      |
 |       `0x0BC4` |            4 | Unknown 10 (always `0x00`?)                                           |
-|       `0x0BC8` |            1 | Field Items: Sector 7 Train Graveyard                                 |
+|       `0x0BC8` |            1 | Field Items: [Sector 7 Train Graveyard](#sector-7-train-graveyard)    |
 | TODO           | TODO         | TODO                                                                  |
 
 ### Note: "Preview" Items
