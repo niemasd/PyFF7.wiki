@@ -88,6 +88,7 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BC4` |            4 | Unknown 10 (always `0x00`?)                                           |
 |       `0x0BC8` |            1 | Field Items: [Sector 7 Train Graveyard](#sector-7-train-graveyard)    |
 |       `0x0BC9` |            1 | Field Items: [Great Glacier](#great-glacier)                          |
+|       `0x0BCA` |           10 | Unknown 11 (all `0x00`?)                                              |
 | TODO           | TODO         | TODO                                                                  |
 
 ### Note: "Preview" Items
