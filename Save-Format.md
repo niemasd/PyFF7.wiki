@@ -86,8 +86,8 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BC0` |            2 | [Visible Menu Items](#menu-items)                                     |
 |       `0x0BC2` |            2 | [Locked Menu Items](#menu-items)                                      |
 |       `0x0BC4` |            4 | Unknown 10 (always `0x00`?)                                           |
-|       `0x0BC8` |            1 | [Field Items 1: Sector 7 Train Graveyard](#field-items-2)             |
-|       `0x0BC9` |            1 | [Field Items 2: Great Glacier](#field-items-1)                        |
+|       `0x0BC8` |            1 | [Field Items 1](#field-items-1)                                       |
+|       `0x0BC9` |            1 | [Field Items 2](#field-items-2)                                       |
 |       `0x0BCA` |           10 | Unknown 11 (all `0x00`?)                                              |
 | TODO           | TODO         | TODO                                                                  |
 
@@ -207,6 +207,7 @@ The field items flags for any location are a single byte, where each bit represe
 * `LSB` = Least Significant Bit
 
 #### Field Items 1
+* This seems to be the Train Graveyard
 * `[ A ]` = Hi-Potion ([mds7st1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st1) / Barrel 1)
 * `[ B ]` = Echo Screen ([mds7st1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st1) / Barrel 2)
 * `[ C ]` = Potion ([mds7st2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st2) / Floor 2)
@@ -217,19 +218,15 @@ The field items flags for any location are a single byte, where each bit represe
 * `[ H ]` = Hi-Potion ([mds7st2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st2) / Roof Train 2)
 
 #### Field Items 2
-```
- MSB                                LSB
-[ 0 ][ 0 ][ F ][ E ][ D ][ C ][ B ][ A ]
-```
-* `MSB` = Most Significant Bit
-* `LSB` = Least Significant Bit
-* `[ 0 ]` = 0 bit
+* This seems to be the Great Glacier
 * `[ A ]` = Elixir ([hyou8_2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=H#hyou8_2)/tr00/s1)
 * `[ B ]` = Potion ([hyou5_1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=H#hyou5_1)/tr00/s1)
 * `[ C ]` = Safety Bit ([hyou5_3](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=H#hyou5_3)/trbox/s1)
 * `[ D ]` = Mind Source ([hyou2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=H#hyou2)/trbox/s1)
 * `[ E ]` = Sneak Glove ([mkt_w](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mkt_w)/event/s1)
 * `[ F ]` = Premium Heart ([mkt_ia](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mkt_ia)/event/s3, [mkt_ia](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mkt_ia)/line00/s4)
+* `[ G ]` = `0x00` (None)
+* `[ H ]` = `0x00` (None)
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
