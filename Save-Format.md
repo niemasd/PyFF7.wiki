@@ -89,6 +89,9 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BC8` |            1 | [Field Items 1](#field-items-1)                                       |
 |       `0x0BC9` |            1 | [Field Items 2](#field-items-2)                                       |
 |       `0x0BCA` |           10 | Unknown 11 (all `0x00`?)                                              |
+|       `0x0BD4` |            1 | [Field Items 3](#field-items-3)                                       |
+|       `0x0BD5` |            1 | [Field Items 4](#field-items-4)                                       |
+|       `0x0BD6` |           14 | Unknown 12                                                            |
 | TODO           | TODO         | TODO                                                                  |
 
 ### Note: "Preview" Items
@@ -227,6 +230,26 @@ The field items flags for any location are a single byte, where each bit represe
 * `[ F ]` = Premium Heart ([mkt_ia](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mkt_ia)/event/s3, [mkt_ia](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mkt_ia)/line00/s4)
 * `[ G ]` = `0x00` (None)
 * `[ H ]` = `0x00` (None)
+
+#### Field Items 3
+* `[ A ]` = Potion ([md8_3](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#md8_3)/p/s1)
+* `[ B ]` = Potion + Phoenix Down ([ealin_2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=E#ealin_2)/zu/s1)
+* `[ C ]` = Ether ([eals_1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=E#eals_1)/p/s1)
+* `[ D ]` = Cover Materia ([eals_1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=E#eals_1)/mp/s1)
+* `[ E ]` = Choco-Mog Summon ([farm](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=F#farm)/dancer/s1)
+* `[ F ]` = Sense Materia ([mds6_22](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds6_22)/mat/s1)
+* `[ G ]` = Ramuh Summon ([crcin_2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=C#crcin_2)/mat/s1)
+* `[ H ]` = Mythril Key Item ([zz1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz1)/m1/s1)
+
+#### Field Items 4
+* `[ A ]` = Mime Materia ([zz5](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz5)/l1,l2,l3,l4/s1)
+* `[ B ]` = HP<->MP Materia ([zz6](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz6)/mat/s1)
+* `[ C ]` = Quadra Magic Materia ([zz7](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz7)/l1,l2,l3,l4/s1)
+* `[ D ]` = Knights of the Round Summon ([zz8](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz8)/l1,l2,l3,l4/s1)
+* `[ E ]` = Elixir ([las3_1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=L#las3_1)/hako1/s1, las4_0/cid/s1)
+* `[ F ]` = X-Potion ([las3_1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=L#las3_1)/hako2/s1)
+* `[ G ]` = Turbo Ether ([las3_2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=L#las3_2)/hako1/s1, las4_0/tifa/s1, las4_0/cait/s1)
+* `[ H ]` = Vaccine ([las3_2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=L#las3_2)/hako2/s1, las4_0/yufi/s1)
 
 ## Save Slot Footer
 With the exception of the PC version of Final Fantasy VII, all save slots end with a **3,340 byte** footer, the contents of which I don't know. The PC version has no save slot footers.
