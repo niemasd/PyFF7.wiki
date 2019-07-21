@@ -86,8 +86,8 @@ All versions of Final Fantasy VII store the core save slot data in the same form
 |       `0x0BC0` |            2 | [Visible Menu Items](#menu-items)                                     |
 |       `0x0BC2` |            2 | [Locked Menu Items](#menu-items)                                      |
 |       `0x0BC4` |            4 | Unknown 10 (always `0x00`?)                                           |
-|       `0x0BC8` |            1 | Field Items: [Sector 7 Train Graveyard](#sector-7-train-graveyard)    |
-|       `0x0BC9` |            1 | Field Items: [Great Glacier](#great-glacier)                          |
+|       `0x0BC8` |            1 | [Field Items 1: Sector 7 Train Graveyard](#field-items-2)             |
+|       `0x0BC9` |            1 | [Field Items 2: Great Glacier](#field-items-1)                        |
 |       `0x0BCA` |           10 | Unknown 11 (all `0x00`?)                                              |
 | TODO           | TODO         | TODO                                                                  |
 
@@ -197,15 +197,16 @@ At various points in the game, menu items can be (in)visible or (un)locked. Spec
 * `[ 0 ]` = 0 bit
 
 ### Field Items
-The field items flags for any location are a single byte, where each bit represents a specific item that can be found. A bit value of 1 means the item has been picked up, and a bit value of 0 means it has not been picked up.
+The field items flags for any location are a single byte, where each bit represents a specific item that can be found. A bit value of 1 means the item has been picked up, and a bit value of 0 means it has not been picked up. This is the format for all field items bytes:
 
-#### Sector 7 Train Graveyard
 ```
  MSB                                LSB
 [ H ][ G ][ F ][ E ][ D ][ C ][ B ][ A ]
 ```
 * `MSB` = Most Significant Bit
 * `LSB` = Least Significant Bit
+
+#### Field Items 1
 * `[ A ]` = Hi-Potion ([mds7st1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st1) / Barrel 1)
 * `[ B ]` = Echo Screen ([mds7st1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st1) / Barrel 2)
 * `[ C ]` = Potion ([mds7st2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st2) / Floor 2)
@@ -215,7 +216,7 @@ The field items flags for any location are a single byte, where each bit represe
 * `[ G ]` = Potion ([mds7st1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st1) / Floor 1)
 * `[ H ]` = Hi-Potion ([mds7st2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#mds7st2) / Roof Train 2)
 
-#### Great Glacier
+#### Field Items 2
 ```
  MSB                                LSB
 [ 0 ][ 0 ][ F ][ E ][ D ][ C ][ B ][ A ]
