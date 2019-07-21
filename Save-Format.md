@@ -232,6 +232,7 @@ The field items flags for any location are a single byte, where each bit represe
 * `[ H ]` = `0x00` (None)
 
 #### Field Items 3
+* This seems to include Aerith's home, the farm, and parts of the Midgar slums
 * `[ A ]` = Potion ([md8_3](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=M#md8_3)/p/s1)
 * `[ B ]` = Potion + Phoenix Down ([ealin_2](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=E#ealin_2)/zu/s1)
 * `[ C ]` = Ether ([eals_1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=E#eals_1)/p/s1)
@@ -242,6 +243,7 @@ The field items flags for any location are a single byte, where each bit represe
 * `[ H ]` = Mythril Key Item ([zz1](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz1)/m1/s1)
 
 #### Field Items 4
+* This seems to be the Materia Cave and Northern Cave
 * `[ A ]` = Mime Materia ([zz5](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz5)/l1,l2,l3,l4/s1)
 * `[ B ]` = HP<->MP Materia ([zz6](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz6)/mat/s1)
 * `[ C ]` = Quadra Magic Materia ([zz7](https://finalfantasy.german-syslinux-blog.de/FF7/index.php?db=1&letter=Z#zz7)/l1,l2,l3,l4/s1)
